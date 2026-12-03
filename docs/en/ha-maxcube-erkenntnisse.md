@@ -2,13 +2,13 @@
 
 # Findings from `ha-maxcube` for the C#/.NET 10 reimplementation
 
-As of 24.11.2026. Purpose: to extract concrete protocol and domain rules from the live-proven project `ha-maxcube` and the static reverse engineering (REA) of the original JARs, to be adopted for the MAX! app in C#/.NET 10. **No** source code is copied; instead, rules are formulated. Every statement carries evidence in the form `File.py:line` or `File.java:line` (or a wiki reference marked as such). Anything not evidenced is explicitly `UNKNOWN`.
+As of 24.11.2026. Purpose: to extract concrete protocol and domain rules from the live-proven project `ha-maxcube` and the static reverse engineering (REA) of the original JARs, to be adopted for the MAX! app in C#/.NET 10. **No** source code is copied; instead, rules are formulated. Every statement carries evidence in the form `File.py:line` or `File.java:line` (or an internal reference marked as such). Anything not evidenced is explicitly `UNKNOWN`.
 
 ## 1. Methodology and evidence classes
 
 The following classes are strictly separated; they must not be mixed:
 
-- **LIVE-VERIFIED** – observed on the real cube or in the running Home Assistant instance. Evidence lies in `SecondBrain/wiki/…`, not in Python/Java source code.
+- **LIVE-VERIFIED** – observed on the real cube or in the running Home Assistant instance. Evidence lies in internal project notes (not published), not in Python/Java source code.
 - **CODE-VERIFIED** – directly readable from a `.py` or `.java` file with a line number.
 - **INFERENCE** – derived from several CODE-VERIFIED facts; explicitly marked as a derivation and never presented as a fact.
 - **UNKNOWN** – not evidenced despite searching. Must not be replaced by plausibility.
@@ -17,33 +17,30 @@ The following classes are strictly separated; they must not be mixed:
 
 | Short name | Location |
 | --- | --- |
-| `schedule.py`, `climate.py`, `const.py`, `button.py`, `display.py`, `coordinator.py`, `cube.py` (HA) | `C:\Users\ebenh\OneDrive\Coding\ha-maxcube\custom_components\maxcube_local\` |
-| `cube.py` (lib), `commander.py`, `device.py` (lib) | `C:\Users\ebenh\OneDrive\Coding\welock-bluetooth\.venv\Lib\site-packages\maxcube\` (maxcube-api 0.4.3) |
-| `fake_cube.py`, `test_fake_cube.py` | `C:\Users\ebenh\OneDrive\Coding\ha-maxcube\tests\` |
-| `WeekTemperatureProfile.java`, `DayTemperatureProfile.java`, `TemperatureProfileSwitchPoint.java`, `SetRoomWeekTemperatureProfile.java`, `FrameType.java`, `RadiogramSpecification.java`, `Constants.java`, `DayOfWeek.java`, `LocalConfiguration.java`, `ServerSettings.java` | `C:\Users\ebenh\OneDrive\Coding\app-maxcube\decompiled\…\sources\de\eq3\max\…` |
-| `PortFactory.java`, `Application.java` | `C:\Users\ebenh\OneDrive\Coding\app-maxcube\decompiled\maxlocalapp\sources\de\eq3\max\MaxLocalAppStarter\` |
-| `maxcube-protocol.md` | `C:\Users\ebenh\OneDrive\Coding\app-maxcube\docs\maxcube-protocol.md` (own static REA) |
-| `max-cube-protokoll.md`, `ha-maxcube.md`, `max-local-application.md` | `C:\Users\ebenh\OneDrive\Coding\SecondBrain\wiki\…` |
+| `schedule.py`, `climate.py`, `const.py`, `button.py`, `display.py`, `coordinator.py`, `cube.py` (HA) | `ha-maxcube/custom_components/maxcube_local/` |
+| `cube.py` (lib), `commander.py`, `device.py` (lib) | (local Python installation, not in the repo) (maxcube-api 0.4.3) |
+| `fake_cube.py`, `test_fake_cube.py` | `ha-maxcube/tests/` |
+| `WeekTemperatureProfile.java`, `DayTemperatureProfile.java`, `TemperatureProfileSwitchPoint.java`, `SetRoomWeekTemperatureProfile.java`, `FrameType.java`, `RadiogramSpecification.java`, `Constants.java`, `DayOfWeek.java`, `LocalConfiguration.java`, `ServerSettings.java` | `app-maxcube/decompiled/…/sources/de/eq3/max/…` |
+| `PortFactory.java`, `Application.java` | `app-maxcube/decompiled/maxlocalapp/sources/de/eq3/max/MaxLocalAppStarter/` |
+| `maxcube-protocol.md` | `app-maxcube/docs/maxcube-protocol.md` (own static REA) |
+| (internal note), (internal note), (internal note) | (internal project notes, not published) |
 
-Note on the evidence form: For REA files and wiki pages the line number is given with `:`, e.g. `maxcube-protocol.md:424` or `ha-maxcube.md:39`. Classification is via the labeling in the text (LIVE-VERIFIED / CODE-VERIFIED / INFERENCE).
+Note on the evidence form: For REA files and internal notes the line number is given with `:`, e.g. `maxcube-protocol.md:424` or (internal note). Classification is via the labeling in the text (LIVE-VERIFIED / CODE-VERIFIED / INFERENCE).
 
 ## 2. Source situation
 
 ### 2.1 Live-verified sources (LIVE-VERIFIED)
 
-- ha-maxcube v1.8.3 has been live-installed and `loaded` since 24.11.2026 ~07:39
-  (`ha-maxcube.md:15`).
+- ha-maxcube v1.8.3 has been live-installed and `loaded` since 24.11.2026 ~07:39.
 - The mode fix was checked live on 24.11.2026: 07:50:28 +01:00 `off` / 4.5 °C /
   `hvac_action=off`; 07:51:07 +01:00 after `HEAT` `heat` / 19.5 °C; 07:56:47 +01:00 again
-  `off` / 4.5 °C (`ha-maxcube.md:39`).
-- The two display buttons (0x82) were confirmed on a real wall thermostat on 22.11.2026
-  (`ha-maxcube.md:27`, `max-cube-protokoll.md:25`).
+  `off` / 4.5 °C.
+- The two display buttons (0x82) were confirmed on a real wall thermostat on 22.11.2026.
 - Discovery/reboot via UDP 23272 and the `eQ3MaxAp` response with a 10-digit serial number
-  were observed live on 22.11.2026 (`max-cube-protokoll.md:28`).
-- The web UI of the MAX! software ran at `http://localhost:63121/`
-  (`max-local-application.md:16`, raw source `raw/sitzungen/2026-11-22-…:44`).
+  were observed live on 22.11.2026.
+- The web UI of the MAX! software ran at `http://localhost:63121/`.
 - The cube's TCP port 62910 was repeatedly the subject of live-observed blockages; ping and
-  UDP continued to work (`max-cube-protokoll.md:21`, `ha-maxcube.md:76`).
+  UDP continued to work.
 
 ### 2.2 Code-preferred sources (CODE-VERIFIED)
 
@@ -63,7 +60,7 @@ Note on the evidence form: For REA files and wiki pages the line number is given
   with extensions `py,md,java,properties,json,yaml,txt,settings,cfg,conf,xml` found no hit;
   only a `firmware.enc` binary contains the digit sequence, which is not valid evidence).
 - Evidence that the cube itself uses `63121`: `UNKNOWN`.
-- Cause of the temporary TCP port 62910 blockage: `UNKNOWN` (`ha-maxcube.md:76`).
+- Cause of the temporary TCP port 62910 blockage: `UNKNOWN`.
 
 ## 3. Conflict 1: Switching points per day
 
@@ -109,8 +106,7 @@ according to manufacturer Java a **second telegram with 6 further points** follo
 (`SetRoomWeekTemperatureProfile.java:82-84`) – not "6 per day". The second telegram is
 evidenced only in Java; no live evidence from the cube exists.
 
-The wiki formulation "at most 7 sections per day and write telegram"
-(`max-cube-protokoll.md:64`) is therefore to be read **per telegram**. The REA statement
+The formulation in the internal notes "at most 7 sections per day and write telegram" is therefore to be read **per telegram**. The REA statement
 "with >7 points a second telegram with 6 points" (`maxcube-protocol.md:424`) is correct;
 the older inference "6 switching points per day" was wrong.
 
@@ -132,7 +128,7 @@ supports at most 7 points per day and must not be cited as evidence for it.
    (`max.connection.virtualCubePort=54321`). `LocalConfiguration.java:81-89` returns this
    port only if the IP is `127.0.0.1` or the host's own IP; otherwise 62910.
    For the C# app this is **not** a target port, but a manufacturer test/simulation path.
-3. **Web UI of the MAX! software 63121** – LIVE-VERIFIED: `max-local-application.md:16` names
+3. **Web UI of the MAX! software 63121** – LIVE-VERIFIED: (internal note) names
    `http://localhost:63121/`. The **mechanism** is CODE-VERIFIED: `ServerSettings.java:6-14`
    stores a `ServerPort` in `max.settings`; `PortFactory.java:23-29` selects a random free port between 4711 and 65535 if needed; `Application.java:136-157` fetches it
    when the stored port is missing or occupied; `Application.java:160-162` saves it;
@@ -143,12 +139,12 @@ supports at most 7 points per day and must not be cited as evidence for it.
 
 **DECIDED (LIVE-VERIFIED + CODE-VERIFIED):** 63121 is the **local HTTP port of the
 manufacturer's web UI**, not the cube protocol port. The value itself is only
-observed live (`max-local-application.md:16`); that the port is assigned dynamically and stored in
+observed live; that the port is assigned dynamically and stored in
 `max.settings` is CODE-VERIFIED (`PortFactory.java:23-29`,
 `Application.java:136-162`, `ServerSettings.java:6-18`). Why precisely 63121 was chosen
 is `UNKNOWN` (no code hit, no config file with this value).
 
-The wiki line `max-cube-protokoll.md:65` ("63121 = random web UI port …") is thus
+The line in the internal notes (internal note) ("63121 = random web UI port …") is thus
 essentially confirmed, but the concrete numeric value remains live-based.
 
 **Consequence for C#:** No HTTP server, no Jetty, no browser plugin. The
@@ -158,7 +154,7 @@ ports 63121 and 54321 do not belong in the C# connection configuration.
 ### 4.3 Other ports (do not confuse)
 
 - UDP 23272 = discovery **and** reboot (`discovery.py:17-20`, `button.py:3-8,36-41`).
-  CODE-VERIFIED and LIVE-VERIFIED (`max-cube-protokoll.md:28`).
+  CODE-VERIFIED and LIVE-VERIFIED.
 - `maxcube-protocol.md:537` describes a `GetUrl` response with a port from `data[0]<<8|data[1]`;
   that concerns proxy URL retrieval, not the cube TCP port.
 
@@ -183,9 +179,8 @@ ports 63121 and 54321 do not belong in the C# connection configuration.
 ### 5.2 The live correction v1.8.3
 
 - LIVE-VERIFIED: Before the fix, `Off` only set 4.5 °C and kept `AUTO`; the entity showed
-  `auto` instead of `off`, and the target value was overwritten by the weekly program
-  (`ha-maxcube.md:34`). Diagnosis: `state=auto`, `temperature=4,5`,
-  `scheduled_temperature=17`, `valve_position=0` (`ha-maxcube.md:34`).
+  `auto` instead of `off`, and the target value was overwritten by the weekly program. Diagnosis: `state=auto`, `temperature=4,5`,
+  `scheduled_temperature=17`, `valve_position=0`.
 - CODE-VERIFIED: `climate.py:315-322` delivers `off` **only** for `MANUAL` **and** 4.5 °C;
   otherwise `HEAT` for `MANUAL`, `AUTO` in all other cases.
 - CODE-VERIFIED: `climate.py:318-321` and `:358-367`: `OFF` → 4.5 °C; `HEAT` → last real
@@ -197,7 +192,7 @@ ports 63121 and 54321 do not belong in the C# connection configuration.
   `cube.set_temperature_mode(device, temperature, MAX_DEVICE_MODE_MANUAL)`; afterwards the
   real value is remembered and a refresh is requested.
 - CODE-VERIFIED: `CHANGELOG.md:13-15` describes exactly the same fix and the dashboard toggle;
-  `ha-maxcube.md:30` links it to PR #41 / tag `v1.8.3`.
+  (internal note) links it to PR #41 / tag `v1.8.3`.
 - Tests as support: `tests_ha/test_integration.py:615-619` requires that a target value
   leaves `AUTO` and sends `MANUAL` along with it; `:621-630` checks `OFF` from `AUTO`.
   `fake_cube.py:24-27` models the four modes.
@@ -320,9 +315,8 @@ do not use `Link_Error` as a reachability criterion, and additionally use a time
   (`cube.py` (HA):25).
 - `cube.py` (lib):129-130 swallows parse errors – C# should instead log them explicitly.
 - `cube.py` (lib):165-223 creates devices only from the `M:` line. LIVE-VERIFIED: radio-known
-  devices without an M entry do not appear as entities (`ha-maxcube.md:67`).
-- `cube.py` (lib):241-259 discards the actual temperature in boost/vacation even though it is in the frame
-  (`max-cube-protokoll.md:34`). `max-cube-protokoll.md:63` remains the open measurement for it.
+  devices without an M entry do not appear as entities.
+- `cube.py` (lib):241-259 discards the actual temperature in boost/vacation even though it is in the frame. (internal note) remains the open measurement for it.
 
 ### 7.2 Radio budget (duty cycle)
 
@@ -335,8 +329,7 @@ do not use `Link_Error` as a reachability criterion, and additionally use a time
   means success (`:76-77`); with `duty == 100` and `free == 0` it waits (`:82-83`).
 - `health.py:20-25`: `DUTY_HIGH = 90`, `DUTY_LOW = 80`, `DUTY_SUSTAIN = 600` s (hysteresis),
   `UNREACHABLE_AFTER = 6 * 3600` s, `BATTERY_HOLD = 15 * 60` s (`health.py:14-17`).
-- LIVE-VERIFIED: 99% radio utilization led to the `radio_busy_cube` notice on 24.11.
-  (`ha-maxcube.md:39`); on 22.11. 6% and 49 free slots were measured (`ha-maxcube.md:62`).
+- LIVE-VERIFIED: 99% radio utilization led to the `radio_busy_cube` notice on 24.11.; on 22.11. 6% and 49 free slots were measured.
 
 ### 7.3 Discovery and reboot (UDP 23272)
 
@@ -345,8 +338,7 @@ do not use `Link_Error` as a reachability criterion, and additionally use a time
 - `button.py:36-42`: same port, prefix `eQ3Max*\0`, opcode `R`, target
   `255.255.255.255:23272` (`button.py:8`).
 - LIVE-VERIFIED: `R` means **reboot**, not factory reset; factory reset is the TCP command
-  `a:` (`max-cube-protokoll.md:28`). The button was not pressed on 22.11.
-  (`max-cube-protokoll.md:28`).
+  `a:`. The button was not pressed on 22.11..
 
 ### 7.4 Display on the wall thermostat (0x82)
 
@@ -362,8 +354,7 @@ do not use `Link_Error` as a reachability criterion, and additionally use a time
 - Java counterpart: `SetDeviceDisplaySetPointActual.java:12-19` and
   `WallMountedThermostatDisplayConfigCommand.java:13-23` (device type wall thermostat,
   RF address, `displayActual`).
-- LIVE-VERIFIED: both buttons confirmed on the device (`ha-maxcube.md:27`,
-  `max-cube-protokoll.md:25`).
+- LIVE-VERIFIED: both buttons confirmed on the device.
 
 ### 7.5 Snapshots, health, diagnostics (architecture rules)
 
@@ -397,24 +388,21 @@ do not use `Link_Error` as a reachability criterion, and additionally use a time
 
 ## 9. Open points / UNKNOWN
 
-1. `UNKNOWN`: Origin of the concrete web UI port 63121 in code; only observed live
-   (`max-local-application.md:16`). Dynamic mechanism evidenced (`PortFactory.java:23-29`).
-2. `UNKNOWN`: Why the cube temporarily stops accepting the TCP listener 62910
-   (`ha-maxcube.md:76`, `max-cube-protokoll.md:21`).
+1. `UNKNOWN`: Origin of the concrete web UI port 63121 in code; only observed live. Dynamic mechanism evidenced (`PortFactory.java:23-29`).
+2. `UNKNOWN`: Why the cube temporarily stops accepting the TCP listener 62910.
 3. ~~`UNKNOWN`: Direct byte-for-byte comparison between Python word encoding
    (`schedule.py:108-110`) and Java bit-field encoding
    (`SetRoomWeekTemperatureProfile.java:98`)~~ **Done 24.11.2026 (CODE-VERIFIED):** The
    encoding is byte-identical; derivation and Sonnet cross-check in
    `byte-abgleich-python-java.md`. **LIVE-VERIFIED 24.11.2026:** Encoding and transmission of a real
    `0x10` telegram from the Python integration were captured via the library's DEBUG log
-   (25 bytes, 7 words, byte 10 bit 4 = 0; evidence in the SecondBrain wiki at
-   `wiki/anleitungen/maxcube-0x10-mitschnitt.md`). Acceptance by the cube is only indirectly
+   (25 bytes, 7 words, byte 10 bit 4 = 0). Acceptance by the cube is only indirectly
    evidenced (`sent_not_confirmed`, no `A:` acknowledgement). A packet capture remains open; the
    transmission of a 13-point program by the original app is live-evidenced on 24.11.2026 at 10:32 +01:00
    (two telegrams, byte 10 `0x01` with 7 words, then `0x11` with 6 words from
    offset 7). Encoding and transmission of the Java rule are thereby `LIVE-VERIFIED`, acceptance by the cube still only indirect.
 4. `UNKNOWN`: Actual temperature in boost mode was never measured on a real device
-   (`max-cube-protokoll.md:63`, `cube.py` (lib):241-259).
+   ((internal note), `cube.py` (lib):241-259).
 5. `UNKNOWN`: Whether the Java category `FrameTypeCategory` maps exactly to the Python RadioState
    mapping; `maxcube-protocol.md:390` names the rule, a Python counterpart is missing.
 6. `UNKNOWN`: Behavior with more than 13 switching points per day; Java limits to 13
@@ -425,8 +413,7 @@ do not use `Link_Error` as a reachability criterion, and additionally use a time
    so padding in `schedule.py` is compatible with the Java rule. The live telegram
    capture from 24.11.2026 shows exactly this one telegram without a flag and thereby confirms the
    Python side. Live transmission with flag 1 by the original app is `LIVE-VERIFIED`
-   (24.11.2026, 10:32 +01:00; evidence in the SecondBrain wiki at
-   `wiki/anleitungen/maxcube-0x10-mitschnitt.md`); whether the cube adopts it correctly remains `UNKNOWN`.
+   (24.11.2026, 10:32 +01:00); whether the cube adopts it correctly remains `UNKNOWN`.
 
 ## 10. Adoption list for the C# implementation
 
@@ -435,10 +422,10 @@ do not use `Link_Error` as a reachability criterion, and additionally use a time
 1. **Connection** open anew per poll, read `H:`, send `q:`, close; never two
    clients at once (`coordinator.py:3-6`, `commander.py:31-40`).
 2. **Port** 62910 as default; do not use 54321 or 63121 (`const.py:7`,
-   `cube.py` (lib):32, `LocalConfiguration.java:12`, `max-local-application.md:16`).
+   `cube.py` (lib):32, `LocalConfiguration.java:12`, (internal note)).
 3. **Always send mode + temperature together**; `OFF = MANUAL + 4.5 °C`, `HEAT = MANUAL +
    last real target value`, `AUTO = mode 0` (`climate.py:315-322,358-367,389-401`,
-   `ha-maxcube.md:34-39`).
+   (internal note)).
 4. **Half degrees** internally as `int(temperature * 2)`; upper 2 bits mode, lower 6 bits temperature
    (`cube.py` (lib):307, `schedule.py:62-63`).
 5. **Boundaries** 4.5/30.5 °C in the protocol, 5.0/30.0 °C in the UI; never remember 4.5 or 30.5 as
@@ -485,7 +472,7 @@ do not use `Link_Error` as a reachability criterion, and additionally use a time
     **Done 24.11.2026:** CODE-VERIFIED, see `byte-abgleich-python-java.md`.
 23. Measure boost actual temperature on a real cube before adopting `cube.py` (lib):241-259 unchecked.
 24. Observe port blockage 62910 and make the C# client more robust with timeout/reconnect
-    (`ha-maxcube.md:76`, `coordinator.py:47-60`).
+    ((internal note), `coordinator.py:47-60`).
 25. Do not adopt any value from `fake_cube.py` as a hardware fact (`fake_cube.py:8-10`).
 26. The four conflicts are thereby decided for implementation; remaining
     `UNKNOWN` points may only be converted into facts after new evidence.

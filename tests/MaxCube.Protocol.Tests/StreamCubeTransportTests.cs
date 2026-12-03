@@ -10,7 +10,7 @@ public class StreamCubeTransportTests
     [Fact]
     public async Task Connect_sets_isconnected_and_reads_replayed_golden_lines()
     {
-        var capture = Encoding.ASCII.GetBytes("H:JEQ0001234,1d2a3c,111\r\nL:00\r\n");
+        var capture = Encoding.ASCII.GetBytes("H:JEQTEST001,1d2a3c,111\r\nL:00\r\n");
         await using var stream = new MemoryStream(capture);
         await using var transport = new StreamCubeTransport(stream);
 
@@ -18,7 +18,7 @@ public class StreamCubeTransportTests
         await transport.ConnectAsync();
         transport.IsConnected.Should().BeTrue();
 
-        (await transport.ReadLineAsync()).Should().Be("H:JEQ0001234,1d2a3c,111");
+        (await transport.ReadLineAsync()).Should().Be("H:JEQTEST001,1d2a3c,111");
         (await transport.ReadLineAsync()).Should().Be("L:00");
         (await transport.ReadLineAsync()).Should().BeNull();
     }

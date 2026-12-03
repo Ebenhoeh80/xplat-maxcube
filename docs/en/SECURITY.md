@@ -74,7 +74,6 @@ flowchart TB
 | Source code / configuration | **no passwords, tokens, API keys, or product keys** evidenced |
 | SQLite `settings` | only version, endpoint, serial number, UI options – no credentials (`DATABASE.md` §6) |
 | Logs / reports | may contain names, serial numbers, temperatures, and error texts, but no login data |
-| SecondBrain wiki | strictly no secrets; only locations, never values (`SecondBrain/CLAUDE.md:107-115`) |
 
 **FACT:** The error codes `MAX1001`/`MAX1002` (AES key) and `MAX1046`/`MAX1047` (authorization/credentials) originate from the original catalog; the app does not implement these paths (`ErrorCatalog.cs:17-18,62-63`). `EncryptCommand`/`DecryptCommand` are protocol classes but are not wired as a cloud login in the local app path (`INFERENCE`; exact caller list open).
 
@@ -82,7 +81,7 @@ flowchart TB
 
 | Data | Stored in | Purpose | Recommendation |
 |---|---|---|---|
-| Cube serial number | `cubes.serial`, `settings.cube.serial`, logs, discovery display | identification/cache | according to Daniel's privacy guideline in SecondBrain not considered sensitive (`SecondBrain/CLAUDE.md:114`); still do not share unnecessarily |
+| Cube serial number | `cubes.serial`, `settings.cube.serial`, logs, discovery display | identification/cache | do not share unnecessarily |
 | Radio addresses | `cubes.rf_address`, `devices.address`, radiograms | device addressing | treat as device IDs |
 | Room/device names | `rooms.name`, `devices.name`, logs | operation | may contain personal hints (e.g. "bedroom") |
 | Temperatures/time profiles | `rooms.*`, `week_profile` | heating control | may allow conclusions about presence |

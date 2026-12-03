@@ -106,7 +106,7 @@ freie Protokolldokumentation. Einzige Einschränkung: viele Felder heißen
 `BELEGT`, eingehend: `H: F: L: C: M: N: A: E: D: b: g: j: p: o: v: w: S:`
 `BELEGT`, ausgehend: `u: i: s: m: n: x: g: q: e: d: B: G: J: P: O: V: W: a: r: t: w: l: c: v: f: z:`
 
-> **Einordnung 24.11.2026:** Diese Liste stammt aus Q1 (Bouni) und mischt zwei Protokolle. `B:/G:/J:/P:/O:/V:/W:` samt `b:/g:/j:/p:/o:/v:/w:` gehören laut Hersteller-Bytecode (`decompiled/*/remoteproxy/`, `MaxRemoteProxy.java:67-175`) zum **HTTP-Remote-Proxy** der abgeschalteten Cloud, nicht zum Cube-TCP. `g:` ist doppelt belegt (dort `G:`-Antwort, hier `OUTGOING_MORE_DATA` als tote Konstante). Für die C#-Integration bewusst ausgeschlossen; Nachweis in `SecondBrain/wiki/fragen/2026-11-24-maxcube-remote-proxy-opcodes.md` und `docs/maxcube-protocol.md` Abschnitt 6.1.
+> **Einordnung 24.11.2026:** Diese Liste stammt aus Q1 (Bouni) und mischt zwei Protokolle. `B:/G:/J:/P:/O:/V:/W:` samt `b:/g:/j:/p:/o:/v:/w:` gehören laut Hersteller-Bytecode (`decompiled/*/remoteproxy/`, `MaxRemoteProxy.java:67-175`) zum **HTTP-Remote-Proxy** der abgeschalteten Cloud, nicht zum Cube-TCP. `g:` ist doppelt belegt (dort `G:`-Antwort, hier `OUTGOING_MORE_DATA` als tote Konstante). Für die C#-Integration bewusst ausgeschlossen; Siehe `docs/maxcube-protocol.md` Abschnitt 6.1.
 
 | Kommando | Bedeutung | Beleg |
 |---|---|---|

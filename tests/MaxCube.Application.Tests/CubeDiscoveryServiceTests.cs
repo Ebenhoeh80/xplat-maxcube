@@ -24,24 +24,24 @@ public class CubeDiscoveryServiceTests
     [Fact]
     public void Response_decodes_serial_firmware_and_bootloader_flag()
     {
-        var datagram = new DiscoveryDatagram(BuildResponse("JEQ0001234", 275), "192.168.178.3");
+        var datagram = new DiscoveryDatagram(BuildResponse("JEQTEST001", 275), "10.0.0.4");
 
         var cube = CubeDiscoveryProtocol.TryParse(datagram);
 
-        cube.Should().Be(new DiscoveredCube("JEQ0001234", 275, false, "192.168.178.3"));
+        cube.Should().Be(new DiscoveredCube("JEQTEST001", 275, false, "10.0.0.4"));
     }
 
     [Fact]
     public void Malformed_responses_are_discarded()
     {
-        CubeDiscoveryProtocol.TryParse(new DiscoveryDatagram(new byte[8], "192.168.178.3"))
+        CubeDiscoveryProtocol.TryParse(new DiscoveryDatagram(new byte[8], "10.0.0.4"))
             .Should().BeNull();
         CubeDiscoveryProtocol.TryParse(new DiscoveryDatagram(
-                BuildResponse("JEQ0001234", 275), string.Empty))
+                BuildResponse("JEQTEST001", 275), string.Empty))
             .Should().BeNull();
-        var wrongSignature = BuildResponse("JEQ0001234", 275);
+        var wrongSignature = BuildResponse("JEQTEST001", 275);
         wrongSignature[0] = (byte)'X';
-        CubeDiscoveryProtocol.TryParse(new DiscoveryDatagram(wrongSignature, "192.168.178.3"))
+        CubeDiscoveryProtocol.TryParse(new DiscoveryDatagram(wrongSignature, "10.0.0.4"))
             .Should().BeNull();
     }
 
@@ -49,16 +49,16 @@ public class CubeDiscoveryServiceTests
     public async Task Duplicate_answers_keep_the_regular_cube_over_the_bootloader()
     {
         var transport = new FakeTransport(
-            new DiscoveryDatagram(BuildResponse("JEQ0001234", 275, bootloader: true), "192.168.178.3"),
-            new DiscoveryDatagram(BuildResponse("JEQ0001234", 275), "192.168.178.3"),
-            new DiscoveryDatagram(BuildResponse("JEQ0005678", 261), "192.168.178.4"));
+            new DiscoveryDatagram(BuildResponse("JEQTEST001", 275, bootloader: true), "10.0.0.4"),
+            new DiscoveryDatagram(BuildResponse("JEQTEST001", 275), "10.0.0.4"),
+            new DiscoveryDatagram(BuildResponse("JEQTEST008", 261), "10.0.0.6"));
         var service = new CubeDiscoveryService(transport);
 
         var cubes = await service.DiscoverAsync(TimeSpan.FromMilliseconds(1));
 
         cubes.Should().HaveCount(2);
-        cubes[0].Should().Be(new DiscoveredCube("JEQ0001234", 275, false, "192.168.178.3"));
-        cubes[1].Should().Be(new DiscoveredCube("JEQ0005678", 261, false, "192.168.178.4"));
+        cubes[0].Should().Be(new DiscoveredCube("JEQTEST001", 275, false, "10.0.0.4"));
+        cubes[1].Should().Be(new DiscoveredCube("JEQTEST008", 261, false, "10.0.0.6"));
         transport.Request.Should().Equal(CubeDiscoveryProtocol.BuildRequest());
     }
 

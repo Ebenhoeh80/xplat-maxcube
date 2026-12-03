@@ -19,7 +19,7 @@
 Windows:
 
 ```powershell
-cd C:\Users\ebenh\OneDrive\Coding\app-maxcube
+cd app-maxcube
 .\start.cmd
 ```
 
@@ -159,7 +159,7 @@ Before a hardware test: write a protocol, note the time, cube IP, firmware, and 
 2. **Read-only comparison:** save `H:`, `L:`, `C:`, `M:`; note raw comfort/eco values.
 3. **Write test:** change exactly one field, send, log `S:`, read again.
 4. **Reset:** resend the original value and read again.
-5. **Documentation:** record the result as `FACT`/`OBSERVATION` with date and evidence (capture/file:line) in [HARDWARE-VERIFY.md](HARDWARE-VERIFY.md) and, after approval, add it to SecondBrain; only lift an `INFERENCE` when hardware evidences it.
+5. **Documentation:** record the result as `FACT`/`OBSERVATION` with date and evidence (capture/file:line) in [HARDWARE-VERIFY.md](HARDWARE-VERIFY.md) and, after approval, add it to internal project notes (not published); only lift an `INFERENCE` when hardware evidences it.
 
 The real UDP response and `0x11` comfort/eco are `FACT` (25.11.2026, `docs/HARDWARE-VERIFY.md`); a technically evaluated `S:` acknowledgement remains `UNKNOWN` (`CubeApplicationService.cs:439`).
 
@@ -176,7 +176,7 @@ The real UDP response and `0x11` comfort/eco are `FACT` (25.11.2026, `docs/HARDW
 
 ## 8. Linked documents
 
-[README.md](../../README.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [DEVELOPMENT.md](DEVELOPMENT.md) · [API.md](API.md) · [DATABASE.md](DATABASE.md) · [OPERATIONS.md](OPERATIONS.md) · [SECURITY.md](SECURITY.md) · [TROUBLESHOOTING.md](TROUBLESHOOTING.md) · [SECOND_BRAIN.md](SECOND_BRAIN.md)
+[README.md](../../README.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [DEVELOPMENT.md](DEVELOPMENT.md) · [API.md](API.md) · [DATABASE.md](DATABASE.md) · [OPERATIONS.md](OPERATIONS.md) · [SECURITY.md](SECURITY.md) · [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
 
 ## 9. Open questions
 

@@ -252,7 +252,6 @@ Ein Wechsel der Oberflächensprache aktualisiert ohne Neustart und ohne Cube-Zug
 | Auth, Secrets, Datenschutz | [docs/SECURITY.md](docs/SECURITY.md) |
 | Fehlerbilder und Diagnose | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) |
 | Start/Stopp/Update/Wartung | [docs/RUNBOOK.md](docs/RUNBOOK.md) |
-| Wiki-Auszug, FAQ, Lessons Learned, ADRs | [docs/SECOND_BRAIN.md](docs/SECOND_BRAIN.md) |
 | Hardwareprüfung am Original-Cube | [docs/HARDWARE-VERIFY.md](docs/HARDWARE-VERIFY.md) |
 | Reverse-Engineering-Quellen und Gremium | [docs/INDEX.md](docs/INDEX.md), [docs/features.md](docs/features.md), [docs/gremium.md](docs/gremium.md) |
 

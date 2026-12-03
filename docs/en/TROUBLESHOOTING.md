@@ -50,7 +50,7 @@ publish/linux-x64/MaxCube.UI.Desktop --selfcheck
 | Symptom | Likely cause | Diagnosis | Action |
 |---|---|---|---|
 | "Another start already active" / `AlreadyRunningWindow` | lock file `maxcube.lock` or second instance | `InstanceLock` uses `FileShare.None`; second acquisition fails (`InstanceLock.cs:19-49`, `App.axaml.cs:31-41`) | quit other instance properly; after a crashed process with orphaned lock, delete the file |
-| Window stays empty | `DataContext`/`CanExecuteChanged` missing (historical findings K1/H-A) | check tabs and buttons; run view model tests (`SecondBrain/wiki/projekte/app-maxcube.md:34-36`) | check `DataContext` and `NotifyCanExecuteChanged()` after state changes |
+| Window stays empty | `DataContext`/`CanExecuteChanged` missing (historical findings K1/H-A) | check tabs and buttons; run view model tests | check `DataContext` and `NotifyCanExecuteChanged()` after state changes |
 | Language change does not update old texts | `PropertyChanged("Item[]")` missing | check `Localizer.SetLanguage` (`Localizer.cs:43-54`) | use indexer binding `{Binding Loc[Schlüssel]}` |
 | Text appears as `!Schlüssel!` | unknown key | `--selfcheck` exit 3 | add key to `Strings.Table` for all six languages |
 | Tray icon missing (Linux) | desktop has no tray support | `App.axaml.cs:116-121` catches the error and continues | keep using the window or disable `ui.closeToTray`; `UNKNOWN` on real desktops |

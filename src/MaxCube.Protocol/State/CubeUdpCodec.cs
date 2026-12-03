@@ -68,8 +68,8 @@ public static class CubeUdpCodec
     /// 5 × 4 Adressbytes in der Java-Reihenfolge IP, Gateway, Maske, DNS 1, DNS 2,
     /// dann DHCP-Flag und Verschlüsselungs-Flag (CubeUdpRequestFactory.java:45-47,
     /// NetworkConfiguration.java:27-38). FAKT (Hardware 25.11.2026): Die rohe
-    /// c-Antwort `C0A800DE C0A80001 FFFF0000 ...` ergibt IP 192.168.0.222,
-    /// Gateway 192.168.0.1 und Maske 255.255.0.0; die alte Reihenfolge war vertauscht.
+    /// c-Antwort `C0A800DE C0A80001 FFFF0000 ...` ergibt IP 10.0.0.1,
+    /// Gateway 10.0.0.2 und Maske 255.255.0.0; die alte Reihenfolge war vertauscht.
     /// </summary>
     public static CubeNetworkConfiguration DecodeNetwork(byte[] data)
     {

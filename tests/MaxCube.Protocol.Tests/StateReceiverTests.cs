@@ -10,16 +10,16 @@ namespace MaxCube.Protocol.Tests;
 public class StateReceiverTests
 {
     private static readonly CubeHello Hello = HelloParser.Parse(
-        "H:JEQ0001234,1d2a3c,111,00,00,05,1f,1a0b18,0c1e,3,0002",
+        "H:JEQTEST001,1d2a3c,111,00,00,05,1f,1a0b18,0c1e,3,0002",
         new FixedTimeProvider(new DateTimeOffset(2026, 11, 24, 0, 0, 0, TimeSpan.Zero)));
 
     [Fact]
     public async Task Collects_cube_and_device_configurations_metadata_and_device_list_until_L()
     {
-        var cubeConfig = B64(new byte[] { 1, 0, 0x1d, 0x2a, 0x3c, 2 });
-        var deviceConfig = B64(new byte[] { 1, 0, 0x1d, 0x2a, 0x01, 1 });
+        var cubeConfig = B64(new byte[] { 1, 0, 0x1D, 0x2A, 0x3C, 2 });
+        var deviceConfig = B64(new byte[] { 1, 0, 0x1D, 0x2A, 0x01, 1 });
         var metadata = B64(Encoding.UTF8.GetBytes("{\"rooms\":[]}"));
-        var deviceList = B64(new byte[] { 6, 0x1d, 0x2a, 0x01, 0, 0x06 });
+        var deviceList = B64(new byte[] { 6, 0x1D, 0x2A, 0x01, 0, 0x06});
         var transport = new ScriptedCubeTransport(
             $"C:1d2a3c,{cubeConfig}",
             $"C:1d2a01,{deviceConfig}",

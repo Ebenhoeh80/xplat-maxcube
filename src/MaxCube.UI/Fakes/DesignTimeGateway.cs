@@ -34,11 +34,11 @@ public sealed class DesignTimeGateway : ICubeGateway
 
     public static Cube CreateCube()
     {
-        var cube = new Cube(new SerialNumber("JEQ0001234"), 275, new RadioAddress(0x1D2A3C), true);
+        var cube = new Cube(new SerialNumber("JEQTEST001"), 275, new RadioAddress(0x1D2A3C), true);
         var room = new Room(1, "Wohnen", new RadioAddress(0x1D2A3C));
         var device = new Device(
             new RadioAddress(0x0A0B0C), DeviceType.HeatingThermostat, 1,
-            new SerialNumber("JEQ0001234"), "Wohnen Thermostat", 1);
+            new SerialNumber("JEQTEST001"), "Wohnen Thermostat", 1);
         cube.AddRoom(room);
         cube.AddDevice(device);
         cube.ApplyDeviceTelemetry(device.RadioAddress,

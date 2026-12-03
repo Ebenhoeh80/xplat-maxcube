@@ -82,12 +82,12 @@ public class HandshakeAcceptanceTests
     [Fact]
     public void Hello_to_string_redacts_serial_number_and_raw_body()
     {
-        var hello = HelloParser.Parse("H:JEQ0001234,1d2a3c,111");
+        var hello = HelloParser.Parse("H:JEQTEST001,1d2a3c,111");
 
         var text = hello.ToString();
 
         text.Should().Contain("Serial=***");
-        text.Should().NotContain("JEQ0001234");
+        text.Should().NotContain("JEQTEST001");
         text.Should().NotContain("1d2a3c,111");
     }
 

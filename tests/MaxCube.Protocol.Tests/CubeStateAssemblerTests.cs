@@ -11,7 +11,7 @@ namespace MaxCube.Protocol.Tests;
 public class CubeStateAssemblerTests
 {
     private static CubeHello Hello() => new(
-        "JEQ0001234", 0x1D2A3C, 275, null, null, null, null, null, null, "JEQ0001234,1D2A3C,0113,00,00");
+        "JEQTEST001", 0x1D2A3C, 275, null, null, null, null, null, null, "JEQTEST001,1D2A3C,0113,00,00");
 
     private static byte[] Metadata()
     {
@@ -22,7 +22,7 @@ public class CubeStateAssemblerTests
         bytes.Add(1);                       // deviceCount
         bytes.Add(1);                       // Gerätetyp HeatingThermostat
         bytes.AddRange([0x0A, 0x0B, 0x0C]);
-        bytes.AddRange(Encoding.UTF8.GetBytes("JEQ0001234".PadRight(10)));
+        bytes.AddRange(Encoding.UTF8.GetBytes("JEQTEST001".PadRight(10)));
         bytes.Add(10);
         bytes.AddRange(Encoding.UTF8.GetBytes("Thermostat"));
         bytes.Add(1);                       // Raum 1
@@ -36,7 +36,7 @@ public class CubeStateAssemblerTests
         {
             0x00, 0x0A, 0x0B, 0x0C, 0x01, 0x01, 0x52, 0x00, // Header + Typ + Gruppe + Firmware + Test
         };
-        bytes.AddRange(Encoding.UTF8.GetBytes("JEQ0001234".PadRight(10)));
+        bytes.AddRange(Encoding.UTF8.GetBytes("JEQTEST001".PadRight(10)));
         bytes.AddRange([
             // 21,5 / 16,5 / 30,5 / 4,5 / Offset 0 / 12,0 / Fenster 15 min /
             // Boost 15 min + Ventil 80 % (Byte 7 Bit 5..7 = 3, Bit 0..4 = 16) / Sa 12
@@ -83,7 +83,7 @@ public class CubeStateAssemblerTests
 
         var cube = CubeStateAssembler.Assemble(Hello(), raw);
 
-        cube.SerialNumber.ToString().Should().Be("JEQ0001234");
+        cube.SerialNumber.ToString().Should().Be("JEQTEST001");
         cube.FirmwareVersion.Should().Be(275);
         cube.DaylightSaving.Should().BeTrue();
         cube.Rooms.Should().ContainSingle();
@@ -103,7 +103,7 @@ public class CubeStateAssemblerTests
         room.DecalcificationDay.Should().Be(DayOfWeek.Saturday);
         room.DecalcificationHour.Should().Be(12);
         cube.Devices.Should().ContainSingle();
-        cube.Devices[0].SerialNumber.ToString().Should().Be("JEQ0001234");
+        cube.Devices[0].SerialNumber.ToString().Should().Be("JEQTEST001");
         cube.Devices[0].StateInfo.Should().Be(DeviceStateInfo.Valid);
         cube.Devices[0].RadioState.Should().Be(RadioState.Ok);
     }

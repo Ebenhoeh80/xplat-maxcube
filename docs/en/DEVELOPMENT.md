@@ -139,7 +139,7 @@ Tray: runtime-generated icon without a binary asset (`TrayIconFactory.cs:9-17`),
 2. Time-dependent tests use injected clock/`TimeProvider`, not `Task.Delay` with wall-clock time.
 3. For every new wire format: codec test **and** byte expectation; origin marked as `FACT`/`INFERENCE` in the test comment.
 4. For every new technical action: check audit entry and `Warning` path on cache errors (`CubeApplicationService.cs:648`, `:84`).
-5. For every new UI action: check `CanExecuteChanged`/button state and language change (historical findings H-A/N9 in `SecondBrain/wiki/projekte/app-maxcube.md:36,40`).
+5. For every new UI action: check `CanExecuteChanged`/button state and language change (historical findings H-A/N9).
 6. Definition of Done: build `0 warnings/0 errors`, all tests green, `--selfcheck` OK, docs and markers updated.
 
 ## 4. Extension recipes
@@ -176,14 +176,13 @@ New tabs follow the pattern `MainWindowViewModel.<area>.cs` + `Strings` keys + c
 
 Version comes **only** from `Directory.Build.props:3-5`; `AppVersionProvider` reads the assembly attribute (`AppVersionProvider.cs:13-24`). Window title and status show the version; the cache additionally stores `app.version` and `schema.version` (`SqliteStateStore.cs:31-37,108-115`).
 
-For changes: increase the version automatically/autonomously per the user rule in SecondBrain (`SecondBrain/wiki/quellen/sitzung-2026-11-23-autobuild-bei-aenderungen`, `wiki/index.md:53`). Currently `0.8.3`; `schema.version` remains `1` as long as the schema stays compatible.
+For changes: increase the version automatically. Currently `0.8.3`; `schema.version` remains `1` as long as the schema stays compatible.
 
 CI: push/PR on `main`/`master`/`develop` or manual; matrix `ubuntu-latest` + `windows-latest`; restore/build/test/self-test, then publish `linux-x64`/`win-x64` with self-test and artifact upload (`ci.yml:3-69`). The release workflow also creates `SHA256SUMS.txt` for both ZIPs (`release.yml:91-105,134`). Artefacts remain **unsigned**; a signature is still an improvement suggestion (`ARCHITECTURE.md` §9).
 
 ## 6. Handling of source material
 
 - `extracted/`, `decompiled/`, `evidence/`, and `docs/*` (reverse engineering) are **analysis sources**; no code may be copied from them (`docs/INDEX.md:128`).
-- `raw/` in SecondBrain is immutable; `wiki/` is maintained but not published (`SecondBrain/CLAUDE.md:15-16,115`).
 - No cloud/Jetty/browser/AGPL dependency; no HTTP update check (`docs/INDEX.md:28`, `docs/features.md:83-87`).
 - No commits/pushes in this work assignment; ask the user first if needed.
 

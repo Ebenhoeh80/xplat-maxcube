@@ -9,7 +9,7 @@ using DayOfWeek = MaxCube.Domain.Enums.DayOfWeek;
 namespace MaxCube.Protocol.Tests;
 
 /// <summary>
-/// Wire-Zeilen aus dem kontrollierten Hardwarelauf am 25.11.2026 gegen 192.168.10.60.
+/// Wire-Zeilen aus dem kontrollierten Hardwarelauf am 25.11.2026 gegen 10.0.0.10.
 /// Schreibformate wurden mit gelesenen Ursprungswerten oder Dummy-Adressen gesendet;
 /// der Cube blieb danach im Ursprungszustand (docs/HARDWARE-VERIFY.md §7).
 /// </summary>

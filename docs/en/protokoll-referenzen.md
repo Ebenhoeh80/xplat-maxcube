@@ -106,7 +106,7 @@ that is continuously maintained. Only limitation: many fields are named
 `EVIDENCED`, incoming: `H: F: L: C: M: N: A: E: D: b: g: j: p: o: v: w: S:`
 `EVIDENCED`, outgoing: `u: i: s: m: n: x: g: q: e: d: B: G: J: P: O: V: W: a: r: t: w: l: c: v: f: z:`
 
-> **Classification 24.11.2026:** This list comes from Q1 (Bouni) and mixes two protocols. `B:/G:/J:/P:/O:/V:/W:` together with `b:/g:/j:/p:/o:/v:/w:` belong, according to manufacturer bytecode (`decompiled/*/remoteproxy/`, `MaxRemoteProxy.java:67-175`), to the **HTTP remote proxy** of the shut-down cloud, not to cube TCP. `g:` is used twice (there `G:` response, here `OUTGOING_MORE_DATA` as a dead constant). Deliberately excluded from the C# integration; evidence in `SecondBrain/wiki/fragen/2026-11-24-maxcube-remote-proxy-opcodes.md` and `docs/maxcube-protocol.md` section 6.1.
+> **Classification 24.11.2026:** This list comes from Q1 (Bouni) and mixes two protocols. `B:/G:/J:/P:/O:/V:/W:` together with `b:/g:/j:/p:/o:/v:/w:` belong, according to manufacturer bytecode (`decompiled/*/remoteproxy/`, `MaxRemoteProxy.java:67-175`), to the **HTTP remote proxy** of the shut-down cloud, not to cube TCP. `g:` is used twice (there `G:` response, here `OUTGOING_MORE_DATA` as a dead constant). Deliberately excluded from the C# integration; see `docs/maxcube-protocol.md` section 6.1.
 
 | Command | Meaning | Evidence |
 |---|---|---|

@@ -124,7 +124,7 @@ public class LocalizationTests
         var loc = new Localizer();
 
         loc["StatusDisconnected"].Should().Be("Getrennt");
-        loc.Format("StatusConnected", "JEQ0001234", 275).Should().Be("Verbunden · JEQ0001234 · FW 275");
+        loc.Format("StatusConnected", "JEQTEST001", 275).Should().Be("Verbunden · JEQTEST001 · FW 275");
         loc.Format("OkCopyProfile", 3).Should().Be("Profil auf 3 Tag(e) kopiert.");
         loc["Cancelled"].Should().Be("Abgebrochen.");
     }
@@ -151,7 +151,7 @@ public class LocalizationTests
     public void Enum_labels_follow_the_selected_language()
     {
         var loc = new Localizer("de");
-        var cube = new Cube(new SerialNumber("JEQ0001234"), 275, new RadioAddress(0x1D2A3C), true);
+        var cube = new Cube(new SerialNumber("JEQTEST001"), 275, new RadioAddress(0x1D2A3C), true);
         cube.AddRoom(new Room(1, "Wohnen", new RadioAddress(0x0A0B0C)));
         cube.SetControlMode(1, RoomControlMode.Permanently);
         cube.SetTemperatureMode(1, RoomTemperatureMode.Normal);
@@ -160,7 +160,7 @@ public class LocalizationTests
         var room = new RoomViewModel(cube.GetRoom(1)!, loc);
         var device = new DeviceViewModel(
             new Device(new RadioAddress(0x0A0B0D), DeviceType.WallMountedThermostat, 3,
-                new SerialNumber("JEQ0000002"), "Wand", 1), loc);
+                new SerialNumber("JEQTEST003"), "Wand", 1), loc);
         day.PropertyChanged += (_, args) => notifications.Add(args.PropertyName);
 
         day.DisplayName.Should().Be("Montag");
@@ -215,12 +215,12 @@ public class AdminViewModelTests : IDisposable
 
     private static Cube BuildCube()
     {
-        var cube = new Cube(new SerialNumber("JEQ0001234"), 275, new RadioAddress(0x1D2A3C), true);
+        var cube = new Cube(new SerialNumber("JEQTEST001"), 275, new RadioAddress(0x1D2A3C), true);
         cube.AddRoom(new Room(1, "Wohnen", Heating));
         cube.AddRoom(new Room(2, "Küche", Kitchen));
-        cube.AddDevice(new Device(Heating, DeviceType.HeatingThermostat, 1, new SerialNumber("JEQ0000001"), "Heizung Wohnen", 1));
-        cube.AddDevice(new Device(Wall, DeviceType.WallMountedThermostat, 3, new SerialNumber("JEQ0000002"), "Wand Wohnen", 1));
-        cube.AddDevice(new Device(Kitchen, DeviceType.HeatingThermostat, 1, new SerialNumber("JEQ0000004"), "Heizung Küche", 2));
+        cube.AddDevice(new Device(Heating, DeviceType.HeatingThermostat, 1, new SerialNumber("JEQTEST002"), "Heizung Wohnen", 1));
+        cube.AddDevice(new Device(Wall, DeviceType.WallMountedThermostat, 3, new SerialNumber("JEQTEST003"), "Wand Wohnen", 1));
+        cube.AddDevice(new Device(Kitchen, DeviceType.HeatingThermostat, 1, new SerialNumber("JEQTEST004"), "Heizung Küche", 2));
         cube.ApplyRoomConfiguration(
             1, new Temperature(22.0), new Temperature(17.0), new Temperature(28.0), new Temperature(6.0),
             0.5, new Temperature(11.0), 10, 30, 60, DayOfWeek.Monday, 7);
@@ -657,15 +657,15 @@ public class AdminViewModelTests : IDisposable
     public async Task The_search_offers_the_device_and_the_assignment_needs_name_and_confirmation()
     {
         var h = await CreateAsync();
-        h.Admin.Found.Enqueue(new FoundDevice(DeviceType.ShutterContact, 4, new RadioAddress(0x0A0B0E), "JEQ0000009"));
+        h.Admin.Found.Enqueue(new FoundDevice(DeviceType.ShutterContact, 4, new RadioAddress(0x0A0B0E), "JEQTEST005"));
 
         await h.ViewModel.SearchNewDeviceCommand.ExecuteAsync(null);
 
         h.ViewModel.FoundDevice.Should().NotBeNull();
-        h.ViewModel.FoundDeviceText.Should().Contain("0A0B0E").And.Contain("JEQ0000009")
+        h.ViewModel.FoundDeviceText.Should().Contain("0A0B0E").And.Contain("JEQTEST005")
             .And.Contain("Fensterkontakt");
         // Der vorbelegte Name wird zum Cube gesendet und darf nicht von der UI-Sprache abhängen.
-        h.ViewModel.AssignDeviceName.Should().Be("JEQ0000009");
+        h.ViewModel.AssignDeviceName.Should().Be("JEQTEST005");
         h.ViewModel.AssignFoundDeviceCommand.CanExecute(null).Should().BeFalse("ohne Bestätigung");
 
         h.ViewModel.SelectedAssignTarget = h.ViewModel.RoomOptions.Single(option => option.Id == 1);
@@ -711,7 +711,7 @@ public class AdminViewModelTests : IDisposable
     {
         var h = await CreateAsync();
         await h.ViewModel.ReadNetworkCommand.ExecuteAsync(null);
-        h.ViewModel.NetworkIp.Should().Be("192.168.178.3");
+        h.ViewModel.NetworkIp.Should().Be("10.0.0.4");
         h.ViewModel.NetworkDhcp.Should().BeTrue();
 
         h.ViewModel.SendNetworkCommand.CanExecute(null).Should().BeFalse();
@@ -723,7 +723,7 @@ public class AdminViewModelTests : IDisposable
         h.Network.Written.Should().BeEmpty();
 
         h.ViewModel.DismissErrorCommand.Execute(null);
-        h.ViewModel.NetworkGateway = "192.168.178.1";
+        h.ViewModel.NetworkGateway = "10.0.0.9";
         await h.ViewModel.SendNetworkCommand.ExecuteAsync(null);
         h.Network.Written.Should().ContainSingle();
         h.ViewModel.ConfirmNetwork.Should().BeFalse();
@@ -733,13 +733,13 @@ public class AdminViewModelTests : IDisposable
     public async Task Network_read_shows_configured_and_active_ip_separately()
     {
         var h = await CreateAsync();
-        // Hardwarebeleg: DHCP aktiv, gespeicherte IP 192.168.0.222, erreichbar unter 127.0.0.1.
+        // Hardwarebeleg: DHCP aktiv, gespeicherte IP 10.0.0.1, erreichbar unter 127.0.0.1.
         h.Network.Configuration = new CubeNetworkConfiguration(
-            "192.168.0.222", "255.255.0.0", "192.168.0.1", "192.168.0.1", "0.0.0.0", true);
+            "10.0.0.1", "255.255.0.0", "10.0.0.2", "10.0.0.2", "0.0.0.0", true);
 
         await h.ViewModel.ReadNetworkCommand.ExecuteAsync(null);
 
-        h.ViewModel.NetworkIp.Should().Be("192.168.0.222");
+        h.ViewModel.NetworkIp.Should().Be("10.0.0.1");
         h.ViewModel.NetworkActiveIp.Should().Be("127.0.0.1");
         h.ViewModel.NetworkDhcp.Should().BeTrue();
     }
@@ -750,7 +750,7 @@ public class AdminViewModelTests : IDisposable
         var h = await CreateAsync();
         h.ViewModel.ReadNetworkCommand.CanExecute(null).Should().BeTrue();
 
-        h.ViewModel.Host = "192.168.10.60";
+        h.ViewModel.Host = "10.0.0.10";
 
         h.ViewModel.ReadNetworkCommand.CanExecute(null).Should().BeFalse();
         await h.ViewModel.ReadNetworkCommand.ExecuteAsync(null);
@@ -827,7 +827,7 @@ public class AdminViewModelTests : IDisposable
         h.Maintenance.Calls.Should().BeEmpty("die Vorschau darf noch nichts senden");
         vm.WritePreviewText.Should().Contain("Neustart").And.Contain("Konfiguration");
         await vm.ConfirmWriteCommand.ExecuteAsync(null);
-        h.Maintenance.Calls.Should().ContainSingle().Which.Should().Be("reboot:JEQ0001234@127.0.0.1");
+        h.Maintenance.Calls.Should().ContainSingle().Which.Should().Be("reboot:JEQTEST001@127.0.0.1");
         vm.ConfirmReboot.Should().BeFalse();
 
         vm.ConfirmFactoryReset = true;
@@ -849,7 +849,7 @@ public class AdminViewModelTests : IDisposable
         await h.ViewModel.ExportDiagnosticsCommand.ExecuteAsync(null);
 
         var file = Directory.GetFiles(_reports, "maxcube-diagnose-*.txt").Should().ContainSingle().Subject;
-        File.ReadAllText(file).Should().Contain("JEQ0001234").And.Contain("Firmware 275");
+        File.ReadAllText(file).Should().Contain("JEQTEST001").And.Contain("Firmware 275");
         h.ViewModel.DiagnosticText.Should().Contain("Gespeichert unter").And.Contain("Diagnosebericht");
     }
 
@@ -1275,7 +1275,7 @@ public class AdminViewModelTests : IDisposable
         public Func<CancellationToken, Task>? ReadHook { get; set; }
 
         public CubeNetworkConfiguration Configuration { get; set; } = new(
-            "192.168.178.3", "255.255.255.0", "192.168.178.1", "192.168.178.1", "8.8.8.8", true);
+            "10.0.0.4", "255.255.255.0", "10.0.0.9", "10.0.0.9", "8.8.8.8", true);
 
         public async Task<CubeNetworkConfiguration> ReadAsync(
             string serialNumber, string ipAddress, CancellationToken cancellationToken = default)

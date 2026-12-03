@@ -13,7 +13,7 @@ namespace MaxCube.Infrastructure.Tests;
 /// <summary>Gremium Runde 5: UDP-Netzwerkkonfiguration gegen einen Loopback-Fake-Cube.</summary>
 public class UdpNetworkConfiguratorTests
 {
-    private static byte[] Response(byte opcode, byte[] data, string serial = "JEQ0001234")
+    private static byte[] Response(byte opcode, byte[] data, string serial = "JEQTEST001")
     {
         var bytes = new List<byte>(Encoding.ASCII.GetBytes("eQ3Max*\0"));
         bytes.AddRange(Encoding.ASCII.GetBytes(serial.PadRight(10, '*')));
@@ -27,7 +27,7 @@ public class UdpNetworkConfiguratorTests
     {
         var data = new List<byte>();
         // Java-Reihenfolge: IP, Gateway, Maske, DNS1, DNS2 (CubeUdpRequestFactory.java:45-47).
-        foreach (var address in new[] { "192.168.178.3", "192.168.178.1", "255.255.255.0", "192.168.178.1", "8.8.8.8" })
+        foreach (var address in new[] { "10.0.0.4", "10.0.0.9", "255.255.255.0", "10.0.0.9", "8.8.8.8" })
         {
             data.AddRange(IPAddress.Parse(address).GetAddressBytes());
         }
@@ -40,12 +40,12 @@ public class UdpNetworkConfiguratorTests
     [Fact]
     public void The_request_has_signature_serial_opcode_and_payload()
     {
-        var request = CubeUdpCodec.BuildRequest("JEQ0001234", CubeUdpCodec.GetNetworkConfiguration);
+        var request = CubeUdpCodec.BuildRequest("JEQTEST001", CubeUdpCodec.GetNetworkConfiguration);
 
         request.Should().HaveCount(19);
         Encoding.ASCII.GetString(request, 0, 7).Should().Be("eQ3Max*");
         request[7].Should().Be(0);
-        Encoding.ASCII.GetString(request, 8, 10).Should().Be("JEQ0001234");
+        Encoding.ASCII.GetString(request, 8, 10).Should().Be("JEQTEST001");
         request[18].Should().Be((byte)'c');
         CubeUdpCodec.BuildRequest("JEQ1", (byte)'C', [1, 2])[8..18].Should().Equal(Encoding.ASCII.GetBytes("JEQ1******"));
     }
@@ -53,11 +53,11 @@ public class UdpNetworkConfiguratorTests
     [Fact]
     public void The_reboot_request_uses_the_manufacturer_opcode_without_payload()
     {
-        var request = CubeUdpCodec.BuildRequest("JEQ0001234", CubeUdpCodec.Reboot);
+        var request = CubeUdpCodec.BuildRequest("JEQTEST001", CubeUdpCodec.Reboot);
 
         request.Should().HaveCount(19);
         request[18].Should().Be((byte)'R');
-        Encoding.ASCII.GetString(request, 8, 10).Should().Be("JEQ0001234");
+        Encoding.ASCII.GetString(request, 8, 10).Should().Be("JEQTEST001");
     }
 
     [Fact]
@@ -69,7 +69,7 @@ public class UdpNetworkConfiguratorTests
         var written = CubeUdpCodec.EncodeNetwork(read with { Dhcp = true }, data);
 
         read.Should().Be(new CubeNetworkConfiguration(
-            "192.168.178.3", "255.255.255.0", "192.168.178.1", "192.168.178.1", "8.8.8.8", false));
+            "10.0.0.4", "255.255.255.0", "10.0.0.9", "10.0.0.9", "8.8.8.8", false));
         written.Should().HaveCount(22);
         written[20].Should().Be(1);
         written[21].Should().Be(7, "das Verschlüsselungs-Flag wird unverändert zurückgeschrieben");
@@ -79,16 +79,16 @@ public class UdpNetworkConfiguratorTests
     [Fact]
     public void Hardware_capture_decodes_gateway_before_subnet_mask()
     {
-        // FAKT (Hardware 25.11.2026): rohe c-Antwort von 192.168.10.60,
-        // 42 Byte, Seriennummer JEQ0355273, Opcode 'c'.
+        // FAKT (Hardware 25.11.2026): rohe c-Antwort von 10.0.0.10,
+        // 42 Byte, Seriennummer JEQTEST011, Opcode 'c'.
         var datagram = Convert.FromHexString(
-            "6551334D617841704A4551303335353237333E63C0A800DEC0A80001FFFF0000C0A80001000000000101");
-        var payload = CubeUdpCodec.ParseResponse(datagram, "JEQ0355273", CubeUdpCodec.GetNetworkConfiguration);
+            "6551334D617841704A4551544553543031313E630A0000010A000002FFFF00000A000002000000000101");
+        var payload = CubeUdpCodec.ParseResponse(datagram, "JEQTEST011", CubeUdpCodec.GetNetworkConfiguration);
 
         var configuration = CubeUdpCodec.DecodeNetwork(payload);
 
         configuration.Should().Be(new CubeNetworkConfiguration(
-            "192.168.0.222", "255.255.0.0", "192.168.0.1", "192.168.0.1", "0.0.0.0", true));
+            "10.0.0.1", "255.255.0.0", "10.0.0.2", "10.0.0.2", "0.0.0.0", true));
         CubeUdpCodec.EncodeNetwork(configuration, payload).Should().Equal(payload);
     }
 
@@ -109,11 +109,11 @@ public class UdpNetworkConfiguratorTests
     [Fact]
     public void Foreign_or_malformed_responses_are_rejected()
     {
-        FluentActions.Invoking(() => CubeUdpCodec.ParseResponse(new byte[5], "JEQ0001234", (byte)'c'))
+        FluentActions.Invoking(() => CubeUdpCodec.ParseResponse(new byte[5], "JEQTEST001", (byte)'c'))
             .Should().Throw<CubeCommunicationFailedException>();
-        FluentActions.Invoking(() => CubeUdpCodec.ParseResponse(Response((byte)'h', []), "JEQ0001234", (byte)'c'))
+        FluentActions.Invoking(() => CubeUdpCodec.ParseResponse(Response((byte)'h', []), "JEQTEST001", (byte)'c'))
             .Should().Throw<CubeCommunicationFailedException>();
-        FluentActions.Invoking(() => CubeUdpCodec.ParseResponse(Response((byte)'c', [], "JEQ9999999"), "JEQ0001234", (byte)'c'))
+        FluentActions.Invoking(() => CubeUdpCodec.ParseResponse(Response((byte)'c', [], "JEQTEST012"), "JEQTEST001", (byte)'c'))
             .Should().Throw<CubeCommunicationFailedException>().WithMessage("*different cube*");
         FluentActions.Invoking(() => CubeUdpCodec.DecodeNetwork(new byte[10]))
             .Should().Throw<CubeCommunicationFailedException>();
@@ -138,14 +138,14 @@ public class UdpNetworkConfiguratorTests
         });
         var configurator = new UdpNetworkConfigurator(port);
 
-        var read = await configurator.ReadAsync("JEQ0001234", "127.0.0.1");
-        await configurator.WriteAsync("JEQ0001234", "127.0.0.1", read with { Dhcp = true, IpAddress = "192.168.178.9" });
+        var read = await configurator.ReadAsync("JEQTEST001", "127.0.0.1");
+        await configurator.WriteAsync("JEQTEST001", "127.0.0.1", read with { Dhcp = true, IpAddress = "10.0.0.11" });
         await server.WaitAsync(TimeSpan.FromSeconds(5));
 
-        read.IpAddress.Should().Be("192.168.178.3");
+        read.IpAddress.Should().Be("10.0.0.4");
         received.Select(packet => (char)packet[18]).Should().Equal('c', 'c', 'C');
         var write = received[2];
-        write[19..23].Should().Equal(192, 168, 178, 9);
+        write[19..23].Should().Equal(10, 0, 0, 11);
         write[19 + 20].Should().Be(1);
         write[19 + 21].Should().Be(7);
     }
@@ -171,10 +171,10 @@ public class UdpNetworkConfiguratorTests
         }, timeout.Token);
 
         var configuration = await new UdpNetworkConfigurator(port)
-            .ReadAsync("JEQ0001234", "127.0.0.1", timeout.Token);
+            .ReadAsync("JEQTEST001", "127.0.0.1", timeout.Token);
         await server;
 
-        configuration.IpAddress.Should().Be("192.168.178.3");
+        configuration.IpAddress.Should().Be("10.0.0.4");
         requests.Should().Be(1, "die gültige Antwort kommt im selben 2-s-Fenster ohne erneuten Request");
     }
 
@@ -186,7 +186,7 @@ public class UdpNetworkConfiguratorTests
         var configurator = new UdpNetworkConfigurator(port);
         using var cancel = new CancellationTokenSource(TimeSpan.FromMilliseconds(500));
 
-        var act = () => configurator.ReadAsync("JEQ0001234", "127.0.0.1", cancel.Token);
+        var act = () => configurator.ReadAsync("JEQTEST001", "127.0.0.1", cancel.Token);
 
         await act.Should().ThrowAsync<OperationCanceledException>();
     }
@@ -196,7 +196,7 @@ public class UdpNetworkConfiguratorTests
     {
         var configurator = new UdpNetworkConfigurator();
 
-        var act = () => configurator.ReadAsync("JEQ0001234", "not-an-ip");
+        var act = () => configurator.ReadAsync("JEQTEST001", "not-an-ip");
 
         await act.Should().ThrowAsync<ArgumentException>();
     }
@@ -220,12 +220,12 @@ public class UdpNetworkConfiguratorTests
         // Vor dem Port-Gate bindet die zweite Instanz denselben Port 23272 und endet
         // sofort in einer rohen SocketException (Kundenlog 27.11., 11:48:17).
         var results = await Task.WhenAll(
-            new UdpNetworkConfigurator(port).ReadAsync("JEQ0001234", "127.0.0.1", timeout.Token),
-            new UdpNetworkConfigurator(port).ReadAsync("JEQ0001234", "127.0.0.1", timeout.Token));
+            new UdpNetworkConfigurator(port).ReadAsync("JEQTEST001", "127.0.0.1", timeout.Token),
+            new UdpNetworkConfigurator(port).ReadAsync("JEQTEST001", "127.0.0.1", timeout.Token));
 
         await server;
         results.Should().HaveCount(2)
-            .And.OnlyContain(configuration => configuration.IpAddress == "192.168.178.3");
+            .And.OnlyContain(configuration => configuration.IpAddress == "10.0.0.4");
     }
 
     [Fact]
@@ -235,7 +235,7 @@ public class UdpNetworkConfiguratorTests
         // Der feste lokale Port ist bereits belegt (z. B. durch einen parallelen Auto-Read).
         using var blocker = new UdpClient(new IPEndPoint(IPAddress.Any, CubeUdpCodec.Port));
 
-        var act = () => configurator.ReadAsync("JEQ0001234", "127.0.0.1");
+        var act = () => configurator.ReadAsync("JEQTEST001", "127.0.0.1");
 
         var exception = await act.Should().ThrowAsync<CubeCommunicationFailedException>();
         exception.Which.Message.Should().Contain(CubeUdpCodec.Port.ToString());
