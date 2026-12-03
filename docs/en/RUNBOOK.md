@@ -50,7 +50,7 @@ Both scripts look for a .NET 10 SDK, build incrementally, and start the desktop 
 sequenceDiagram
   actor B as Betreiber
   participant UI as App
-  participant C as Cube 192.168.10.60
+  participant C as Cube <cube-ip>
   B->>UI: Host/IP + Port 62910
   B->>UI: „Verbinden“
   UI->>C: TCP + H:-Handshake, Firmware-Guard 273..275

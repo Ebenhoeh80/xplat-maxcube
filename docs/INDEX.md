@@ -45,7 +45,7 @@ Zehn Zieldateien des Auftrags – eine Root-Datei und neun Dateien in `docs/`. S
 | Fehlerbehebung | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | Selbsttest-Exitcodes, MAX-Codes, Logs, Schreibsymptome |
 | Runbook | [RUNBOOK.md](RUNBOOK.md) | Start/Stopp, Backup/Restore, Konfigurationssendung, Hardwaretest |
 | Wiki-Anbindung | [SECOND_BRAIN.md](SECOND_BRAIN.md) | SecondBrain-Regeln, Lessons Learned, Rückkopplung nach Hardwaretest |
-| Hardwarebeleg | [HARDWARE-VERIFY.md](HARDWARE-VERIFY.md) | Original-Cube `192.168.10.60`: Discovery-Korrektur, `0x11` Komfort/Eco, Rücksetzung, Mitschnitt |
+| Hardwarebeleg | [HARDWARE-VERIFY.md](HARDWARE-VERIFY.md) | Original-Cube `<cube-ip>`: Discovery-Korrektur, `0x11` Komfort/Eco, Rücksetzung, Mitschnitt |
 
 Dieses [INDEX.md](INDEX.md) bleibt das Verzeichnis der **Analysequellen**; die zehn Dateien oben sind die **Betriebs-/Entwicklungsdokumentation**. Dateinamen werden case-sensitiv geschrieben; `docs/ARCHITECTURE.md` und `docs/architecture-rea.md` sind zwei verschiedene Dokumente.
 

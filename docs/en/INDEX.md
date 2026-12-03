@@ -47,7 +47,7 @@ Ten target files of the assignment – one root file and nine files in `docs/`. 
 | Troubleshooting | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | self-test exit codes, MAX codes, logs, write symptoms |
 | Runbook | [RUNBOOK.md](RUNBOOK.md) | start/stop, backup/restore, configuration sending, hardware test |
 | Wiki integration | [SECOND_BRAIN.md](SECOND_BRAIN.md) | SecondBrain rules, lessons learned, feedback after hardware test |
-| Hardware evidence | [HARDWARE-VERIFY.md](HARDWARE-VERIFY.md) | original cube `192.168.10.60`: discovery correction, `0x11` comfort/eco, reset, capture |
+| Hardware evidence | [HARDWARE-VERIFY.md](HARDWARE-VERIFY.md) | original cube `<cube-ip>`: discovery correction, `0x11` comfort/eco, reset, capture |
 
 This [INDEX.md](INDEX.md) remains the directory of **analysis sources**; the ten files above are the **operations/development documentation**. File names are written case-sensitively; `docs/ARCHITECTURE.md` and `docs/architecture-rea.md` are two different documents.
 

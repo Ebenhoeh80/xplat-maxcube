@@ -160,7 +160,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (WSL2) — Domain 64, Application 84, Protocol 198, Infrastructure 66, UI 107 — and
   `--selfcheck` `OK`. New regression tests cover the offline lock and cancellation of the
   network write path, log retention and a throwing `StateChanged` subscriber. With the
-  user-released endpoint `192.168.10.60:62910` (HA integration disabled), the read-only opt-in
+  user-released endpoint `<cube-ip>:62910` (HA integration disabled), the read-only opt-in
   hardware test `Hardware_disconnect_releases_the_only_cube_session` also passed 1/1. After
   installing `Microsoft.WindowsDesktop.App 10.0.15`, the real desktop window started and a
   `PrintWindow` screenshot evaluated with Windows OCR showed the rendered UI (host/port,
@@ -170,7 +170,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (Domain 64, Application 84, Protocol 198, Infrastructure 66, UI 107), `--selfcheck` `OK`. Neue
   Regressionstests decken Offline-Sperre und Abbruch des Netzwerk-Schreibpfads, die
   Log-Aufbewahrung und einen werfenden `StateChanged`-Subscriber ab. Mit dem freigegebenen
-  Endpoint `192.168.10.60:62910` (HA-Integration deaktiviert) lief auch der rein lesende
+  Endpoint `<cube-ip>:62910` (HA-Integration deaktiviert) lief auch der rein lesende
   opt-in-Hardwaretest `Hardware_disconnect_releases_the_only_cube_session` 1/1 grün. Nach
   Installation des `Microsoft.WindowsDesktop.App 10.0.15` startete das echte Desktop-Fenster,
   und ein per Windows-OCR ausgewerteter `PrintWindow`-Screenshot zeigte die gerenderte Oberfläche
@@ -576,8 +576,8 @@ beim Aktivieren automatisch. Nie wird ein Default- oder Cache-Wert als Live ausg
 
 - Verbindungsabbruch setzt alle Bereichsstatus auf „nicht gelesen“ und leert
   Firmware-, Funkauslastungs- und Diagnosetext.
-- Lesende Hardwareverifikation gegen `192.168.10.60:62910` bestätigt unveränderte
-  Baseline (Serial `JEQ0355273`, FW `275`, 6 Räume, 9 Geräte).
+- Lesende Hardwareverifikation gegen `<cube-ip>:62910` bestätigt unveränderte
+  Baseline (Serial `<cube-serial>`, FW `275`, 6 Räume, 9 Geräte).
 
 ### scope
 
@@ -592,7 +592,7 @@ First public release under the name **xplat-maxcube**.
 ### Hinzugefügt
 
 - Golden-capture protocol tests built from real hardware traffic of the original
-  Cube (`192.168.10.60`, serial `JEQ0355273`, firmware `275`).
+  Cube (`<cube-ip>`, serial `<cube-serial>`, firmware `275`).
 - Wire-format test for the Java-style group-header variant of `0x20`/`0x21`.
 - Real 42-byte UDP `c` response fixture with decoded gateway and subnet mask.
 - Repository documentation: `README.md`, `LICENSE` (MIT), `CHANGELOG.md`,

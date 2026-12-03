@@ -15,7 +15,7 @@ flowchart TB
     RPT[(reports/)]
   end
   subgraph LAN["Lokales Netz (semi-vertraut)"]
-    C[MAX! Cube 192.168.10.60]
+    C[MAX! Cube <cube-ip>]
   end
   Internet[Internet / MAX! Cloud] -. "keine Verbindung" .- S
   U --> UI --> S

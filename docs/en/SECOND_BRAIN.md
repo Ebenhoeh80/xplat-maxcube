@@ -52,9 +52,9 @@
 | Original `architecture.md` and new developer documentation collided on case-insensitive NTFS | REA as-built documentation preserved as `docs/architecture-rea.md` (319 lines, coverage with `raw/.../architecture.md`), new documentation under `docs/ARCHITECTURE.md`; [INDEX.md](INDEX.md) updated |
 | Broadcast at startup would be a privacy/network intrusion without user action | UDP only via "Search for cube"; `--selfcheck` sends nothing (`docs/features.md:41`, `Program.cs:26-29`) |
 
-## 5. Feedback after hardware verification (192.168.10.60)
+## 5. Feedback after hardware verification (<cube-ip>)
 
-**FACT (25.11.2026):** The verification against the real cube has been performed. Auto-discovery was faulty with an ephemeral local UDP port and works after binding to port `23272` (`hits: 1`, `192.168.10.60`, serial number `JEQ0355273`, firmware `275`). Sending the default configuration `0x11` with comfort 22.0 °C / eco 17.0 °C was effective on the cube; the state was then reset to 21.5 °C / 16.5 °C and confirmed read-only. Details and captures: [HARDWARE-VERIFY.md](HARDWARE-VERIFY.md).
+**FACT (25.11.2026):** The verification against the real cube has been performed. Auto-discovery was faulty with an ephemeral local UDP port and works after binding to port `23272` (`hits: 1`, `<cube-ip>`, serial number `<cube-serial>`, firmware `275`). Sending the default configuration `0x11` with comfort 22.0 °C / eco 17.0 °C was effective on the cube; the state was then reset to 21.5 °C / 16.5 °C and confirmed read-only. Details and captures: [HARDWARE-VERIFY.md](HARDWARE-VERIFY.md).
 
 When real hardware findings are available, the order is:
 

@@ -300,7 +300,7 @@ sequenceDiagram
 - Signatures: `eQ3MaxAp` (regular) and `eQ3MaxBl` (bootloader); bootloader loses against a regular reply with the same serial number (`:34-65,68-105`).
 - Multicast join may fail in containers; broadcast remains usable (`UdpDiscoveryTransport.cs:26-36`).
 - Discovery firmware is **decimal**, TCP header **hexadecimal**; discovery values are therefore not fed into the firmware guard (`CubeDiscoveryService.cs:8-12,10-11`).
-- **FACT (hardware 25.11.2026, `192.168.10.60`):** response 26 bytes, `eQ3MaxAp` + 10 bytes serial number + `>I` + 2 bytes firmware (decimal) + 2 bytes unknown + `0x01 0x13`; the parser yielded `192.168.10.60`, `JEQ0355273`, firmware `275`. Capture in [HARDWARE-VERIFY.md](HARDWARE-VERIFY.md) §3.3. Bootloader response remains `UNKNOWN`.
+- **FACT (hardware 25.11.2026, `<cube-ip>`):** response 26 bytes, `eQ3MaxAp` + 10 bytes serial number + `>I` + 2 bytes firmware (decimal) + 2 bytes unknown + `0x01 0x13`; the parser yielded `<cube-ip>`, `<cube-serial>`, firmware `275`. Capture in [HARDWARE-VERIFY.md](HARDWARE-VERIFY.md) §3.3. Bootloader response remains `UNKNOWN`.
 
 ## 4. Error contract
 

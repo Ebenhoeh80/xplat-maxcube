@@ -297,7 +297,7 @@ mode labels, device states and error hints (`CHANGELOG.md`, §17 of
 
 **FACT (2026-11-25, authorised hardware check):** discovery, `0x11`
 comfort/eco, `0x12`, `0x20`–`0x23`, `m:`, `w:`, `v:` and `z:` were sent to the
-original Cube `192.168.10.60` and acknowledged; the Cube state was restored to
+original Cube `<cube-ip>` and acknowledged; the Cube state was restored to
 21.5 °C / 16.5 °C and confirmed read-only (`docs/HARDWARE-VERIFY.md`). The
 functional acceptance by the thermostats is only partially read-back verified.
 

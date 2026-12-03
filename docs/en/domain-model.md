@@ -180,7 +180,7 @@ A `Room` bundles heating devices, temperatures, operating modes, weekly profile 
 | `stateInfo` | `DeviceStateInfo` | `NotInitialized` | `Device.java:24` |
 | `radioState` | `RadioState` | `Ok` | `Device.java:25` |
 
-The DTO deliberately deviates: `radioAddress=-1`, `serialNumber="EEE0000000"`, `name="GENERIC DEVICE"`, `deviceType=GenericDevice`, `state=null`, `stateInfo=Valid`, `radioState=Ok` (`decompiled/essentials/sources/de/eq3/max/cl/dto/Device.java:5-11`). `NewDevice` knows only radio address, serial number and type with the same placeholder defaults (`cl/dto/NewDevice.java:5-7`).
+The DTO deliberately deviates: `radioAddress=-1`, `serialNumber="<cube-serial>"`, `name="GENERIC DEVICE"`, `deviceType=GenericDevice`, `state=null`, `stateInfo=Valid`, `radioState=Ok` (`decompiled/essentials/sources/de/eq3/max/cl/dto/Device.java:5-11`). `NewDevice` knows only radio address, serial number and type with the same placeholder defaults (`cl/dto/NewDevice.java:5-7`).
 
 ### 4.3 Behavior
 
@@ -386,7 +386,7 @@ DTO: `stop` is `Date` with `@NotNull`, `temperature` is `double` with `@Range(0.
 | Object | Purpose / properties | Source |
 | --- | --- | --- |
 | `NewDevice` | Device in discovery mode: radio address, serial number, type | `cubestate/NewDevice.java:1`; DTO `cl/dto/NewDevice.java:4-7` |
-| `NetworkConfiguration` | IP, subnet, gateway, DNS1, DNS2, DHCP, encryption. Defaults `192.168.0.123`, `255.255.255.0`, `192.168.0.1`, `192.168.0.1`, `192.168.0.1`, `dhcpEnabled=true`, `encryptionEnabled` without default | `cubestate/NetworkConfiguration.java:7-24`; DTO `cl/dto/NetworkConfiguration.java:5-10` (without `encryptionEnabled`) |
+| `NetworkConfiguration` | IP, subnet, gateway, DNS1, DNS2, DHCP, encryption. Defaults `<cube-ip>`, `255.255.255.0`, `<cube-ip>`, `<cube-ip>`, `<cube-ip>`, `dhcpEnabled=true`, `encryptionEnabled` without default | `cubestate/NetworkConfiguration.java:7-24`; DTO `cl/dto/NetworkConfiguration.java:5-10` (without `encryptionEnabled`) |
 | `PushButtonConfiguration` | `upperKey`, `lowerKey`, each `PushButtonKeyConfiguration` | `cubestate/PushButtonConfiguration.java:4-6` |
 | `PushButtonKeyConfiguration` / `PushButtonKeyMode` | Button assignment and mode | `cubestate/PushButtonKeyConfiguration.java:1`, `cubestate/PushButtonKeyMode.java:1` |
 | `DaylightSavingConfiguration` | Summer/winter time parameters for `adjustTimeZoneConfiguration` | `MaxLocalApi.java:197`, `cubestate/DaylightSavingConfiguration.java:1` |
@@ -465,7 +465,7 @@ Error code mapping (excerpt, full table `extracted/essentials/errorcodes.propert
 | Cube state | `cubestate.MaxCubeState` | `cl.dto.MaxCubeState` | DTO has `house=new House()`, `rooms=[]`, `@XmlRootElement`; AL additionally has `invCube`, `rawState`, `illegalLoginCount`, `deviceAppUrl` | `MaxCubeState.java:12-33`; `cl/dto/MaxCubeState.java:9-21` |
 | House | `cubestate.House` | `cl.dto.House` | DTO house is a simple container | `House.java:7-9`; `cl/dto/House.java:1` |
 | Room | `cubestate.Room` (implements `IRoom`) | `cl.dto.Room` | DTO: `id=-1`, `order=-1`, `name="GENERIC ROOM"`, `isTemperatureControllable/stateDirty/stateChanged` as explicit fields | `Room.java:14-64`; `cl/dto/Room.java:9-35` |
-| Device | `cubestate.Device` | `cl.dto.Device` | DTO: `radioAddress=-1`, `EEE0000000`, `GENERIC DEVICE`, `GenericDevice`, `stateInfo=Valid` | `Device.java:13-25`; `cl/dto/Device.java:5-11` |
+| Device | `cubestate.Device` | `cl.dto.Device` | DTO: `radioAddress=-1`, `<cube-serial>`, `GENERIC DEVICE`, `GenericDevice`, `stateInfo=Valid` | `Device.java:13-25`; `cl/dto/Device.java:5-11` |
 | New device | `cubestate.NewDevice` / `INewDevice` | `cl.dto.NewDevice` | DTO only 3 fields | `cubestate/NewDevice.java:1`; `cl/dto/NewDevice.java:4-7` |
 | Device state (base) | `devices.AbstractDeviceState` / `IDeviceState` | `cl.dto.DeviceState` | DTO abstract without fields | `devices/AbstractDeviceState.java:4-19`; `cl/dto/DeviceState.java:4-5` |
 | Radiator thermostat state | `devices.HeatingThermostatDeviceState` | `cl.dto.HeatingThermostatDeviceState` | AL knows boost, profile, descaling, valve; DTO only 4 fields | `HeatingThermostatDeviceState.java:17-40`; `cl/dto/HeatingThermostatDeviceState.java:5-8` |

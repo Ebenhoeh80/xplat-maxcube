@@ -105,7 +105,7 @@ If indices 7/8 are missing, `cubeDate = null` is set (`MaxCubeStateFactory.java:
 **Authentic example (INFERENCE regarding concrete values, format source-evidenced); corrected 24.11.2026: field 7 is hexadecimal `1a0b18` = 26.11.24, not decimal `261124`:**
 
 ```text
-H:JEQ0001234,1d2a3c,111,00,00,05,1f,1a0b18,0c1e,3,0002
+H:<cube-serial>,1d2a3c,111,00,00,05,1f,1a0b18,0c1e,3,0002
 ```
 
 ### 3.3 State / lifecycle
@@ -204,7 +204,7 @@ All examples show the exact wire string without representable `\r\n` (CRLF is pr
 
 | No. | Command | Syntax | Meaning | Example | Response | Source location |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Identify/hello | `H:` line from cube | Serial number, RF address, firmware, optionally duty/date | `H:JEQ0001234,1d2a3c,111` | – (initial frame) | `CubeConnection.java:53-62` |
+| 1 | Identify/hello | `H:` line from cube | Serial number, RF address, firmware, optionally duty/date | `H:<cube-serial>,1d2a3c,111` | – (initial frame) | `CubeConnection.java:53-62` |
 | 2 | Query device list | `l:\r\n` | Delivers complete device list | `l:` | `L:<base64>` | `ListDevicesCubeCommand.java:16-24` |
 | 3 | Query configuration | `c:<adrHex24>\r\n` | Configuration of a device/cube | `c:1d2a3c` | `C:1d2a3c,<base64>` | `GetConfigurationCubeCommand.java:26-35` |
 | 4 | Send metadata | `m:<index2>,<utf8Bytes>\r\n` | Metadata in blocks (1900 bytes/block) | `m:00,{"rooms":[...]}` | `A:` (per block) | `SendMetadataCubeCommand.java:42-51` |
@@ -619,8 +619,8 @@ All `Cube*Exception` classes inherit from `CubeException` → `ApplicationExcept
 The following sequence is reconstructed from the receive and send paths. Concrete payload values are **examples (INFERENCE)**; order and opcode sequence are source-evidenced.
 
 ```text
-[App]  TCP connect 192.168.1.42:62910
-[Cube] H:JEQ0001234,1d2a3c,111,00,00,05,1f,1a0b18,0c1e,3,0002
+[App]  TCP connect <cube-ip>:62910
+[Cube] H:<cube-serial>,1d2a3c,111,00,00,05,1f,1a0b18,0c1e,3,0002
 [App]  socket.setSoTimeout(70000)
 [Cube] C:1d2a3c,AQABHQoD...          (Cube-Konfiguration; in RawCubeState gemerkt)
 [Cube] C:1d2a01,AQABHQoD...          (Geräte-Konfiguration)
