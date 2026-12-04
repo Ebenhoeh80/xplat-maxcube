@@ -191,6 +191,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Radio writes (room temperature, control mode, week profile, room configuration, valve functions, wall thermostat display, wake-up) are refused while the last radio reading is at least 90 % duty cycle, for 180 s after that reading. Earlier, only a warning appeared at 80 %, and writes continued. The pause prevents bursts of retries at high utilization, as observed on the Cube (`docs/HARDWARE-VERIFY.md:232`; ha-maxcube `const.py:21`).
 
+### Documentation
+
+- Evidence levels corrected: `0x22` (group address) is protocol-evidenced; the 7+6 read-back applies to the `0x11` fields, not the weekly program; the duty-cycle meaning follows Bouni `protocol.md`; the cloud shutdown on 01.07.2023 is documented as an announcement, not a confirmed fact.
+
 ## [0.6.8] - 2026-11-26
 
 ### Fixed
