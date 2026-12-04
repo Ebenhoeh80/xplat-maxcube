@@ -30,7 +30,7 @@ bash start.sh
 
 Beide Skripte suchen ein .NET-10-SDK, bauen inkrementell und starten die Desktop-DLL (`start.cmd:8-43`, `start.sh:8-35`). Ohne SDK: veröffentlichtes self-contained Paket aus `publish/win-x64` oder `publish/linux-x64` starten (`ci.yml:39-69`).
 
-**Erwartung:** Fenster mit neun Reitern; Titel/Status zeigen Version `0.8.3` (`Directory.Build.props:3-5`, `AppVersionProvider.cs:13-24`).
+**Erwartung:** Fenster mit neun Reitern; Titel/Status zeigen Version `0.9.0` (`Directory.Build.props:3-5`, `AppVersionProvider.cs:13-24`).
 
 ### 1.2 Stopp
 
@@ -93,7 +93,7 @@ Inhalt: `maxcube.db`, `logs/`, `reports/`, `maxcube.lock` (`AppPaths.cs:20-28`).
 4. Alte App beenden, neue starten, kurz verbinden und eine lesende Ansicht prüfen.
 5. Bei Fehler: neue App beenden, alten Ordner wieder verwenden; optional DB aus Backup zurückkopieren.
 
-**Vorsicht:** Es gibt keine Schema-Rückwärtsmigration; `schema.version = 1` wird beim Start gesetzt (`SqliteStateStore.cs:97-115`).
+**Vorsicht:** Es gibt keine Schema-Rückwärtsmigration; `schema.version = 2` wird beim Start gesetzt (`SqliteStateStore.cs:97-115`).
 
 ### 2.4 Log- und Audit-Pflege
 

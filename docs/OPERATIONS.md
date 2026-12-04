@@ -113,7 +113,7 @@ Es gibt keinen Installer und keine Datenbankschema-Rückwärtsmigration. Rollbac
 3. Optional vorherige `maxcube.db` zurückkopieren, wenn Einstellungen/Audit wiederhergestellt werden sollen. Danach überschreibt der nächste Connect Räume/Geräte erneut vom Cube.
 4. `--selfcheck` ausführen.
 
-**Vorsicht:** `schema.version = 1` wird beim Start immer gesetzt; eine ältere App mit älterem Schema würde die Spalte `week_profile` nicht verstehen. Für Downgrades ist eine getestete Kopie der DB nötig (`SqliteStateStore.cs:97-115`).
+**Vorsicht:** `schema.version = 2` wird beim Start immer gesetzt (Schema 2 ergänzt `devices.battery_low`); eine ältere App mit älterem Schema würde die Spalte `week_profile` nicht verstehen. Für Downgrades ist eine getestete Kopie der DB nötig (`SqliteStateStore.cs:97-115`).
 
 ## 6. Backup und Recovery
 
