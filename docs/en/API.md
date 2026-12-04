@@ -75,7 +75,7 @@ File: `src/MaxCube.Application/Abstractions/ICubeAdminGateway.cs`.
 | `SetDisplayModeAsync(RadioAddress, bool showActualTemperature, ...)` | `0x82`, wall thermostats only | `:54-55` |
 | `Task<FoundDevice?> SearchNewDeviceAsync(TimeSpan window, ...)` | one learning window; `null` = no device | `:57-58` |
 | `EndInclusionAsync(...)` | `x:` ends learning mode | `:60` |
-| `SetGroupAddressAsync(...)` / `RemoveGroupAddressAsync(...)` | `0x22` / `0x23` (`INFERENCE`) | `:62-64` |
+| `SetGroupAddressAsync(...)` / `RemoveGroupAddressAsync(...)` | `0x22` (protocol-evidenced: Bouni `S-Message.md`) / `0x23` (`INFERENCE`) | `:62-64` |
 | `SetLinkPartnerAsync(..., bool add, ...)` | `0x20` add / `0x21` remove (`INFERENCE`) | `:66-68` |
 | `DeleteDevicesAsync(IReadOnlyList<RadioAddress>, bool factoryReset, ...)` | `t:`, 1..255 addresses | `:70-71` |
 | `WriteMetadataAsync(Cube, ...)` | `m:` blocks; only after byte-exact round trip of the unchanged state | `:73-77`, `CubeGateway.Admin.cs:99-103` |
@@ -255,7 +255,7 @@ Sample wire lines from tests: `n:003c`, `r:01,HSo8`, `i:000003e8,00000000`, `z:1
 | `SetRoomConfigurationCommand` | `0x11` | comfort, eco, max, min, offset, window temp, window duration; comfort/eco **FACT** on hardware 25.11.2026 (with radio delay), remaining fields only byte tests | `:48-73`, `docs/HARDWARE-VERIFY.md` §4 |
 | `SetRoomValveFunctionsCommand` | `0x12` | boost, angle/5, descaling, maxValveRaw, valveOffsetRaw; **INFERENCE** | `:75-139` |
 | `SetDisplayModeCommand` | `0x82` | 11 bytes; byte 10 `0x04`=actual, `0x00`=target; **live confirmed** | `:141-153` |
-| `SetGroupAddressCommand` | `0x22` | byte 10 = group ID; **INFERENCE** | `:155-165` |
+| `SetGroupAddressCommand` | `0x22` | protocol-evidenced (Bouni `S-Message.md`); byte 10 = group ID **INFERENCE** | `:155-165` |
 | `RemoveGroupAddressCommand` | `0x23` | 10 bytes; **INFERENCE** | `:167-172` |
 | `LinkPartnerCommand` | `0x20`/`0x21` | partner address 3 bytes big-endian + numeric type; **INFERENCE** | `:174-193` |
 | `SetRoomWeekTemperatureProfileCommand` | `0x10` | 7 or 6 switching points; 8..13 require two telegrams | `:195-215` |

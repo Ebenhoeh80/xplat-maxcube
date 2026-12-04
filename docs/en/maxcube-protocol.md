@@ -308,6 +308,7 @@ The seven uppercase opcodes and `g:` belong to a **second protocol**: HTTP reque
   - With `commandDiscarded == true`: `CubeCommunicationFailedException("Command discarded")` (`:36-38`).
 - Afterwards `MaxCubeAirtimeStatus(dutyCycle, discarded, freeSlots, null)` is created and only in `CubeGateway.commitDeviceRadiogram()` provided with `cubeState.getCubeDate()` (`DeviceSendCommand.java:49,66-69`; `CubeGateway.java:165-170`).
 - Duty cycle is additionally read from the `H:` header (index 5) (`MaxCubeStateFactory.java:120-122,143-144`).
+- **Meaning (externally evidenced, Bouni `protocol.md`, `S-Message.md`):** `dutyCycle` is the consumed share of the 1 % budget (36 s per hour), **not** percent of the hour: 2 % corresponds to 0.72 s of transmit time. According to Bouni, the cube stops transmitting at 99 %. The app's limits (80 % warning, 90 % write block) are its own buffers, not protocol constants.
 
 ### 7.6 `w:` – push-button configuration
 

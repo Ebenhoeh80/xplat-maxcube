@@ -192,6 +192,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Funkbefehle (Raumtemperatur, Betriebsmodus, Wochenprofil, Raumkonfiguration, Ventilfunktionen, Wandthermostat-Anzeige, Wake-up) werden abgelehnt, solange die letzte Funkmessung mindestens 90 % Funkauslastung zeigt, und 180 s nach dieser Messung. Bisher erschien ab 80 % nur ein Hinweis, und die Befehle wurden weiter gesendet. Die Pause verhindert Wiederholungsstürme bei hoher Auslastung, wie sie am Cube beobachtet wurden (`docs/HARDWARE-VERIFY.md:232`; ha-maxcube `const.py:21`).
 
+### Dokumentation
+
+- Belegstufen korrigiert: `0x22` (Gruppenadresse) ist protokollbelegt; der Read-back nach 7+6 gilt für die `0x11`-Felder, nicht für das Wochenprogramm; die Bedeutung des Funkbudgets folgt Bouni `protocol.md`; die Cloud-Abschaltung zum 01.07.2023 ist als Ankündigung dokumentiert, nicht als bestätigte Tatsache.
+
 ## [0.6.8] - 2026-11-26
 
 ### Behoben

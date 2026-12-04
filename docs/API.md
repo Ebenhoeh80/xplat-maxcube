@@ -73,7 +73,7 @@ Datei: `src/MaxCube.Application/Abstractions/ICubeAdminGateway.cs`.
 | `SetDisplayModeAsync(RadioAddress, bool showActualTemperature, ...)` | `0x82`, nur Wandthermostate | `:54-55` |
 | `Task<FoundDevice?> SearchNewDeviceAsync(TimeSpan window, ...)` | ein Anlernfenster; `null` = kein Gerät | `:57-58` |
 | `EndInclusionAsync(...)` | `x:` beendet Anlernmodus | `:60` |
-| `SetGroupAddressAsync(...)` / `RemoveGroupAddressAsync(...)` | `0x22` / `0x23` (`INFERENZ`) | `:62-64` |
+| `SetGroupAddressAsync(...)` / `RemoveGroupAddressAsync(...)` | `0x22` (Protokoll belegt: Bouni `S-Message.md`) / `0x23` (`INFERENZ`) | `:62-64` |
 | `SetLinkPartnerAsync(..., bool add, ...)` | `0x20` add / `0x21` remove (`INFERENZ`) | `:66-68` |
 | `DeleteDevicesAsync(IReadOnlyList<RadioAddress>, bool factoryReset, ...)` | `t:`, 1..255 Adressen | `:70-71` |
 | `WriteMetadataAsync(Cube, ...)` | `m:`-Blöcke; nur nach byte-genauer Rundreise des unveränderten Zustands | `:73-77`, `CubeGateway.Admin.cs:99-103` |
@@ -253,7 +253,7 @@ Beispiel-Wire-Zeilen aus Tests: `n:003c`, `r:01,HSo8`, `i:000003e8,00000000`, `z
 | `SetRoomConfigurationCommand` | `0x11` | Comfort, Eco, Max, Min, Offset, FensterTemp, FensterDauer; Komfort/Eco **FAKT** an Hardware 25.11.2026 (mit Funkverzögerung), die übrigen Felder weiterhin nur Byte-Tests | `:48-73`, `docs/HARDWARE-VERIFY.md` §4 |
 | `SetRoomValveFunctionsCommand` | `0x12` | Boost, Winkel/5, Entkalkung, MaxValveRaw, ValveOffsetRaw; **INFERENZ** | `:75-139` |
 | `SetDisplayModeCommand` | `0x82` | 11 Byte; Byte 10 `0x04`=Ist, `0x00`=Soll; **live bestätigt** | `:141-153` |
-| `SetGroupAddressCommand` | `0x22` | Byte 10 = Gruppen-ID; **INFERENZ** | `:155-165` |
+| `SetGroupAddressCommand` | `0x22` | Protokoll belegt (Bouni `S-Message.md`); Byte 10 = Gruppen-ID **INFERENZ** | `:155-165` |
 | `RemoveGroupAddressCommand` | `0x23` | 10 Byte; **INFERENZ** | `:167-172` |
 | `LinkPartnerCommand` | `0x20`/`0x21` | Partneradresse 3 Byte big-endian + numerischer Typ; **INFERENZ** | `:174-193` |
 | `SetRoomWeekTemperatureProfileCommand` | `0x10` | 7 oder 6 Schaltpunkte; bei 8..13 zwei Telegramme | `:195-215` |
