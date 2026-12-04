@@ -133,12 +133,13 @@ public sealed class Cube
         _events.Add(new RoomStateChanged(roomId, "ActualTemperature"));
     }
 
-    public void UpdateDeviceState(RadioAddress address, DeviceStateInfo stateInfo, RadioState radioState)
+    public void UpdateDeviceState(
+        RadioAddress address, DeviceStateInfo stateInfo, RadioState radioState, bool batteryLow = false)
     {
         var device = GetDevice(address)
             ?? throw new DomainValidationException(
                 DomainValidationCodes.InvalidDeviceRadioAddress, $"Device {address} does not exist.");
-        device.SetState(stateInfo, radioState);
+        device.SetState(stateInfo, radioState, batteryLow);
         _events.Add(new DeviceStateChanged(address, "State"));
     }
 
@@ -153,12 +154,13 @@ public sealed class Cube
         Temperature? setPoint = null,
         MeasuredTemperature? actual = null,
         RoomControlMode? controlMode = null,
-        RoomTemperatureMode? temperatureMode = null)
+        RoomTemperatureMode? temperatureMode = null,
+        bool batteryLow = false)
     {
         var device = GetDevice(address)
             ?? throw new DomainValidationException(
                 DomainValidationCodes.InvalidDeviceRadioAddress, $"Device {address} does not exist.");
-        device.SetState(stateInfo, radioState);
+        device.SetState(stateInfo, radioState, batteryLow);
 
         var room = GetRoom(device.RoomId);
         if (room is null)

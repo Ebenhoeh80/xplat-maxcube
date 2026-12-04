@@ -13,6 +13,7 @@ public sealed partial class DeviceViewModel : ObservableObject, IDisposable
     private DeviceType _deviceType;
     private DeviceStateInfo _stateInfo;
     private RadioState _radioState;
+    private bool _batteryLow;
 
     public DeviceViewModel(Device device, Localizer? localizer = null)
     {
@@ -45,14 +46,19 @@ public sealed partial class DeviceViewModel : ObservableObject, IDisposable
     public bool IsHealthy => _stateInfo == DeviceStateInfo.Valid
         && _radioState == global::MaxCube.Domain.Enums.RadioState.Ok;
 
+    /// <summary>Hinweis nur bei schwacher Batterie; leer, solange die Batterie in Ordnung ist.</summary>
+    public string BatteryText => _batteryLow ? _loc.Get("BatteryLow") : string.Empty;
+
     public void Update(Device device)
     {
         Name = device.Name;
         _stateInfo = device.StateInfo;
         _radioState = device.RadioState;
+        _batteryLow = device.BatteryLow;
         OnPropertyChanged(nameof(State));
         OnPropertyChanged(nameof(RadioState));
         OnPropertyChanged(nameof(IsHealthy));
+        OnPropertyChanged(nameof(BatteryText));
     }
 
     private void OnLanguageChanged(object? sender, PropertyChangedEventArgs args)
@@ -62,6 +68,7 @@ public sealed partial class DeviceViewModel : ObservableObject, IDisposable
             OnPropertyChanged(nameof(Type));
             OnPropertyChanged(nameof(State));
             OnPropertyChanged(nameof(RadioState));
+            OnPropertyChanged(nameof(BatteryText));
         }
     }
 

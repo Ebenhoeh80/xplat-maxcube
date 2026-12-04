@@ -399,6 +399,7 @@ internal static class Strings
         ["DevicePushButton"] = T("Taster", "Push button", "Bouton poussoir", "Pulsante", "Drukknop", "Przycisk"),
 
         ["StateValid"] = T("OK", "OK", "OK", "OK", "OK", "OK"),
+        ["BatteryLow"] = T("Batterie schwach", "Battery low", "Batterie faible", "Batteria scarica", "Batterij bijna leeg", "Bateria słaba"),
         ["StateNotInitialized"] = T("Nicht initialisiert", "Not initialized", "Non initialisé", "Non inizializzato", "Niet geïnitialiseerd", "Niezainicjowany"),
         ["StateOutOfDate"] = T("Veraltet", "Out of date", "Obsolète", "Obsoleto", "Verouderd", "Nieaktualny"),
         ["RadioOk"] = T("OK", "OK", "OK", "OK", "OK", "OK"),

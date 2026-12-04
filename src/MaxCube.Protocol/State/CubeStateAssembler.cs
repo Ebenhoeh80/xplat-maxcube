@@ -27,7 +27,8 @@ public static class CubeStateAssembler
         int RoomId,
         Temperature? SetPoint,
         RoomControlMode? Mode,
-        MeasuredTemperature? Actual);
+        MeasuredTemperature? Actual,
+        bool BatteryLow);
 
     public static Cube Assemble(CubeHello hello, RawCubeState raw)
     {
@@ -196,6 +197,8 @@ public static class CubeStateAssembler
             var state = block[5..];
 
             var isValid = (information & (1 << 4)) != 0;
+            // Batterie-Flag: Bit 7 des zweiten Statusbytes (ha-maxcube linkstatus.py:31-40); nur bei gültigem Zustand.
+            var batteryLow = isValid && state.Length > 0 && (state[0] & 0x80) != 0;
             var isInitialized = (information & (1 << 1)) != 0;
             var isRfError = (information & (1 << 3)) != 0;
             var stateInfo = isValid && isInitialized ? DeviceStateInfo.Valid
@@ -213,7 +216,7 @@ public static class CubeStateAssembler
             // nicht abbrechen.
             try
             {
-                cube.UpdateDeviceState(address, stateInfo, radioState);
+                cube.UpdateDeviceState(address, stateInfo, radioState, batteryLow);
             }
             catch (DomainValidationException)
             {
@@ -256,7 +259,7 @@ public static class CubeStateAssembler
                 }
 
                 parsed.Add(new ParsedDeviceState(
-                    address, stateInfo, radioState, device.DeviceType, device.RoomId, setPoint, mode, actual));
+                    address, stateInfo, radioState, device.DeviceType, device.RoomId, setPoint, mode, actual, batteryLow));
             }
             catch (DomainValidationException)
             {
@@ -280,7 +283,7 @@ public static class CubeStateAssembler
                 {
                     cube.ApplyDeviceTelemetry(
                         master.Address, master.StateInfo, master.RadioState,
-                        setPoint: master.SetPoint, controlMode: master.Mode);
+                        setPoint: master.SetPoint, controlMode: master.Mode, batteryLow: master.BatteryLow);
                 }
                 catch (DomainValidationException)
                 {
@@ -294,7 +297,7 @@ public static class CubeStateAssembler
                 try
                 {
                     cube.ApplyDeviceTelemetry(
-                        wall.Address, wall.StateInfo, wall.RadioState, actual: wall.Actual);
+                        wall.Address, wall.StateInfo, wall.RadioState, actual: wall.Actual, batteryLow: wall.BatteryLow);
                 }
                 catch (DomainValidationException)
                 {

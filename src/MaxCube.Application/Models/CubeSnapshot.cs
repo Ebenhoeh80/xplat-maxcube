@@ -78,7 +78,8 @@ public sealed record CubeSnapshot(
         foreach (var device in Devices)
         {
             cube.UpdateDeviceState(
-                new RadioAddress(Convert.ToInt32(device.Address, 16)), device.StateInfo, device.RadioState);
+                new RadioAddress(Convert.ToInt32(device.Address, 16)), device.StateInfo, device.RadioState,
+                device.BatteryLow);
         }
 
         // Die Telemetrie gehört zum Raum, nicht zum Gerät. Auch ein Raum ohne Geräte
@@ -203,7 +204,8 @@ public sealed record DeviceSnapshot(
     string Name,
     int RoomId,
     DeviceStateInfo StateInfo,
-    RadioState RadioState)
+    RadioState RadioState,
+    bool BatteryLow = false)
 {
     public static DeviceSnapshot From(Device device) => new(
         device.RadioAddress.Value.ToString("X6"),
@@ -213,5 +215,6 @@ public sealed record DeviceSnapshot(
         device.Name,
         device.RoomId,
         device.StateInfo,
-        device.RadioState);
+        device.RadioState,
+        device.BatteryLow);
 }

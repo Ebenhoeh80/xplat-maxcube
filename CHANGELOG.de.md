@@ -185,6 +185,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Hinzugefügt
 
+- Geräte mit schwacher Batterie zeigen „Batterie schwach“ in der Geräteliste. Das Flag kommt aus dem Cube-Zustand und wird im Cache gespeichert (Schema 2, automatische Migration). Der Gerätestatus kann flackern; das Flag wird wie gemeldet angezeigt, ohne Haltezeit.
 - Raumtemperatur- und Modus-Befehle werden 300 s nach dem Senden gegen den nächsten vom Cube gelesenen Zustand geprüft. Bei Abweichung erscheint eine Warnung; es wird nichts automatisch erneut gesendet. Wochenprofile, Raumkonfiguration und Ventilwerte werden noch nicht geprüft.
 
 ### Geändert
