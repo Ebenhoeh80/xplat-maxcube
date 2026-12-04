@@ -194,7 +194,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Dokumentation
 
-- Belegstufen korrigiert: `0x22` (Gruppenadresse) ist protokollbelegt; der Read-back nach 7+6 gilt für die `0x11`-Felder, nicht für das Wochenprogramm; die Bedeutung des Funkbudgets folgt Bouni `protocol.md`; die Cloud-Abschaltung zum 01.07.2023 ist als Ankündigung dokumentiert, nicht als bestätigte Tatsache.
+- Belegstufen korrigiert: `0x22` (Gruppenadresse) ist protokollbelegt; der Read-back nach 7+6 gilt für die `0x11`-Felder, nicht für das Wochenprogramm; die Bedeutung des Funkbudgets folgt Bouni `protocol.md`; die Cloud-Abschaltung zum 01.07.2023 ist als Ankündigung dokumentiert, nicht als bestätigte Tatsache, in der Doku und im Hinweis „Bewusst nicht enthalten“ der App (alle sechs Sprachen).
 
 ### Behoben
 
