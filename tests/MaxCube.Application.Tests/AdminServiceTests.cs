@@ -23,13 +23,13 @@ public class AdminServiceTests
 
     private static Cube BuildCube(bool withValve = true)
     {
-        var cube = new Cube(new SerialNumber("JEQ0001234"), 275, new RadioAddress(0x1D2A3C), true);
+        var cube = new Cube(new SerialNumber("JEQTEST001"), 275, new RadioAddress(0x1D2A3C), true);
         cube.AddRoom(new Room(1, "Wohnen", Heating));
         cube.AddRoom(new Room(2, "Küche", new RadioAddress(0x0A0B20)));
-        cube.AddDevice(new Device(Heating, DeviceType.HeatingThermostat, 1, new SerialNumber("JEQ0000001"), "Heizung Wohnen", 1));
-        cube.AddDevice(new Device(Wall, DeviceType.WallMountedThermostat, 3, new SerialNumber("JEQ0000002"), "Wand Wohnen", 1));
+        cube.AddDevice(new Device(Heating, DeviceType.HeatingThermostat, 1, new SerialNumber("JEQTEST002"), "Heizung Wohnen", 1));
+        cube.AddDevice(new Device(Wall, DeviceType.WallMountedThermostat, 3, new SerialNumber("JEQTEST003"), "Wand Wohnen", 1));
         cube.AddDevice(new Device(
-            new RadioAddress(0x0A0B20), DeviceType.HeatingThermostat, 1, new SerialNumber("JEQ0000004"), "Heizung Küche", 2));
+            new RadioAddress(0x0A0B20), DeviceType.HeatingThermostat, 1, new SerialNumber("JEQTEST004"), "Heizung Küche", 2));
         if (withValve)
         {
             cube.ApplyRoomConfiguration(
@@ -60,7 +60,7 @@ public class AdminServiceTests
 
         public async Task<CubeApplicationService> ConnectAsync()
         {
-            await Service.ConnectAsync(new CubeEndpoint("192.168.1.5", 62910));
+            await Service.ConnectAsync(new CubeEndpoint("10.0.0.3", 62910));
             return Service;
         }
     }
@@ -209,8 +209,8 @@ public class AdminServiceTests
     {
         var h = new Harness();
         var service = await h.ConnectAsync();
-        h.Admin.Found.Enqueue(new FoundDevice(DeviceType.HeatingThermostat, 1, Heating, "JEQ0000001")); // bekannt
-        h.Admin.Found.Enqueue(new FoundDevice(DeviceType.ShutterContact, 4, Shutter, "JEQ0000009"));
+        h.Admin.Found.Enqueue(new FoundDevice(DeviceType.HeatingThermostat, 1, Heating, "JEQTEST002")); // bekannt
+        h.Admin.Found.Enqueue(new FoundDevice(DeviceType.ShutterContact, 4, Shutter, "JEQTEST005"));
 
         var found = await service.SearchNewDeviceAsync(TimeSpan.FromSeconds(30));
 
@@ -237,7 +237,7 @@ public class AdminServiceTests
     {
         var h = new Harness();
         var service = await h.ConnectAsync();
-        var found = new FoundDevice(DeviceType.ShutterContact, 4, Shutter, "JEQ0000009");
+        var found = new FoundDevice(DeviceType.ShutterContact, 4, Shutter, "JEQTEST005");
 
         await service.AssignNewDeviceAsync(found, "Fenster Wohnen", 1, null, confirmed: true);
 
@@ -257,7 +257,7 @@ public class AdminServiceTests
     {
         var h = new Harness();
         var service = await h.ConnectAsync();
-        var found = new FoundDevice(DeviceType.ShutterContact, 4, Shutter, "JEQ0000009");
+        var found = new FoundDevice(DeviceType.ShutterContact, 4, Shutter, "JEQTEST005");
 
         var act = () => service.AssignNewDeviceAsync(found, "Fenster", 1, null, confirmed: false);
 
@@ -272,10 +272,10 @@ public class AdminServiceTests
         var service = await h.ConnectAsync();
 
         var wallInNewRoom = () => service.AssignNewDeviceAsync(
-            new FoundDevice(DeviceType.WallMountedThermostat, 3, Shutter, "JEQ0000009"), "Wand", 0, "Bad", true);
+            new FoundDevice(DeviceType.WallMountedThermostat, 3, Shutter, "JEQTEST005"), "Wand", 0, "Bad", true);
         await wallInNewRoom.Should().ThrowAsync<DomainValidationException>();
 
-        var thermostatInNewRoom = new FoundDevice(DeviceType.HeatingThermostat, 1, new RadioAddress(0x0A0B30), "JEQ0000010");
+        var thermostatInNewRoom = new FoundDevice(DeviceType.HeatingThermostat, 1, new RadioAddress(0x0A0B30), "JEQTEST006");
         await service.AssignNewDeviceAsync(thermostatInNewRoom, "Heizung Bad", 0, "Bad", true);
 
         var room = h.Cube.Rooms.Should().Contain(r => r.Name == "Bad").Subject;
@@ -289,7 +289,7 @@ public class AdminServiceTests
     {
         var h = new Harness();
         var service = await h.ConnectAsync();
-        var found = new FoundDevice(DeviceType.ShutterContact, 4, Shutter, "JEQ0000009");
+        var found = new FoundDevice(DeviceType.ShutterContact, 4, Shutter, "JEQTEST005");
 
         var act = () => service.AssignNewDeviceAsync(found, "HEIZUNG WOHNEN", 1, null, true);
 
@@ -413,7 +413,7 @@ public class AdminServiceTests
     public async Task Moving_a_thermostat_warns_about_the_mode_and_a_move_to_the_house_removes_the_group()
     {
         var cube = BuildCube();
-        cube.AddDevice(new Device(new RadioAddress(0x0A0B21), DeviceType.HeatingThermostat, 1, new SerialNumber("JEQ0000005"), "Zweite Küche", 2));
+        cube.AddDevice(new Device(new RadioAddress(0x0A0B21), DeviceType.HeatingThermostat, 1, new SerialNumber("JEQTEST007"), "Zweite Küche", 2));
         var h = new Harness(cube);
         var service = await h.ConnectAsync();
 
@@ -500,7 +500,7 @@ public class AdminServiceTests
     }
 
     [Theory]
-    [InlineData("192.168.178.3", true)]
+    [InlineData("10.0.0.4", true)]
     [InlineData("127.1", false)]
     [InlineData("256.0.0.1", false)]
     [InlineData("1.2.3.4.5", false)]
@@ -517,8 +517,8 @@ public class AdminServiceTests
         var h = new Harness();
         var network = new FakeNetwork();
         var service = new CubeApplicationService(h.Core, h.Store, new FakeClock(), admin: h.Admin, network: network);
-        await service.ConnectAsync(new CubeEndpoint("192.168.1.5", 62910));
-        var valid = new CubeNetworkConfiguration("192.168.1.5", "255.255.255.0", "192.168.1.1", "192.168.1.1", "8.8.8.8", false);
+        await service.ConnectAsync(new CubeEndpoint("10.0.0.3", 62910));
+        var valid = new CubeNetworkConfiguration("10.0.0.3", "255.255.255.0", "10.0.0.5", "10.0.0.5", "8.8.8.8", false);
 
         var unconfirmed = () => service.WriteNetworkConfigurationAsync(valid, confirmed: false);
         var badField = () => service.WriteNetworkConfigurationAsync(valid with { Gateway = "1.2.3" }, confirmed: true);
@@ -526,7 +526,7 @@ public class AdminServiceTests
 
         await unconfirmed.Should().ThrowAsync<InvalidOperationException>();
         await badField.Should().ThrowAsync<DomainValidationException>();
-        network.Written.Should().ContainSingle().Which.Should().Be(("JEQ0001234", "192.168.1.5", valid));
+        network.Written.Should().ContainSingle().Which.Should().Be(("JEQTEST001", "10.0.0.3", valid));
     }
 
     [Fact]
@@ -543,13 +543,13 @@ public class AdminServiceTests
             },
         };
         var service = new CubeApplicationService(h.Core, h.Store, new FakeClock(), admin: h.Admin, network: network);
-        await service.ConnectAsync(new CubeEndpoint("192.168.1.5", 62910));
+        await service.ConnectAsync(new CubeEndpoint("10.0.0.3", 62910));
         h.Core.Calls.Clear();
 
         var configuration = await service.ReadNetworkConfigurationAsync();
 
-        configuration.ActiveIp.Should().Be("192.168.1.5");
-        h.Core.Calls.Should().Equal("disconnect", "udp-read", "connect:192.168.1.5:62910");
+        configuration.ActiveIp.Should().Be("10.0.0.3");
+        h.Core.Calls.Should().Equal("disconnect", "udp-read", "connect:10.0.0.3:62910");
         service.Current.Should().NotBeNull();
     }
 
@@ -562,13 +562,13 @@ public class AdminServiceTests
             ReadHook = _ => throw new CubeCommunicationFailedException("The cube did not answer the UDP request."),
         };
         var service = new CubeApplicationService(h.Core, h.Store, new FakeClock(), admin: h.Admin, network: network);
-        await service.ConnectAsync(new CubeEndpoint("192.168.1.5", 62910));
+        await service.ConnectAsync(new CubeEndpoint("10.0.0.3", 62910));
         h.Core.Calls.Clear();
 
         var act = () => service.ReadNetworkConfigurationAsync();
 
         await act.Should().ThrowAsync<CubeCommunicationFailedException>();
-        h.Core.Calls.Should().Equal("disconnect", "connect:192.168.1.5:62910");
+        h.Core.Calls.Should().Equal("disconnect", "connect:10.0.0.3:62910");
         service.Current.Should().NotBeNull();
     }
 
@@ -578,12 +578,12 @@ public class AdminServiceTests
         var h = new Harness();
         var network = new FakeNetwork();
         var service = new CubeApplicationService(h.Core, h.Store, new FakeClock(), admin: h.Admin, network: network);
-        await service.ConnectAsync(new CubeEndpoint("192.168.1.5", 62910));
-        h.Store.Settings["cube.serial"] = "JEQ0001234";
+        await service.ConnectAsync(new CubeEndpoint("10.0.0.3", 62910));
+        h.Store.Settings["cube.serial"] = "JEQTEST001";
         h.Store.Snapshot = CubeSnapshot.From(h.Cube, DateTimeOffset.UnixEpoch);
         await service.DisconnectAsync();
         await service.LoadCachedAsync();
-        var valid = new CubeNetworkConfiguration("192.168.1.5", "255.255.255.0", "192.168.1.1", "192.168.1.1", "8.8.8.8", false);
+        var valid = new CubeNetworkConfiguration("10.0.0.3", "255.255.255.0", "10.0.0.5", "10.0.0.5", "8.8.8.8", false);
 
         var act = () => service.WriteNetworkConfigurationAsync(valid, confirmed: true);
 
@@ -598,14 +598,14 @@ public class AdminServiceTests
         var h = new Harness();
         var network = new FakeNetwork();
         var service = new CubeApplicationService(h.Core, h.Store, new FakeClock(), admin: h.Admin, network: network);
-        await service.ConnectAsync(new CubeEndpoint("192.168.1.5", 62910));
+        await service.ConnectAsync(new CubeEndpoint("10.0.0.3", 62910));
         var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         network.WriteHook = async token =>
         {
             started.TrySetResult();
             await Task.Delay(Timeout.Infinite, token);
         };
-        var valid = new CubeNetworkConfiguration("192.168.1.5", "255.255.255.0", "192.168.1.1", "192.168.1.1", "8.8.8.8", false);
+        var valid = new CubeNetworkConfiguration("10.0.0.3", "255.255.255.0", "10.0.0.5", "10.0.0.5", "8.8.8.8", false);
         var write = () => service.WriteNetworkConfigurationAsync(valid, confirmed: true);
         var running = write();
         await started.Task.WaitAsync(TimeSpan.FromSeconds(2));
@@ -638,7 +638,7 @@ public class AdminServiceTests
     public async Task Admin_functions_are_blocked_for_the_offline_cache()
     {
         var h = new Harness();
-        h.Store.Settings["cube.serial"] = "JEQ0001234";
+        h.Store.Settings["cube.serial"] = "JEQTEST001";
         h.Store.Snapshot = CubeSnapshot.From(h.Cube, DateTimeOffset.UnixEpoch);
         var service = h.Service;
         await service.LoadCachedAsync();
@@ -654,7 +654,7 @@ public class AdminServiceTests
     {
         var core = new FakeCore { CubeToReturn = BuildCube() };
         var service = new CubeApplicationService(core, new FakeStore(), new FakeClock());
-        await service.ConnectAsync(new CubeEndpoint("192.168.1.5", 62910));
+        await service.ConnectAsync(new CubeEndpoint("10.0.0.3", 62910));
 
         var act = () => service.RenameRoomAsync(1, "Neu");
 
@@ -671,7 +671,7 @@ public class AdminServiceTests
 
         var report = await service.BuildDiagnosticReportAsync("0.3.0");
 
-        report.Should().Contain("App-Version: 0.3.0").And.Contain("JEQ0001234").And.Contain("Firmware 275 (unterstützt)")
+        report.Should().Contain("App-Version: 0.3.0").And.Contain("JEQTEST001").And.Contain("Firmware 275 (unterstützt)")
             .And.Contain("Funkauslastung: 9").And.Contain("Räume: 2, Geräte: 3");
     }
 
@@ -697,7 +697,7 @@ public class AdminServiceTests
 
         await service.ReloadAsync();
 
-        h.Core.Calls.Count(call => call == "connect:192.168.1.5:62910").Should().Be(2);
+        h.Core.Calls.Count(call => call == "connect:10.0.0.3:62910").Should().Be(2);
     }
 
     [Fact]

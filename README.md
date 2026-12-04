@@ -323,7 +323,6 @@ Cube are planned for a follow-up release.
 | Auth, secrets, privacy | [docs/SECURITY.md](docs/SECURITY.md) |
 | Error patterns and diagnostics | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) |
 | Start/stop/update/maintenance | [docs/RUNBOOK.md](docs/RUNBOOK.md) |
-| Wiki extract, FAQ, lessons learned, ADRs | [docs/SECOND_BRAIN.md](docs/SECOND_BRAIN.md) |
 | Hardware verification on the original Cube | [docs/HARDWARE-VERIFY.md](docs/HARDWARE-VERIFY.md) |
 | Reverse-engineering sources and council | [docs/INDEX.md](docs/INDEX.md), [docs/features.md](docs/features.md), [docs/gremium.md](docs/gremium.md) |
 

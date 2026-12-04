@@ -35,7 +35,7 @@ public class MetadataDecoderTests
         bytes.Add(1);
         bytes.Add(1);
         bytes.AddRange([0x0A, 0x0B, 0x0C]);
-        bytes.AddRange(Encoding.UTF8.GetBytes("JEQ0001234".PadRight(10)));
+        bytes.AddRange(Encoding.UTF8.GetBytes("JEQTEST001".PadRight(10)));
         AppendUtf8(bytes, "Thermostat");
         bytes.Add(1);
 
@@ -71,7 +71,7 @@ public class MetadataDecoderTests
         snapshot.Devices[0].DeviceType.Should().Be(DeviceType.HeatingThermostat);
         snapshot.Devices[0].NumericDeviceType.Should().Be(1);
         snapshot.Devices[0].RadioAddress.ToString().Should().Be("0A0B0C");
-        snapshot.Devices[0].SerialNumber.Should().Be("JEQ0001234");
+        snapshot.Devices[0].SerialNumber.Should().Be("JEQTEST001");
         snapshot.Devices[0].Name.Should().Be("Thermostat");
         snapshot.Devices[0].RoomId.Should().Be(1);
     }

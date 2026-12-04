@@ -34,7 +34,7 @@ public class CubeGatewayAdminTests
         bytes.Add(1);
         bytes.Add(1);
         bytes.AddRange([0x0A, 0x0B, 0x0C]);
-        bytes.AddRange(Encoding.ASCII.GetBytes("JEQ0001234"));
+        bytes.AddRange(Encoding.ASCII.GetBytes("JEQTEST001"));
         bytes.Add(10);
         bytes.AddRange(Encoding.UTF8.GetBytes("Thermostat"));
         bytes.Add(1);
@@ -116,7 +116,7 @@ public class CubeGatewayAdminTests
         var (gateway, cube, _) = await ConnectAsync();
         await using var _ = gateway;
         var payload = new List<byte> { 4, 0x0A, 0x0B, 0x0E };
-        payload.AddRange(Encoding.ASCII.GetBytes("JEQ0000009"));
+        payload.AddRange(Encoding.ASCII.GetBytes("JEQTEST005"));
         cube.NextInclusionAnswer = "N:" + Convert.ToBase64String(payload.ToArray());
 
         var found = await gateway.SearchNewDeviceAsync(TimeSpan.FromSeconds(10));
@@ -124,7 +124,7 @@ public class CubeGatewayAdminTests
         found.Should().NotBeNull();
         found!.Type.Should().Be(DeviceType.ShutterContact);
         found.Address.Should().Be(new RadioAddress(0x0A0B0E));
-        found.SerialNumber.Should().Be("JEQ0000009");
+        found.SerialNumber.Should().Be("JEQTEST005");
         cube.Sent.Should().ContainInOrder("n:000a", "x:");
 
         // Der Cube nimmt danach wieder normale Befehle an.
@@ -220,7 +220,7 @@ public class CubeGatewayAdminTests
         public ReactiveCube(byte[] metadata, byte[] configuration)
         {
             _configuration = configuration;
-            _incoming.Writer.TryWrite("H:JEQ0001234,1d2a3c,0113");
+            _incoming.Writer.TryWrite("H:JEQTEST001,1d2a3c,0113");
             _incoming.Writer.TryWrite("M:00,01," + Convert.ToBase64String(metadata));
             _incoming.Writer.TryWrite("L:");
         }

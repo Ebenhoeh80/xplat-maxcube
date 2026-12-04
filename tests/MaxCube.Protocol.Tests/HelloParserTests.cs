@@ -9,7 +9,7 @@ public class HelloParserTests
 {
     // Datum/Zeit sind hexadezimale Bytes: 1a=26, 0b=11, 18=24; 0c=12, 1e=30
     // (MaxCubeStateFactory.java:147-156).
-    private const string FullHello = "H:JEQ0001234,1d2a3c,111,00,00,05,1f,1a0b18,0c1e,3,0002";
+    private const string FullHello = "H:JEQTEST001,1d2a3c,111,00,00,05,1f,1a0b18,0c1e,3,0002";
 
     [Fact]
     public void Parses_full_hello_with_all_optional_fields()
@@ -17,7 +17,7 @@ public class HelloParserTests
         var clock = new FixedTimeProvider(new DateTimeOffset(2026, 11, 24, 0, 0, 0, TimeSpan.Zero));
         var hello = HelloParser.Parse(FullHello, clock);
 
-        hello.SerialNumber.Should().Be("JEQ0001234");
+        hello.SerialNumber.Should().Be("JEQTEST001");
         hello.RadioAddress.Should().Be(0x1D2A3C);
         hello.FirmwareVersion.Should().Be(273);
         hello.DutyCycle.Should().Be(5);
@@ -55,10 +55,10 @@ public class HelloParserTests
     }
 
     [Theory]
-    [InlineData("H:JEQ0001234")]
-    [InlineData("H:JEQ0001234,1d2a3c")]
-    [InlineData("H:JEQ0001234,zzzzzz,111")]
-    [InlineData("H:JEQ0001234,1d2a3c,zz")]
+    [InlineData("H:JEQTEST001")]
+    [InlineData("H:JEQTEST001,1d2a3c")]
+    [InlineData("H:JEQTEST001,zzzzzz,111")]
+    [InlineData("H:JEQTEST001,1d2a3c,zz")]
     [InlineData("H:,1d2a3c,111")]
     [InlineData("H:")]
     public void Rejects_malformed_mandatory_fields(string line)
@@ -71,7 +71,7 @@ public class HelloParserTests
     [Fact]
     public void Ignores_unparsable_optional_fields_instead_of_failing_the_handshake()
     {
-        var hello = HelloParser.Parse("H:JEQ0001234,1d2a3c,111,??,zz,GG,xx,nope,bad,abc,zz");
+        var hello = HelloParser.Parse("H:JEQTEST001,1d2a3c,111,??,zz,GG,xx,nope,bad,abc,zz");
 
         hello.FirmwareVersion.Should().Be(273);
         hello.DutyCycle.Should().BeNull();

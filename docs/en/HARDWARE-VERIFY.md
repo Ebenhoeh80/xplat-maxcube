@@ -22,11 +22,11 @@ flowchart LR
 | Reset to original values | **SUCCEEDED** (comfort 21.5 °C, eco 16.5 °C) | Section 4 |
 | Regression after code fix (historical) | Build without errors, 442/442 tests green, `--selfcheck OK` | Section 5 |
 
-**FACT:** The cube was reachable throughout the check via TCP `<cube-ip>:62910` (serial number `<cube-serial>`, firmware `275`, 6 rooms). According to the user, the serial number is not sensitive (`SecondBrain/CLAUDE.md:109-114`).
+**FACT:** The cube was reachable throughout the check via TCP `<cube-ip>:62910` (serial number `<cube-serial>`, firmware `275`, 6 rooms).
 
 ## 2. Method
 
-- Test helper outside the repository at `C:\Users\ebenh\AppData\Local\Temp\opencode\maxcube-hwcheck\`, with project references to the original projects `MaxCube.Application`, `MaxCube.Protocol`, `MaxCube.Infrastructure`, `MaxCube.Domain`.
+- Test helper outside the repository (local working folder, not versioned), with project references to the original projects `MaxCube.Application`, `MaxCube.Protocol`, `MaxCube.Infrastructure`, `MaxCube.Domain`.
 - Discovery: `new CubeDiscoveryService(new UdpDiscoveryTransport()).DiscoverAsync(4 s)`. Additionally raw datagrams via `UdpDiscoveryTransport.ProbeAsync` (5 s), without custom UDP code.
 - Writing: `CubeGateway.SetRoomConfigurationAsync(...)` – exactly the same gateway the configuration page calls via `CubeApplicationService.Admin.cs:78`. There is no second write path (`CubeGateway.Admin.cs:11-15`).
 - Reading: new TCP connect, `H:`/`M:`/`L:`/`C:` import via `CubeStateAssembler`; comfort/eco from `config[0]`/`config[1]` of the `C:` line (`CubeStateAssembler.cs:108-112`).
@@ -68,7 +68,7 @@ parse=DiscoveredCube { SerialNumber = <cube-serial>, FirmwareVersion = 275,
 
 **FACT:** In addition, six loopback datagrams of the app's own requests were received (19 bytes, `eQ3Max*\0**********I`), which `TryParse` correctly rejects. Deduplication in `CubeDiscoveryService.cs:88-100` yielded exactly one cube.
 
-**Thereby resolved:** The earlier classification "real UDP response unknown" (`README.md:85`, `wiki/projekte/app-maxcube.md:52`) is now `FACT` for precisely this response format.
+**Thereby resolved:** The earlier classification "real UDP response unknown" (`README.md:85`) is now `FACT` for precisely this response format.
 
 **Still `UNKNOWN`:** Response format of a bootloader cube, behavior in other network topologies, and whether some cubes respond only to broadcast or only to multicast.
 
@@ -175,12 +175,9 @@ Selfcheck: SELFCHECK OK: MAX! Cube - Aplikacja lokalna 0.3.0 | Microsoft Windows
 | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | Record "discovery finds nothing → local port 23272" as FACT |
 | [README.md](../../README.md) | Update open-items list (UDP response no longer open) |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Resolve risk "discovery port" |
-| [SECOND_BRAIN.md](SECOND_BRAIN.md) | Add feedback as FACT; wiki change remains open pending user decision |
-| `docs/features.md`, `wiki/projekte/app-maxcube.md` | only after user approval for the wiki, no change to `raw/` |
 
 ## 7. Open questions
 
-- Should the result also be copied into `wiki/projekte/app-maxcube.md` and `wiki/log.md`? This requires the user decision from [SECOND_BRAIN.md](SECOND_BRAIN.md) §7; this document is initially project documentation only.
 - Should the wait time after sending a configuration be shown explicitly in the UI? The current `0x11` send logic is hardware-effective; the read-back behavior is `OBSERVATION`.
 - Other rooms, bootloader response, and Delphi/firmware deviations were not checked.
 
@@ -301,7 +298,7 @@ SETPOINT RESTORE OK
 
 **FACT (release):** PR #15 was merged at 06:49 UTC as squash `16598dc` into `main`; all seven checks (CodeQL, Analyze actions/csharp, CI Windows/Linux, Publish win-x64/linux-x64) were green. The annotated tag `v0.6.3` points to `16598dc` only **after the merge** (not to the PR head as with v0.6.2). The downstream CI run `45770827270` and release run `45770905644` were also `success`; release [v0.6.3](https://github.com/Ebenhoeh80/xplat-maxcube/releases/tag/v0.6.3) contains `xplat-maxcube-0.6.3-win-x64.zip` (SHA-256 `ce65d16bba9e3107681268f938a005eeeb7c19959b29b04c3ff75c6c688ec8d8`) and `xplat-maxcube-0.6.3-linux-x64.zip` (SHA-256 `b88be3838ddd12d2b00fe1ea46ae8c4dccb51cb0166dcb8d523e11c33fcdb53f`). Both assets were downloaded again: the digests match the GitHub API and `SELFCHECK OK … 0.6.3 … SQLite ok` runs in both self-contained packages (Windows 10.0.26300, Debian GNU/Linux 13 trixie). **INFERENCE:** The windowless self-test of the downloaded packages still does not replace visual inspection of the Avalonia UI.
 
-**UNKNOWN:** A new Avalonia visual inspection of all six languages under real load after v0.6.3 is outstanding; the windowless self-check does not replace it. Translation quality was not checked by native speakers. No secret, no `SecondBrain/raw/` entry and no wiki upload in this step.
+**UNKNOWN:** A new Avalonia visual inspection of all six languages under real load after v0.6.3 is outstanding; the windowless self-check does not replace it. Translation quality was not checked by native speakers. No secret in this step.
 
 ## 18. Network finding 0.6.4: saved vs. active IP
 
@@ -418,7 +415,7 @@ Without the variable the test is a no-op so CI and developer machines do not req
 
 **FACT (released endpoint):** The user made the cube at `<cube-ip>:62910` available exclusively (HA integration deliberately disabled). The opt-in test `Hardware_disconnect_releases_the_only_cube_session` (`CubeGatewayTests.cs:97-125`) ran **1/1 green** (2 s): two complete cycles of `H:` handshake + state read through `L:` → `q:` → EOF → socket close → reconnect. Read-only; no configuration, write, reboot or factory-reset commands, no `nmap`. The endpoint came exclusively from `MAXCUBE_HARDWARE_ENDPOINT`; no fixed address is hard-wired in the code.
 
-**FACT (desktop rendering):** After installation of `Microsoft.WindowsDesktop.App 10.0.15`, `MaxCube.UI.Desktop.exe` (0.6.8) started windowed with the title `MAX! Cube - Lokale App 0.6.8`. A `PrintWindow` screenshot was evaluated with Windows OCR and showed the rendered UI: host `<cube-ip>`, port `62910`, buttons `Cube suchen`, `Verbinden`, `Trennen`, `Cache laden`, the tabs `Räume`, `Wochenprofil`, `Haus`, `Konfiguration`, `Geräte`, `Cube`, `Status`, `Hilfe`, `Einstellungen`, `Über`, plus `Solltemperatur 21`, `ECO`, `Comfort`, `Temporary (1 h)`, `Nicht vom Cube gelesen`. Evidence: `C:\Users\ebenh\AppData\Local\Temp\opencode\maxcube-window.png` (session artefact, not versioned in the repo). **Residual risk:** OCR confirms text and structure, but not pixel accuracy, colours or layout at other window sizes/languages.
+**FACT (desktop rendering):** After installation of `Microsoft.WindowsDesktop.App 10.0.15`, `MaxCube.UI.Desktop.exe` (0.6.8) started windowed with the title `MAX! Cube - Lokale App 0.6.8`. A `PrintWindow` screenshot was evaluated with Windows OCR and showed the rendered UI: host `<cube-ip>`, port `62910`, buttons `Cube suchen`, `Verbinden`, `Trennen`, `Cache laden`, the tabs `Räume`, `Wochenprofil`, `Haus`, `Konfiguration`, `Geräte`, `Cube`, `Status`, `Hilfe`, `Einstellungen`, `Über`, plus `Solltemperatur 21`, `ECO`, `Comfort`, `Temporary (1 h)`, `Nicht vom Cube gelesen`. Evidence: screenshot (session artefact, not versioned in the repo). **Residual risk:** OCR confirms text and structure, but not pixel accuracy, colours or layout at other window sizes/languages.
 
 **FACT (full suite):** Windows and Debian 13 (WSL2) each **519/519** tests green, build 0 warnings/0 errors, `--selfcheck` `OK`; GitHub CI and CodeQL on `main` green. Details in `CHANGELOG.md`.
 

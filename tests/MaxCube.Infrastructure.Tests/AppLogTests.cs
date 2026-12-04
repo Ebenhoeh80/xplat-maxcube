@@ -96,8 +96,8 @@ public sealed class AppLogTests
     {
         using var folder = new TempFolder();
         var log = new FileAppLog(folder.Path, new FixedTime(ExportTime));
-        log.Write("INFO", "Verbindung zu 192.168.1.24 mit JEQ47110815 im Raum Wohnzimmer");
-        log.Write("WARN", "Gerät Küche antwortet von 10.0.0.7");
+        log.Write("INFO", "Verbindung zu 10.0.0.7 mit JEQTEST014 im Raum Wohnzimmer");
+        log.Write("WARN", "Gerät Küche antwortet von 10.0.0.8");
 
         var archive = log.Export(Path.Combine(folder.Path, "export"), new LogExportOptions
         {
@@ -107,8 +107,8 @@ public sealed class AppLogTests
 
         var text = ReadExportedText(archive);
         text.Should().Contain("[IP]").And.Contain("[SERIAL]").And.Contain("[NAME]");
-        text.Should().NotContain("192.168.1.24").And.NotContain("10.0.0.7");
-        text.Should().NotContain("JEQ47110815").And.NotContain("Wohnzimmer").And.NotContain("Küche");
+        text.Should().NotContain("10.0.0.7").And.NotContain("10.0.0.8");
+        text.Should().NotContain("JEQTEST014").And.NotContain("Wohnzimmer").And.NotContain("Küche");
     }
 
     [Fact]
@@ -133,12 +133,12 @@ public sealed class AppLogTests
     {
         using var folder = new TempFolder();
         var log = new FileAppLog(folder.Path, new FixedTime(ExportTime));
-        log.Write("INFO", "IP 192.168.1.24, JEQ47110815, Wohnzimmer");
+        log.Write("INFO", "IP 10.0.0.7, JEQTEST014, Wohnzimmer");
 
         var archive = log.Export(Path.Combine(folder.Path, "export"));
 
         var text = ReadExportedText(archive, "maxcube-20261125.log");
-        text.Should().Contain("192.168.1.24").And.Contain("JEQ47110815").And.Contain("Wohnzimmer");
+        text.Should().Contain("10.0.0.7").And.Contain("JEQTEST014").And.Contain("Wohnzimmer");
         text.Should().NotContain("[IP]").And.NotContain("[SERIAL]").And.NotContain("[NAME]");
     }
 

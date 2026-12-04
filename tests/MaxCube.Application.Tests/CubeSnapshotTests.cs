@@ -12,7 +12,7 @@ public class CubeSnapshotTests
     [Fact]
     public void Roundtrip_preserves_room_telemetry_even_without_devices()
     {
-        var cube = new Cube(new SerialNumber("JEQ0001234"), 275, new RadioAddress(0x1D2A3C), true);
+        var cube = new Cube(new SerialNumber("JEQTEST001"), 275, new RadioAddress(0x1D2A3C), true);
         cube.AddRoom(new Room(1, "Wohnen", new RadioAddress(0x1D2A3C)));
         cube.SetRoomTemperature(1, new Temperature(21.5));
         cube.SetRoomActualTemperature(1, new MeasuredTemperature(19.0));

@@ -16,7 +16,7 @@ public class StructureTests
 
     private static Cube Build()
     {
-        var cube = new Cube(new SerialNumber("JEQ0001234"), 275, new RadioAddress(0x1D2A3C), true);
+        var cube = new Cube(new SerialNumber("JEQTEST001"), 275, new RadioAddress(0x1D2A3C), true);
         cube.AddRoom(new Room(1, "Wohnen", Heating1));
         cube.AddRoom(new Room(2, "Küche", Heating2));
         cube.AddDevice(new Device(Heating1, DeviceType.HeatingThermostat, 1, new SerialNumber("S1"), "H1", 1));

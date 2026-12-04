@@ -45,7 +45,7 @@ public class CubeHandshakerTests
     [Fact]
     public async Task Rejects_unsupported_firmware_before_marking_ready()
     {
-        var transport = new ScriptedCubeTransport("H:JEQ0001234,1d2a3c,0114");
+        var transport = new ScriptedCubeTransport("H:JEQTEST001,1d2a3c,0114");
         var handshaker = new CubeHandshaker(new CubeConnectionOptions());
 
         var act = () => handshaker.PerformAsync(transport);

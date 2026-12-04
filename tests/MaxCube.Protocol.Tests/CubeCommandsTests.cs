@@ -17,7 +17,7 @@ public class CubeCommandsTests
         { new DisconnectCommand(), "q:" },
         { new SetUrlCommand("http://www.eq3.de"), "u:http://www.eq3.de" },
         { new SetIntervalCommand(1000), "i:000003e8,00000000" },
-        { new SendRadiogramCommand(new byte[] { 0xFB, 0x00, 0x01 }), "s:+wAB" },
+        { new SendRadiogramCommand(new byte[] { 0xFB, 0x00, 0x01}), "s:+wAB" },
         { new ResetDeviceCommand(0x1D2A3C), "r:01,HSo8" },
         { new EncryptCommand("something"), "e:something" },
         { new DecryptCommand("4b9m"), "d:4b9m" },

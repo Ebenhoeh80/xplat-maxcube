@@ -14,7 +14,7 @@ namespace MaxCube.Protocol.Tests;
 public class CubeStateAssemblerRobustnessTests
 {
     private static CubeHello Hello() => new(
-        "JEQ0001234", 0x1D2A3C, 275, null, null, null, null, null, null, "JEQ0001234,1D2A3C,0113,00,00");
+        "JEQTEST001", 0x1D2A3C, 275, null, null, null, null, null, null, "JEQTEST001,1D2A3C,0113,00,00");
 
     private static byte[] Metadata(int master, params (int Type, int Address, string Name)[] devices)
     {
@@ -29,7 +29,7 @@ public class CubeStateAssemblerRobustnessTests
             bytes.Add((byte)(address >> 16));
             bytes.Add((byte)(address >> 8));
             bytes.Add((byte)address);
-            bytes.AddRange(Encoding.UTF8.GetBytes("JEQ0001234".PadRight(10)));
+            bytes.AddRange(Encoding.UTF8.GetBytes("JEQTEST001".PadRight(10)));
             bytes.Add((byte)name.Length);
             bytes.AddRange(Encoding.UTF8.GetBytes(name));
             bytes.Add(1); // Raum 1

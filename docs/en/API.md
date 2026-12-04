@@ -274,7 +274,7 @@ Sample wire lines from tests: `n:003c`, `r:01,HSo8`, `i:000003e8,00000000`, `z:1
 | `CubeConfigurationCodec` | `C:` body → `CubeNetworkConfiguration`/time zone/button | `src/MaxCube.Protocol/State/CubeConfigurationCodec.cs` |
 | `CubeUdpCodec` | UDP `c`/`C`; opcodes `B/U/W/R` deliberately not included | `CubeUdpCodec.cs:9-18,47-61,82-116` |
 | `NewDeviceDecoder` | `N:` device → `FoundDevice` | `NewDeviceDecoder.cs` |
-| `MetadataDecoder` / `MetadataEncoder` | `M:` blocks; version 1 without magic/master/DST, version 2 with magic 86 | `SecondBrain/wiki/projekte/app-maxcube.md:30` |
+| `MetadataDecoder` / `MetadataEncoder` | `M:` blocks; version 1 without magic/master/DST, version 2 with magic 86 |  |
 | `WeekProfileDecoder` / `WeekProfileSerializer` | 13 points/day, 7+6 telegrams | `docs/INDEX.md:37`, `WeekProfileSerializer.cs` |
 | `CubeStateAssembler` | `H:/L:/C:/M:` → aggregate | `CubeStateAssembler.cs` |
 

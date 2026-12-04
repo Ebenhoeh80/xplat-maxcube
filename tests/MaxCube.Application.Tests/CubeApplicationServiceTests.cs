@@ -30,12 +30,12 @@ public class CubeApplicationServiceTests
 
     private static Cube BuildCube(out Room room)
     {
-        var cube = new Cube(new SerialNumber("JEQ0001234"), 275, new RadioAddress(0x1D2A3C), true);
+        var cube = new Cube(new SerialNumber("JEQTEST001"), 275, new RadioAddress(0x1D2A3C), true);
         room = new Room(1, "Wohnen", new RadioAddress(0x1D2A3C));
         cube.AddRoom(room);
         cube.AddDevice(new Device(
             new RadioAddress(0x0A0B0C), DeviceType.HeatingThermostat, 1,
-            new SerialNumber("JEQ0001234"), "Thermostat", 1));
+            new SerialNumber("JEQTEST001"), "Thermostat", 1));
         return cube;
     }
 
@@ -58,18 +58,18 @@ public class CubeApplicationServiceTests
         var events = new List<Cube>();
         service.StateChanged += (_, cube) => events.Add(cube);
 
-        var cube = await service.ConnectAsync(new CubeEndpoint("192.168.1.5", 62910));
+        var cube = await service.ConnectAsync(new CubeEndpoint("10.0.0.3", 62910));
 
         cube.Should().BeSameAs(gateway.CubeToReturn);
         service.Current.Should().BeSameAs(cube);
         service.ConnectionState.Should().Be(CubeConnectionState.Connected);
         events.Should().ContainSingle().Which.Should().BeSameAs(cube);
-        store.Settings["cube.serial"].Should().Be("JEQ0001234");
+        store.Settings["cube.serial"].Should().Be("JEQTEST001");
         store.Snapshot.Should().NotBeNull();
         store.Snapshot!.Rooms.Should().ContainSingle();
         store.Audit.Should().Contain(text =>
-            text.StartsWith("[session] ") && text.Contains("192.168.1.5:62910"));
-        gateway.Calls.Should().Contain("connect:192.168.1.5:62910");
+            text.StartsWith("[session] ") && text.Contains("10.0.0.3:62910"));
+        gateway.Calls.Should().Contain("connect:10.0.0.3:62910");
     }
 
     [Fact]

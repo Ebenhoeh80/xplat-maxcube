@@ -272,7 +272,7 @@ Beispiel-Wire-Zeilen aus Tests: `n:003c`, `r:01,HSo8`, `i:000003e8,00000000`, `z
 | `CubeConfigurationCodec` | `C:`-Body → `CubeNetworkConfiguration`/Zeitzone/Taster | `src/MaxCube.Protocol/State/CubeConfigurationCodec.cs` |
 | `CubeUdpCodec` | UDP `c`/`C`; Opcodes `B/U/W/R` bewusst nicht enthalten | `CubeUdpCodec.cs:9-18,47-61,82-116` |
 | `NewDeviceDecoder` | `N:`-Gerät → `FoundDevice` | `NewDeviceDecoder.cs` |
-| `MetadataDecoder` / `MetadataEncoder` | `M:`-Blöcke; Version 1 ohne Magic/Master/DST, Version 2 mit Magic 86 | `SecondBrain/wiki/projekte/app-maxcube.md:30` |
+| `MetadataDecoder` / `MetadataEncoder` | `M:`-Blöcke; Version 1 ohne Magic/Master/DST, Version 2 mit Magic 86 |  |
 | `WeekProfileDecoder` / `WeekProfileSerializer` | 13 Punkte/Tag, 7+6 Telegramme | `docs/INDEX.md:37`, `WeekProfileSerializer.cs` |
 | `CubeStateAssembler` | `H:/L:/C:/M:` → Aggregat | `CubeStateAssembler.cs` |
 

@@ -15,7 +15,7 @@
 
 | Phase | Document | Content | Lines | Status |
 |---|---|---|---:|---|
-| 1 | [architecture-rea.md](architecture-rea.md) | REA as-built architecture of MAX Local Application 1.4.6: layers, runtime, ports. Originally `architecture.md`; renamed on 25.11.2026 so the new developer documentation could be placed under `ARCHITECTURE.md`. Content matches `SecondBrain/raw/app-maxcube-rea/2026-11-24/architecture.md` (319 lines). | 319 | ✅ checked |
+| 1 | [architecture-rea.md](architecture-rea.md) | REA as-built architecture of MAX Local Application 1.4.6: layers, runtime, ports. Originally `architecture.md`; renamed on 25.11.2026 so the new developer documentation could be placed under `ARCHITECTURE.md`. | 319 | ✅ checked |
 | 1 | [modules.md](modules.md) | Modules/JARs, classes by package, roles, lifecycles | 348 | ✅ checked |
 | 1 | [dependencies.md](dependencies.md) | Libraries, Spring/DWR wiring, external services | 222 | ✅ checked |
 | 1 | [dataflow.md](dataflow.md) | 9 data flows: cube ↔ UI, persistence, update, remote, shutdown | 367 | ✅ checked |
@@ -46,7 +46,6 @@ Ten target files of the assignment – one root file and nine files in `docs/`. 
 | Security | [SECURITY.md](SECURITY.md) | threat model, privacy, local logs, no secrets |
 | Troubleshooting | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | self-test exit codes, MAX codes, logs, write symptoms |
 | Runbook | [RUNBOOK.md](RUNBOOK.md) | start/stop, backup/restore, configuration sending, hardware test |
-| Wiki integration | [SECOND_BRAIN.md](SECOND_BRAIN.md) | SecondBrain rules, lessons learned, feedback after hardware test |
 | Hardware evidence | [HARDWARE-VERIFY.md](HARDWARE-VERIFY.md) | original cube `<cube-ip>`: discovery correction, `0x11` comfort/eco, reset, capture |
 
 This [INDEX.md](INDEX.md) remains the directory of **analysis sources**; the ten files above are the **operations/development documentation**. File names are written case-sensitively; `docs/ARCHITECTURE.md` and `docs/architecture-rea.md` are two different documents.

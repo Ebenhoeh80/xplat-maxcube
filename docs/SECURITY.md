@@ -72,7 +72,6 @@ flowchart TB
 | Quellcode / Konfiguration | **keine Passwörter, Tokens, API-Keys oder Produktkeys** belegt |
 | SQLite `settings` | nur Version, Endpoint, Seriennummer, UI-Optionen – keine Zugangsdaten (`DATABASE.md` §6) |
 | Logs / Reports | können Namen, Seriennummern, Temperaturen und Fehlertexte enthalten, aber keine Anmeldedaten |
-| SecondBrain-Wiki | verbindlich keine Geheimnisse; nur Fundorte, nie Werte (`SecondBrain/CLAUDE.md:107-115`) |
 
 **FAKT:** Die Fehlercodes `MAX1001`/`MAX1002` (AES-Schlüssel) und `MAX1046`/`MAX1047` (Autorisierung/Zugangsdaten) stammen aus dem Originalkatalog; die App implementiert diese Pfade nicht (`ErrorCatalog.cs:17-18,62-63`). `EncryptCommand`/`DecryptCommand` sind Protocol-Klassen, aber im lokalen App-Pfad nicht als Cloud-Login verdrahtet (`INFERENZ`; genaue Aufruferliste offen).
 
@@ -80,7 +79,7 @@ flowchart TB
 
 | Daten | gespeichert in | Zweck | Empfehlung |
 |---|---|---|---|
-| Cube-Seriennummer | `cubes.serial`, `settings.cube.serial`, Logs, Discovery-Anzeige | Identifikation/Cache | im SecondBrain nach Daniels Datenschutzlinie nicht schützenswert (`SecondBrain/CLAUDE.md:114`); trotzdem nicht unnötig teilen |
+| Cube-Seriennummer | `cubes.serial`, `settings.cube.serial`, Logs, Discovery-Anzeige | Identifikation/Cache | nicht unnötig teilen |
 | Funkadressen | `cubes.rf_address`, `devices.address`, Radiogramme | Geräteadressierung | wie Geräte-ID behandeln |
 | Raum-/Gerätenamen | `rooms.name`, `devices.name`, Logs | Bedienung | können personenbezogene Hinweise enthalten (z. B. „Schlafzimmer“) |
 | Temperaturen/Zeitprofile | `rooms.*`, `week_profile` | Heizsteuerung | Rückschluss auf Anwesenheit möglich |

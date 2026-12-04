@@ -19,7 +19,7 @@ public class CubeGatewayTests
     {
         // EOF vor der Antwort ist eine CubeCommunicationFailedException, keine CubeTransportException.
         // Parse-Fehler faulten bewusst nicht; der Worker-EOF dagegen schon.
-        var transport = new ScriptedTransport("H:JEQ0001234,1d2a3c,0113", "L:");
+        var transport = new ScriptedTransport("H:JEQTEST001,1d2a3c,0113", "L:");
         await using var gateway = new CubeGateway(transportFactory: (_, _) => transport);
         await gateway.ConnectAsync(new CubeEndpoint("fake", 62910));
         gateway.State.Should().Be(CubeConnectionState.Connected);
@@ -35,7 +35,7 @@ public class CubeGatewayTests
     [Fact]
     public async Task Disposal_sends_q_and_is_idempotent()
     {
-        var transport = new ScriptedTransport("H:JEQ0001234,1d2a3c,0113", "L:");
+        var transport = new ScriptedTransport("H:JEQTEST001,1d2a3c,0113", "L:");
         var gateway = new CubeGateway(transportFactory: (_, _) => transport);
         await gateway.ConnectAsync(new CubeEndpoint("fake", 62910));
 
@@ -49,7 +49,7 @@ public class CubeGatewayTests
     [Fact]
     public async Task Disposal_waits_for_the_cube_eof_after_q()
     {
-        var transport = new ScriptedTransport("H:JEQ0001234,1d2a3c,0113", "L:");
+        var transport = new ScriptedTransport("H:JEQTEST001,1d2a3c,0113", "L:");
         var gateway = new CubeGateway(transportFactory: (_, _) => transport);
         await gateway.ConnectAsync(new CubeEndpoint("fake", 62910));
         var readsBeforeDispose = transport.ReadCount;
@@ -68,7 +68,7 @@ public class CubeGatewayTests
         // Wird nur die M-Zeile gelesen, schließt die App zu früh und die einzige
         // TCP-Session bleibt am Cube hängen (26.11.2026).
         var transport = new ScriptedTransport(
-            "H:JEQ0001234,1d2a3c,0113", "L:", "M:00,01,VgIGAQlFc3N6aW1tZXI.");
+            "H:JEQTEST001,1d2a3c,0113", "L:", "M:00,01,VgIGAQlFc3N6aW1tZXI.");
         var gateway = new CubeGateway(transportFactory: (_, _) => transport);
         await gateway.ConnectAsync(new CubeEndpoint("fake", 62910));
         var readsBeforeDispose = transport.ReadCount;
@@ -83,7 +83,7 @@ public class CubeGatewayTests
     [Fact]
     public async Task A_reconnect_after_dispose_cannot_open_a_new_socket()
     {
-        var transport = new ScriptedTransport("H:JEQ0001234,1d2a3c,0113", "L:");
+        var transport = new ScriptedTransport("H:JEQTEST001,1d2a3c,0113", "L:");
         var gateway = new CubeGateway(transportFactory: (_, _) => transport);
         await gateway.ConnectAsync(new CubeEndpoint("fake", 62910));
         await gateway.DisposeAsync();
@@ -229,7 +229,7 @@ public class CubeGatewayTests
             var index = Interlocked.Increment(ref _reads);
             return ValueTask.FromResult<string?>(index switch
             {
-                1 => "H:JEQ0001234,1d2a3c,0113",
+                1 => "H:JEQTEST001,1d2a3c,0113",
                 2 => "L:",
                 _ => "r:refresh-failed",
             });
@@ -263,7 +263,7 @@ public class CubeGatewayTests
         {
             var index = Interlocked.Increment(ref _reads);
             return ValueTask.FromResult<string?>(
-                index == 1 ? "H:JEQ0001234,1d2a3c,0113" : "L:");
+                index == 1 ? "H:JEQTEST001,1d2a3c,0113" : "L:");
         }
 
         public ValueTask WriteLineAsync(string line, CancellationToken cancellationToken = default)

@@ -19,7 +19,7 @@ public class TcpCubeTransportTests
             {
                 using var client = await listener.AcceptTcpClientAsync();
                 var stream = client.GetStream();
-                await stream.WriteAsync(Encoding.ASCII.GetBytes("H:JEQ0001234,1d2a3c,111\r\n"));
+                await stream.WriteAsync(Encoding.ASCII.GetBytes("H:JEQTEST001,1d2a3c,111\r\n"));
                 var command = await ReadExactlyAsync(stream, 4);
                 return Encoding.ASCII.GetString(command);
             }
@@ -35,7 +35,7 @@ public class TcpCubeTransportTests
             await transport.ConnectAsync();
             transport.IsConnected.Should().BeTrue();
 
-            (await transport.ReadLineAsync()).Should().Be("H:JEQ0001234,1d2a3c,111");
+            (await transport.ReadLineAsync()).Should().Be("H:JEQTEST001,1d2a3c,111");
             await transport.WriteLineAsync("q:");
 
             (await server).Should().Be("q:\r\n");

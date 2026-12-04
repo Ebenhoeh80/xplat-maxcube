@@ -13,7 +13,7 @@
 
 | Phase | Dokument | Inhalt | Zeilen | Status |
 |---|---|---|---:|---|
-| 1 | [architecture-rea.md](architecture-rea.md) | REA-Bestandsarchitektur der MAX Local Application 1.4.6: Schichten, Laufzeit, Ports. Ursprünglich `architecture.md`; am 25.11.2026 umbenannt, damit die neue Entwickler-Doku unter `ARCHITECTURE.md` liegen kann. Inhalt deckt sich mit `SecondBrain/raw/app-maxcube-rea/2026-11-24/architecture.md` (319 Zeilen). | 319 | ✅ geprüft |
+| 1 | [architecture-rea.md](architecture-rea.md) | REA-Bestandsarchitektur der MAX Local Application 1.4.6: Schichten, Laufzeit, Ports. Ursprünglich `architecture.md`; am 25.11.2026 umbenannt, damit die neue Entwickler-Doku unter `ARCHITECTURE.md` liegen kann. | 319 | ✅ geprüft |
 | 1 | [modules.md](modules.md) | Module/JARs, Klassen nach Paket, Rollen, Lebenszyklen | 348 | ✅ geprüft |
 | 1 | [dependencies.md](dependencies.md) | Bibliotheken, Spring/DWR-Wiring, externe Dienste | 222 | ✅ geprüft |
 | 1 | [dataflow.md](dataflow.md) | 9 Datenflüsse: Cube ↔ UI, Persistenz, Update, Remote, Shutdown | 367 | ✅ geprüft |
@@ -44,7 +44,6 @@ Zehn Zieldateien des Auftrags – eine Root-Datei und neun Dateien in `docs/`. S
 | Sicherheit | [SECURITY.md](SECURITY.md) | Bedrohungsmodell, Datenschutz, lokale Logs, keine Secrets |
 | Fehlerbehebung | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | Selbsttest-Exitcodes, MAX-Codes, Logs, Schreibsymptome |
 | Runbook | [RUNBOOK.md](RUNBOOK.md) | Start/Stopp, Backup/Restore, Konfigurationssendung, Hardwaretest |
-| Wiki-Anbindung | [SECOND_BRAIN.md](SECOND_BRAIN.md) | SecondBrain-Regeln, Lessons Learned, Rückkopplung nach Hardwaretest |
 | Hardwarebeleg | [HARDWARE-VERIFY.md](HARDWARE-VERIFY.md) | Original-Cube `<cube-ip>`: Discovery-Korrektur, `0x11` Komfort/Eco, Rücksetzung, Mitschnitt |
 
 Dieses [INDEX.md](INDEX.md) bleibt das Verzeichnis der **Analysequellen**; die zehn Dateien oben sind die **Betriebs-/Entwicklungsdokumentation**. Dateinamen werden case-sensitiv geschrieben; `docs/ARCHITECTURE.md` und `docs/architecture-rea.md` sind zwei verschiedene Dokumente.

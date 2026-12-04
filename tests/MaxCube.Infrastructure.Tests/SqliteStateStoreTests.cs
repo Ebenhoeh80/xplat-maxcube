@@ -15,11 +15,11 @@ public class SqliteStateStoreTests
 {
     private static Cube BuildCube()
     {
-        var cube = new Cube(new SerialNumber("JEQ0001234"), 275, new RadioAddress(0x1D2A3C), true);
+        var cube = new Cube(new SerialNumber("JEQTEST001"), 275, new RadioAddress(0x1D2A3C), true);
         cube.AddRoom(new Room(1, "Wohnen", new RadioAddress(0x1D2A3C)));
         cube.AddDevice(new Device(
             new RadioAddress(0x0A0B0C), DeviceType.HeatingThermostat, 1,
-            new SerialNumber("JEQ0001234"), "Thermostat", 1));
+            new SerialNumber("JEQTEST001"), "Thermostat", 1));
         cube.SetRoomTemperature(1, new Temperature(21.5));
         cube.ApplyRoomConfiguration(1,
             new Temperature(21.5), new Temperature(16.5), new Temperature(30.5), new Temperature(4.5),
@@ -34,10 +34,10 @@ public class SqliteStateStoreTests
         var snapshot = CubeSnapshot.From(BuildCube(), new DateTimeOffset(2026, 11, 24, 12, 0, 0, TimeSpan.Zero));
 
         await store.SaveAsync(snapshot);
-        var loaded = await store.LoadAsync("JEQ0001234");
+        var loaded = await store.LoadAsync("JEQTEST001");
 
         loaded.Should().NotBeNull();
-        loaded!.SerialNumber.Should().Be("JEQ0001234");
+        loaded!.SerialNumber.Should().Be("JEQTEST001");
         loaded.FirmwareVersion.Should().Be(275);
         loaded.RfAddress.Should().Be("1D2A3C");
         loaded.DaylightSaving.Should().BeTrue();
@@ -63,7 +63,7 @@ public class SqliteStateStoreTests
         var second = CubeSnapshot.From(cube, DateTimeOffset.UtcNow);
         await store.SaveAsync(second);
 
-        var loaded = await store.LoadAsync("JEQ0001234");
+        var loaded = await store.LoadAsync("JEQTEST001");
         loaded!.Rooms.Should().HaveCount(2);
         loaded.Rooms.Should().Contain(room => room.Name == "Schlafen");
     }
@@ -74,10 +74,10 @@ public class SqliteStateStoreTests
         await using var store = new SqliteStateStore("Data Source=:memory:", new FakeClock());
 
         (await store.GetSettingAsync("cube.serial")).Should().BeNull();
-        await store.SetSettingAsync("cube.serial", "JEQ0001234");
-        await store.SetSettingAsync("cube.serial", "JEQ0009999");
+        await store.SetSettingAsync("cube.serial", "JEQTEST001");
+        await store.SetSettingAsync("cube.serial", "JEQTEST010");
 
-        (await store.GetSettingAsync("cube.serial")).Should().Be("JEQ0009999");
+        (await store.GetSettingAsync("cube.serial")).Should().Be("JEQTEST010");
     }
 
     [Fact]
@@ -126,7 +126,7 @@ public class SqliteStateStoreTests
         await using var store = new SqliteStateStore("Data Source=:memory:", new FakeClock());
         await store.SaveAsync(CubeSnapshot.From(BuildCube(), DateTimeOffset.UtcNow));
 
-        var cube = (await store.LoadAsync("JEQ0001234"))!.ToCube();
+        var cube = (await store.LoadAsync("JEQTEST001"))!.ToCube();
 
         cube.GetRoom(1).Should().NotBeNull();
         cube.GetRoom(1)!.SetPointTemperature.Should().Be(new Temperature(21.5));

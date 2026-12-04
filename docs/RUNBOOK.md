@@ -17,7 +17,7 @@
 Windows:
 
 ```powershell
-cd C:\Users\ebenh\OneDrive\Coding\app-maxcube
+cd app-maxcube
 .\start.cmd
 ```
 
@@ -157,7 +157,7 @@ Vor einem Hardwaretest: Protokoll schreiben, Uhrzeit, Cube-IP, Firmware und betr
 2. **Lesender Abgleich:** `H:`, `L:`, `C:`, `M:` speichern; Rohwerte von Komfort/Eco notieren.
 3. **Schreibtest:** genau ein Feld ändern, senden, `S:` protokollieren, erneut lesen.
 4. **Rücksetzung:** Ursprungswert zurücksenden und erneut lesen.
-5. **Doku:** Ergebnis als `FAKT`/`BEOBACHTUNG` mit Datum und Beleg (Mitschnitt/Datei:Zeile) in [HARDWARE-VERIFY.md](HARDWARE-VERIFY.md) und nach Freigabe im SecondBrain nachtragen; `INFERENZ` nur aufheben, wenn Hardware es belegt.
+5. **Doku:** Ergebnis als `FAKT`/`BEOBACHTUNG` mit Datum und Beleg (Mitschnitt/Datei:Zeile) in [HARDWARE-VERIFY.md](HARDWARE-VERIFY.md) und nach Freigabe in internen Projektnotizen (nicht veröffentlicht) nachtragen; `INFERENZ` nur aufheben, wenn Hardware es belegt.
 
 Die echte UDP-Antwort und `0x11` Komfort/Eco sind `FAKT` (25.11.2026, `docs/HARDWARE-VERIFY.md`); eine fachlich ausgewertete `S:`-Quittung bleibt `UNBEKANNT` (`CubeApplicationService.cs:439`).
 
@@ -174,7 +174,7 @@ Die echte UDP-Antwort und `0x11` Komfort/Eco sind `FAKT` (25.11.2026, `docs/HARD
 
 ## 8. Verknüpfte Dokumente
 
-[README.md](../README.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [DEVELOPMENT.md](DEVELOPMENT.md) · [API.md](API.md) · [DATABASE.md](DATABASE.md) · [OPERATIONS.md](OPERATIONS.md) · [SECURITY.md](SECURITY.md) · [TROUBLESHOOTING.md](TROUBLESHOOTING.md) · [SECOND_BRAIN.md](SECOND_BRAIN.md)
+[README.md](../README.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [DEVELOPMENT.md](DEVELOPMENT.md) · [API.md](API.md) · [DATABASE.md](DATABASE.md) · [OPERATIONS.md](OPERATIONS.md) · [SECURITY.md](SECURITY.md) · [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
 
 ## 9. Offene Fragen
 

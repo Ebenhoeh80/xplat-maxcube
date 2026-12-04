@@ -61,7 +61,7 @@ public class CubeSessionIntegrationTests
         await new StateReceiver(options).ReceiveAsync(
             transport,
             HelloParser.Parse(
-                "H:JEQ0001234,1d2a3c,0113,00,00,05,1f,1a0b18,0c1e,3,0002",
+                "H:JEQTEST001,1d2a3c,0113,00,00,05,1f,1a0b18,0c1e,3,0002",
                 options.TimeProvider));
         await using var queue = new CubeCommandQueue(transport, options);
         queue.Start();

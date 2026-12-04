@@ -11,13 +11,13 @@ namespace MaxCube.Domain.Tests;
 
 public class AggregateTests
 {
-    private static Cube NewCube() => new(new SerialNumber("JEQ0001234"), 275, new RadioAddress(0x1D2A3C), true);
+    private static Cube NewCube() => new(new SerialNumber("JEQTEST001"), 275, new RadioAddress(0x1D2A3C), true);
 
     private static Device NewDevice(int address, DeviceType type = DeviceType.HeatingThermostat, int roomId = 1)
         => NewDevice(address, type, roomId, $"Device{address}");
 
     private static Device NewDevice(int address, DeviceType type, int roomId, string? name)
-        => new(new RadioAddress(address), type, (int)type, new SerialNumber("JEQ0001234"), name!, roomId);
+        => new(new RadioAddress(address), type, (int)type, new SerialNumber("JEQTEST001"), name!, roomId);
 
     [Fact]
     public void Defaults_follow_the_java_room_and_device_constructors()

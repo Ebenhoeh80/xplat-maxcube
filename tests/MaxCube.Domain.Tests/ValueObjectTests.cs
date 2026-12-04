@@ -180,11 +180,11 @@ public class SerialNumberTests
     [Fact]
     public void Ten_characters_are_kept_verbatim()
     {
-        var serial = new SerialNumber("JEQ0001234");
+        var serial = new SerialNumber("JEQTEST001");
 
-        serial.Value.Should().Be("JEQ0001234");
-        serial.ToString().Should().Be("JEQ0001234");
-        serial.ToWireBytes().Should().Equal(Encoding.ASCII.GetBytes("JEQ0001234"));
+        serial.Value.Should().Be("JEQTEST001");
+        serial.ToString().Should().Be("JEQTEST001");
+        serial.ToWireBytes().Should().Equal(Encoding.ASCII.GetBytes("JEQTEST001"));
     }
 
     [Fact]
@@ -220,7 +220,7 @@ public class SerialNumberTests
     [Fact]
     public void Value_equality()
     {
-        new SerialNumber("JEQ0001234").Should().Be(new SerialNumber("JEQ0001234"));
-        new SerialNumber("JEQ0001234").Should().NotBe(new SerialNumber("JEQ0001235"));
+        new SerialNumber("JEQTEST001").Should().Be(new SerialNumber("JEQTEST001"));
+        new SerialNumber("JEQTEST001").Should().NotBe(new SerialNumber("JEQTEST009"));
     }
 }

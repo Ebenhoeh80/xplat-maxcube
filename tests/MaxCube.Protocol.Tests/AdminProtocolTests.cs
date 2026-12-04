@@ -188,7 +188,7 @@ public class AdminProtocolTests
     public void New_device_is_decoded_and_the_plus_model_is_normalised()
     {
         var payload = new List<byte> { 2, 0x0A, 0x0B, 0x0C };
-        payload.AddRange(Encoding.ASCII.GetBytes("JEQ0007777"));
+        payload.AddRange(Encoding.ASCII.GetBytes("JEQTEST013"));
 
         var found = NewDeviceDecoder.Decode("N:" + Convert.ToBase64String(payload.ToArray()));
 
@@ -196,7 +196,7 @@ public class AdminProtocolTests
         found!.DeviceType.Should().Be(DeviceType.HeatingThermostat);
         found.NumericDeviceType.Should().Be(2);
         found.RadioAddress.Should().Be(Device);
-        found.SerialNumber.Should().Be("JEQ0007777");
+        found.SerialNumber.Should().Be("JEQTEST013");
     }
 
     [Theory]

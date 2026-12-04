@@ -55,7 +55,7 @@ flowchart LR
 Windows:
 
 ```powershell
-cd C:\Users\ebenh\OneDrive\Coding\app-maxcube
+cd app-maxcube
 .\start.cmd
 ```
 

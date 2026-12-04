@@ -122,11 +122,11 @@ public class ViewModelTests
     [Fact]
     public void Room_and_device_viewmodels_reflect_the_domain()
     {
-        var cube = new Cube(new SerialNumber("JEQ0001234"), 275, new RadioAddress(0x1D2A3C), true);
+        var cube = new Cube(new SerialNumber("JEQTEST001"), 275, new RadioAddress(0x1D2A3C), true);
         var room = new Room(1, "Wohnen", new RadioAddress(0x1D2A3C));
         var device = new Device(
             new RadioAddress(0x0A0B0C), DeviceType.HeatingThermostat, 1,
-            new SerialNumber("JEQ0001234"), "Thermostat", 1);
+            new SerialNumber("JEQTEST001"), "Thermostat", 1);
         cube.AddRoom(room);
         cube.AddDevice(device);
         cube.ApplyDeviceTelemetry(device.RadioAddress,
@@ -163,7 +163,7 @@ public class ViewModelTests
         viewModel.IsConnected.Should().BeTrue();
         viewModel.Rooms.Should().ContainSingle();
         viewModel.SelectedRoom!.Name.Should().Be("Wohnen");
-        viewModel.StatusText.Should().Contain("JEQ0001234");
+        viewModel.StatusText.Should().Contain("JEQTEST001");
     }
 
     [Fact]
@@ -220,7 +220,7 @@ public class ViewModelTests
 
         await viewModel.ApplyTemperatureCommand.ExecuteAsync(null);
         viewModel.WarningText.Should().Be("Gesendet, aber lokaler Cache nicht aktualisiert.");
-        viewModel.StatusText.Should().Contain("JEQ0001234");
+        viewModel.StatusText.Should().Contain("JEQTEST001");
 
         store.ThrowOnSave = false;
         await viewModel.ApplyTemperatureCommand.ExecuteAsync(null);
@@ -246,7 +246,7 @@ public class ViewModelTests
 
     [Theory]
     [InlineData("Timed out connecting to the cube.", "Zeitüberschreitung", "en", "Timed out connecting to the cube")]
-    [InlineData("Cannot connect to cube at 192.168.10.60:62910.", "nicht erreichbar", "fr", "inaccessible")]
+    [InlineData("Cannot connect to cube at 10.0.0.10:62910.", "nicht erreichbar", "fr", "inaccessible")]
     [InlineData("No Incoming Hello", "Handshake", "pl", "uzgadniania")]
     [InlineData("H: line needs at least serial, radio address and firmware.", "ungültig", "nl", "ongeldig")]
     [InlineData("Firmware 999 is outside the supported range 273..275.", "nicht unterstützt", "it", "non supportato")]
@@ -255,7 +255,7 @@ public class ViewModelTests
         string rawFailure, string germanHint, string language, string switchedHint)
     {
         using var viewModel = CreateViewModelWithGateway(out _, out var gateway);
-        viewModel.Host = "192.168.10.60";
+        viewModel.Host = "10.0.0.10";
         viewModel.Port = 62910;
         gateway.ConnectHook = _ => throw new InvalidOperationException(rawFailure);
 
@@ -317,7 +317,7 @@ public class ViewModelTests
         cube.AddRoom(new Room(2, "Küche", new RadioAddress(0x1D2A3D)));
         cube.AddDevice(new Device(
             new RadioAddress(0x0A0B0D), DeviceType.HeatingThermostat, 1,
-            new SerialNumber("JEQ0005678"), "Küchenthermostat", 2));
+            new SerialNumber("JEQTEST008"), "Küchenthermostat", 2));
 
         await viewModel.ConnectCommand.ExecuteAsync(null);
         viewModel.Devices.Should().ContainSingle().Which.Address.Should().Be("0A0B0C");
@@ -395,11 +395,11 @@ public class ViewModelTests
     public async Task Discovery_fills_the_host_and_uses_the_physical_cube_port()
     {
         var discovery = new FakeDiscovery(
-            new DiscoveredCube("JEQ0001234", 275, false, "192.168.178.3"));
+            new DiscoveredCube("JEQTEST001", 275, false, "10.0.0.4"));
         var clock = new FakeClock();
         var gateway = new FakeGateway
         {
-            CubeToReturn = new Cube(new SerialNumber("JEQ0001234"), 275, new RadioAddress(0x1D2A3C), true),
+            CubeToReturn = new Cube(new SerialNumber("JEQTEST001"), 275, new RadioAddress(0x1D2A3C), true),
         };
         using var viewModel = new MainWindowViewModel(
             new CubeApplicationService(gateway, new FakeStore(), clock),
@@ -409,16 +409,16 @@ public class ViewModelTests
         await viewModel.DiscoverCubesCommand.ExecuteAsync(null);
 
         viewModel.DiscoveredCubes.Should().ContainSingle()
-            .Which.Display.Should().Contain("JEQ0001234").And.Contain("192.168.178.3");
+            .Which.Display.Should().Contain("JEQTEST001").And.Contain("10.0.0.4");
         viewModel.UseDiscoveredCubeCommand.Execute(null);
-        viewModel.Host.Should().Be("192.168.178.3");
+        viewModel.Host.Should().Be("10.0.0.4");
         viewModel.Port.Should().Be(62910);
         viewModel.ConnectCommand.CanExecute(null).Should().BeTrue();
     }
 
     [Theory]
     [InlineData("127.0.0.1", true)]
-    [InlineData("192.168.178.255", true)]
+    [InlineData("10.0.0.12", true)]
     [InlineData("127.1", false)]
     [InlineData("256.1.1.1", false)]
     [InlineData("1.2.3", false)]
@@ -686,11 +686,11 @@ public class ViewModelTests
     public async Task Saved_endpoint_is_used_at_startup()
     {
         using var viewModel = CreateViewModel(out _, out var store);
-        store.Settings["cube.endpoint"] = "192.168.10.60:62910";
+        store.Settings["cube.endpoint"] = "10.0.0.10:62910";
 
         await viewModel.InitializeAsync();
 
-        viewModel.Host.Should().Be("192.168.10.60");
+        viewModel.Host.Should().Be("10.0.0.10");
         viewModel.Port.Should().Be(62910);
     }
 
@@ -898,11 +898,11 @@ public class ViewModelTests
         IUiDispatcher? dispatcher = null,
         IUrlOpener? urlOpener = null)
     {
-        cube = new Cube(new SerialNumber("JEQ0001234"), 275, new RadioAddress(0x1D2A3C), true);
+        cube = new Cube(new SerialNumber("JEQTEST001"), 275, new RadioAddress(0x1D2A3C), true);
         cube.AddRoom(new Room(1, "Wohnen", new RadioAddress(0x1D2A3C)));
         cube.AddDevice(new Device(
             new RadioAddress(0x0A0B0C), DeviceType.HeatingThermostat, 1,
-            new SerialNumber("JEQ0001234"), "Thermostat", 1));
+            new SerialNumber("JEQTEST001"), "Thermostat", 1));
 
         gateway = new FakeGateway { CubeToReturn = cube };
         store = new FakeStore();
