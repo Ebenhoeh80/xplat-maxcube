@@ -1,4 +1,4 @@
-# Hardwareprüfung am Original-Cube <cube-ip>
+﻿# Hardwareprüfung am Original-Cube <cube-ip>
 
 > Stand 25.11.2026. Freigabe durch den Nutzer: „prüfe nochmal an einer richtigen cube hardware mit ip <cube-ip> … auto discovery … standardkonfigurationsdaten senden wie komfort- und eco-temperatur auf der ‚Konfigurationsseite‘“. Kennzeichnung wie in [INDEX.md](INDEX.md): `FAKT` = direkt belegt, `BEOBACHTUNG` = gemessen, `INFERENZ` = abgeleitet, `UNBEKANNT` = nicht geprüft.
 
@@ -59,7 +59,7 @@ using var client = new UdpClient(new IPEndPoint(IPAddress.Any, CubeDiscoveryProt
 
 ```text
 hex =6551334D617841704A4551303335353237333E49000469F50113
-ascii=eQ3MaxApJEQ0355273>I...i?..
+ascii=eQ3MaxAp<cube-serial>>I...i?..
 parse=DiscoveredCube { SerialNumber = <cube-serial>, FirmwareVersion = 275,
        Bootloader = False, IpAddress = <cube-ip> }
 ```
