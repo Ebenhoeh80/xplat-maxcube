@@ -185,7 +185,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Hinzugefügt
 
-- Geräte mit schwacher Batterie zeigen „Batterie schwach“ in der Geräteliste. Das Flag kommt aus dem Cube-Zustand und wird im Cache gespeichert (Schema 2, automatische Migration). Der Gerätestatus kann flackern; das Flag wird wie gemeldet angezeigt, ohne Haltezeit.
+- Geräte mit schwacher Batterie zeigen „Batterie schwach“ in der Geräteliste. Das Flag kommt aus dem Cube-Zustand und wird im Cache gespeichert (Schema 2, automatische Migration). Die Warnung bleibt 15 Minuten nach dem letzten schwachen Befund aktiv, damit ein flackerndes Flag in der Liste nicht blinkt.
 - Raumtemperatur- und Modus-Befehle werden 300 s nach dem Senden gegen den nächsten vom Cube gelesenen Zustand geprüft. Bei Abweichung erscheint eine Warnung; es wird nichts automatisch erneut gesendet. Wochenprofile, Raumkonfiguration und Ventilwerte werden noch nicht geprüft.
 
 ### Geändert
@@ -195,6 +195,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Dokumentation
 
 - Belegstufen korrigiert: `0x22` (Gruppenadresse) ist protokollbelegt; der Read-back nach 7+6 gilt für die `0x11`-Felder, nicht für das Wochenprogramm; die Bedeutung des Funkbudgets folgt Bouni `protocol.md`; die Cloud-Abschaltung zum 01.07.2023 ist als Ankündigung dokumentiert, nicht als bestätigte Tatsache.
+
+### Behoben
+
+- Der Hinweis nach dem Verschieben eines Thermostats ist in allen sechs Sprachen übersetzt. Bisher kam der deutsche Satz direkt aus der Anwendungsschicht. `MoveDeviceAsync` liefert jetzt einen Code (`DeviceMoveNotice`).
 
 ## [0.6.8] - 2026-11-26
 

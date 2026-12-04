@@ -276,7 +276,7 @@ Beispiel-Wire-Zeilen aus Tests: `n:003c`, `r:01,HSo8`, `i:000003e8,00000000`, `z
 | `NewDeviceDecoder` | `N:`-Gerät → `FoundDevice` | `NewDeviceDecoder.cs` |
 | `MetadataDecoder` / `MetadataEncoder` | `M:`-Blöcke; Version 1 ohne Magic/Master/DST, Version 2 mit Magic 86 |  |
 | `WeekProfileDecoder` / `WeekProfileSerializer` | 13 Punkte/Tag, 7+6 Telegramme | `docs/INDEX.md:37`, `WeekProfileSerializer.cs` |
-| `CubeStateAssembler` | `H:/L:/C:/M:` → Aggregat; Gerätestatus aus Byte 4 (Valid Bit 4, Initialized Bit 1, Funkfehler Bit 3); Batterie-Flag = Bit 7 des ersten Statusbytes (`state[0]`), nur bei gültigem Zustand; `Device.BatteryLow`, im Cache seit Schema 2 | `CubeStateAssembler.cs`, `Device.cs` |
+| `CubeStateAssembler` | `H:/L:/C:/M:` → Aggregat; Gerätestatus aus Byte 4 (Valid Bit 4, Initialized Bit 1, Funkfehler Bit 3); Batterie-Flag = Bit 7 des ersten Statusbytes (`state[0]`), nur bei gültigem Zustand; `Device.BatteryLow`, Warnung 15 min gehalten (`Device.BatteryWarningActive`, `CubeApplicationService.BatteryWarningHold`), im Cache seit Schema 2 (Haltezeit nicht gespeichert) | `CubeStateAssembler.cs`, `Device.cs` |
 
 ## 3. UDP-Discovery (Port 23272)
 

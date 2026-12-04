@@ -22,6 +22,9 @@ public sealed partial class CubeApplicationService : IAsyncDisposable
     private readonly ICubeMaintenanceGateway? _maintenance;
     private readonly OperationGate _gate = new();
 
+    /// <summary>Haltezeit des Batteriehinweises nach dem letzten gemeldeten Flag (ha-maxcube health.py: 15 min).</summary>
+    public static readonly TimeSpan BatteryWarningHold = TimeSpan.FromMinutes(15);
+
     /// <summary>Wartezeit, nach der ein Raum-Befehl gegen den gelesenen Cube-Zustand geprüft wird.</summary>
     public static readonly TimeSpan WriteVerificationDelay = TimeSpan.FromSeconds(300);
 
@@ -138,6 +141,7 @@ public sealed partial class CubeApplicationService : IAsyncDisposable
     {
         SetStale(false);
         LastReadAt = _clock.Now;
+        HoldBatteryWarnings(refreshed);
         VerifyDueRoomWrites(refreshed);
         try
         {
@@ -155,6 +159,15 @@ public sealed partial class CubeApplicationService : IAsyncDisposable
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
             RaiseWarning("WarnStateListenerFailed", "Live-Zustand konnte nicht gemeldet werden.");
+        }
+    }
+
+    private void HoldBatteryWarnings(Cube cube)
+    {
+        var until = _clock.Now + BatteryWarningHold;
+        foreach (var device in cube.Devices.Where(device => device.BatteryLow).ToList())
+        {
+            cube.HoldBatteryWarning(device.RadioAddress, until);
         }
     }
 
@@ -352,6 +365,7 @@ public sealed partial class CubeApplicationService : IAsyncDisposable
         {
             var cube = await _gateway.ConnectAsync(endpoint, active).ConfigureAwait(false);
             _current = cube;
+            HoldBatteryWarnings(cube);
             LastReadAt = _clock.Now;
             LastConnectedAt = _clock.Now;
             if (_reconnecting)

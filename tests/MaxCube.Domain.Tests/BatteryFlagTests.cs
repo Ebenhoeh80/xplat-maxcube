@@ -31,6 +31,19 @@ public class BatteryFlagTests
     }
 
     [Fact]
+    public void A_held_battery_warning_stays_active_until_the_hold_ends()
+    {
+        var cube = BuildCube();
+        var now = new DateTimeOffset(2026, 12, 4, 12, 0, 0, TimeSpan.Zero);
+        cube.HoldBatteryWarning(Address, now.AddMinutes(15));
+        var device = cube.GetDevice(Address)!;
+
+        device.BatteryWarningActive(now.AddMinutes(14)).Should().BeTrue();
+        device.BatteryWarningActive(now.AddMinutes(15)).Should().BeFalse();
+        device.BatteryLow.Should().BeFalse();
+    }
+
+    [Fact]
     public void Telemetry_applies_the_battery_flag_it_is_given()
     {
         var cube = BuildCube();

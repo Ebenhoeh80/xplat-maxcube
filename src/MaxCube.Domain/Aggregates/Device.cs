@@ -36,6 +36,12 @@ public sealed class Device
     public RadioState RadioState { get; private set; } = RadioState.Ok;
     public bool BatteryLow { get; private set; }
 
+    /// <summary>Ende der Warnphase nach dem letzten gemeldeten Batteriehinweis (Haltezeit gegen Flackern).</summary>
+    public DateTimeOffset? BatteryWarningUntil { get; private set; }
+
+    public bool BatteryWarningActive(DateTimeOffset now)
+        => BatteryLow || (BatteryWarningUntil is { } until && now < until);
+
     /// <summary>Name darf nicht null sein und höchstens 32 Zeichen haben (ConfigureDeviceValidator.java:148-154).</summary>
     public static string ValidateName(string? name)
     {
@@ -55,6 +61,8 @@ public sealed class Device
     }
 
     internal void AssignToRoom(int roomId) => RoomId = roomId;
+
+    internal void HoldBatteryWarning(DateTimeOffset until) => BatteryWarningUntil = until;
 
     internal void Rename(string name) => Name = ValidateName(name);
 

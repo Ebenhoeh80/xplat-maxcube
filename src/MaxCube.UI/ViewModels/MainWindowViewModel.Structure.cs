@@ -195,8 +195,12 @@ public partial class MainWindowViewModel
 
         await RunAsync(async token =>
         {
-            StructureHint = await _service.MoveDeviceAsync(
-                RadioAddress.Parse(device.Address), target.Id, ConfirmChanges, token) ?? string.Empty;
+            var notice = await _service.MoveDeviceAsync(
+                RadioAddress.Parse(device.Address), target.Id, ConfirmChanges, token);
+            SetLocalized(
+                nameof(StructureHint),
+                notice == DeviceMoveNotice.ThermostatModeMayChange ? L("MoveModeHint") : null,
+                text => StructureHint = text);
             ConfirmChanges = false;
             await RefreshAuditAsync();
         }, L("ErrStructure"), L("OkMoveDevice"));

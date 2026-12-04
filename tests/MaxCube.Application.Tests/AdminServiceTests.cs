@@ -398,7 +398,7 @@ public class AdminServiceTests
 
         var hint = await service.MoveDeviceAsync(Wall, 2, confirmed: true);
 
-        hint.Should().BeNull();
+        hint.Should().Be(DeviceMoveNotice.None);
         h.Admin.Calls.Should().ContainInOrder(
             $"linkroom:1:{Heating}->{Wall}:remove",
             $"link:{Wall}->{Heating}:remove",
@@ -420,7 +420,7 @@ public class AdminServiceTests
         var hint = await service.MoveDeviceAsync(new RadioAddress(0x0A0B21), 1, confirmed: true);
         await service.MoveDeviceAsync(Wall, 0, confirmed: true);
 
-        hint.Should().Contain("Modus");
+        hint.Should().Be(DeviceMoveNotice.ThermostatModeMayChange);
         h.Admin.Calls.Should().Contain($"removeGroup:{Wall}:1");
         h.Cube.GetDevice(Wall)!.RoomId.Should().Be(House.Id);
     }

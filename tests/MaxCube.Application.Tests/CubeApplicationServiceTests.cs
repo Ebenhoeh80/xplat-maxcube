@@ -148,6 +148,26 @@ public class CubeApplicationServiceTests
     }
 
     [Fact]
+    public async Task A_battery_warning_is_held_for_the_hold_period_after_the_last_low_reading()
+    {
+        var clock = new FakeClock();
+        var cube = BuildCube();
+        var gateway = new FakeGateway { CubeToReturn = cube };
+        var service = new CubeApplicationService(gateway, new FakeStore(), clock);
+        await service.ConnectAsync(new CubeEndpoint("cube", 62910));
+        var device = cube.GetDevice(new RadioAddress(0x0A0B0C))!;
+        var reading = clock.Now;
+
+        cube.UpdateDeviceState(new RadioAddress(0x0A0B0C), DeviceStateInfo.Valid, RadioState.Ok, batteryLow: true);
+        gateway.RaiseCubeRefreshed(cube);
+        cube.UpdateDeviceState(new RadioAddress(0x0A0B0C), DeviceStateInfo.Valid, RadioState.Ok);
+        gateway.RaiseCubeRefreshed(cube);
+
+        device.BatteryWarningActive(reading + TimeSpan.FromMinutes(14)).Should().BeTrue();
+        device.BatteryWarningActive(reading + CubeApplicationService.BatteryWarningHold).Should().BeFalse();
+    }
+
+    [Fact]
     public async Task Setpoints_are_quantised_to_the_wire_grid()
     {
         var gateway = new FakeGateway { CubeToReturn = BuildCube() };

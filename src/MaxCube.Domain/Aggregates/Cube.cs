@@ -133,6 +133,15 @@ public sealed class Cube
         _events.Add(new RoomStateChanged(roomId, "ActualTemperature"));
     }
 
+    /// <summary>Hält den Batteriehinweis eines Geräts bis <paramref name="until"/> aktiv.</summary>
+    public void HoldBatteryWarning(RadioAddress address, DateTimeOffset until)
+    {
+        var device = GetDevice(address)
+            ?? throw new DomainValidationException(
+                DomainValidationCodes.InvalidDeviceRadioAddress, $"Device {address} does not exist.");
+        device.HoldBatteryWarning(until);
+    }
+
     public void UpdateDeviceState(
         RadioAddress address, DeviceStateInfo stateInfo, RadioState radioState, bool batteryLow = false)
     {
