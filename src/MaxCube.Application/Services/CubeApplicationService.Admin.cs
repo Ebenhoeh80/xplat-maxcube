@@ -18,6 +18,13 @@ namespace MaxCube.Application.Services;
 /// Entwurf wird mutiert und validiert, Funktelegramme und Metadaten werden gesendet, und
 /// erst danach wird dieselbe Mutation auf das echte Modell angewendet.
 /// </summary>
+/// <summary>Hinweis nach einer Geräteverschiebung; die Oberfläche übersetzt den Code.</summary>
+public enum DeviceMoveNotice
+{
+    None,
+    ThermostatModeMayChange,
+}
+
 public sealed partial class CubeApplicationService
 {
     /// <summary>Länge eines einzelnen Anlernfensters; die Suche setzt mehrere zusammen.</summary>
@@ -605,8 +612,8 @@ public sealed partial class CubeApplicationService
             cancellationToken);
     }
 
-    /// <summary>Verschiebt ein Gerät; liefert einen Hinweis (z. B. zum Modus), sonst null.</summary>
-    public async Task<string?> MoveDeviceAsync(
+    /// <summary>Verschiebt ein Gerät; liefert einen Hinweis-Code für die Oberfläche (Texte liegen dort, lokalisiert).</summary>
+    public async Task<DeviceMoveNotice> MoveDeviceAsync(
         RadioAddress address, int newRoomId, bool confirmed, CancellationToken cancellationToken = default)
     {
         RequireConfirmed(confirmed);
@@ -617,7 +624,7 @@ public sealed partial class CubeApplicationService
         var oldRoomId = device.RoomId;
         if (oldRoomId == newRoomId)
         {
-            return null;
+            return DeviceMoveNotice.None;
         }
 
         var oldRoom = cube.GetRoom(oldRoomId);
@@ -663,8 +670,8 @@ public sealed partial class CubeApplicationService
             cancellationToken).ConfigureAwait(false);
 
         return device.DeviceType is DeviceType.HeatingThermostat or DeviceType.HeatingThermostatPlus
-            ? "Der Modus des verschobenen Thermostats kann sich ändern; Raumprogramm und Modus bitte prüfen."
-            : null;
+            ? DeviceMoveNotice.ThermostatModeMayChange
+            : DeviceMoveNotice.None;
     }
 
     private static bool IsLinkable(Device a, Device b)

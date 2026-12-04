@@ -185,7 +185,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Devices with a low battery show "Battery low" in the device list. The flag is read from the Cube state and kept in the cache (schema 2, migrated automatically). A device's state can flicker; the flag is shown as reported, without a hold period.
+- Devices with a low battery show "Battery low" in the device list. The flag is read from the Cube state and kept in the cache (schema 2, migrated automatically). The warning is held for 15 minutes after the last low reading, so a flickering flag does not blink in the list.
 - Room temperature and control mode writes are verified 300 s after sending, against the next state read from the Cube. A mismatch raises a warning; nothing is resent automatically. Week profiles, room configuration and valve values are not verified yet.
 
 ### Changed
@@ -195,6 +195,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Documentation
 
 - Evidence levels corrected: `0x22` (group address) is protocol-evidenced; the 7+6 read-back applies to the `0x11` fields, not the weekly program; the duty-cycle meaning follows Bouni `protocol.md`; the cloud shutdown on 01.07.2023 is documented as an announcement, not a confirmed fact.
+
+### Fixed
+
+- The hint after moving a thermostat is translated in all six languages. Before, the German sentence came directly from the application layer. `MoveDeviceAsync` now returns a code (`DeviceMoveNotice`).
 
 ## [0.6.8] - 2026-11-26
 

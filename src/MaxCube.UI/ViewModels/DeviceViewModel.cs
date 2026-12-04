@@ -54,7 +54,7 @@ public sealed partial class DeviceViewModel : ObservableObject, IDisposable
         Name = device.Name;
         _stateInfo = device.StateInfo;
         _radioState = device.RadioState;
-        _batteryLow = device.BatteryLow;
+        _batteryLow = device.BatteryWarningActive(DateTimeOffset.Now);
         OnPropertyChanged(nameof(State));
         OnPropertyChanged(nameof(RadioState));
         OnPropertyChanged(nameof(IsHealthy));

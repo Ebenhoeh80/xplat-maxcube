@@ -399,6 +399,7 @@ internal static class Strings
         ["DevicePushButton"] = T("Taster", "Push button", "Bouton poussoir", "Pulsante", "Drukknop", "Przycisk"),
 
         ["StateValid"] = T("OK", "OK", "OK", "OK", "OK", "OK"),
+        ["MoveModeHint"] = T("Der Modus des verschobenen Thermostats kann sich ändern; Raumprogramm und Modus bitte prüfen.", "The mode of the moved thermostat may change; please check the room schedule and mode.", "Le mode du thermostat déplacé peut changer ; veuillez vérifier le programme et le mode de la pièce.", "La modalità del termostato spostato può cambiare; verificare il programma e la modalità della stanza.", "De modus van de verplaatste thermostaat kan veranderen; controleer het ruimteprogramma en de modus.", "Tryb przeniesionego termostatu może się zmienić; sprawdź program i tryb pomieszczenia."),
         ["BatteryLow"] = T("Batterie schwach", "Battery low", "Batterie faible", "Batteria scarica", "Batterij bijna leeg", "Bateria słaba"),
         ["StateNotInitialized"] = T("Nicht initialisiert", "Not initialized", "Non initialisé", "Non inizializzato", "Niet geïnitialiseerd", "Niezainicjowany"),
         ["StateOutOfDate"] = T("Veraltet", "Out of date", "Obsolète", "Obsoleto", "Verouderd", "Nieaktualny"),
