@@ -194,7 +194,7 @@ Source: `decompiled/essentials/sources/de/eq3/max/al/core/IOperationCodes.java:5
 | `e:/E:`, `d:/D:` | lowercase = request, uppercase = response | – | As with `f:/F:`. |
 | `l:/L:`, `c:/C:`, `m:/M:` | lowercase = request, uppercase = response | – | As above; `M:` is additionally an unsolicited state stream. |
 
-**Resolved 24.11.2026:** The family `B/G/J/P/O/V/W` including lowercase belongs to the **remote proxy** over HTTP, not to cube TCP. Fully CODE-VERIFIED by `decompiled/*/sources/de/eq3/max/al/local/remoteproxy/` (seven request classes, `MaxRemoteProxy.java:67-175,303-315`, `RemoteProxyRequest.java:27-56`, `RemoteProxyResponse.java:29-58`). The request is Base64-encoded as `H:` + command, encrypted via cube crypto (`e:`) and sent as an HTTP request to the device app URL ("POST" inferred from `setDoOutput(true)` without `setRequestMethod`, not literally in the code); the response returns via `d:`. `b:OK`, `g:<user>,<enabled>`, `o:<value>`, `v:<…>`, `w:<…>` are the response formats evidenced from bytecode, not live measurements. Only `OUTGOING_MORE_DATA` (`g:`, `:38`) remains a dead constant (`UNKNOWN`). The cloud has been shut down since 01.07.2023; the family is deliberately **not** adopted into the local integration.
+**Resolved 24.11.2026:** The family `B/G/J/P/O/V/W` including lowercase belongs to the **remote proxy** over HTTP, not to cube TCP. Fully CODE-VERIFIED by `decompiled/*/sources/de/eq3/max/al/local/remoteproxy/` (seven request classes, `MaxRemoteProxy.java:67-175,303-315`, `RemoteProxyRequest.java:27-56`, `RemoteProxyResponse.java:29-58`). The request is Base64-encoded as `H:` + command, encrypted via cube crypto (`e:`) and sent as an HTTP request to the device app URL ("POST" inferred from `setDoOutput(true)` without `setRequestMethod`, not literally in the code); the response returns via `d:`. `b:OK`, `g:<user>,<enabled>`, `o:<value>`, `v:<…>`, `w:<…>` are the response formats evidenced from bytecode, not live measurements. Only `OUTGOING_MORE_DATA` (`g:`, `:38`) remains a dead constant (`UNKNOWN`). The cloud shutdown was announced for 01.07.2023; the family is deliberately **not** adopted into the local integration.
 
 ---
 
@@ -244,7 +244,7 @@ The seven uppercase opcodes and `g:` belong to a **second protocol**: HTTP reque
 | `W:` | `<productKey>`, `[A-Z0-9-]*` ≤ 40 | `w:<activated>,<expiry>,<days>,<criteriaKeyViolation>` | `ActivateProductRequest.java:7-17`, `MaxRemoteProxy.java:167-173` |
 | `g:` | operative `G:` response (see above); `OUTGOING_MORE_DATA` (`:38`) is **dead** | – | `IOperationCodes.java:25,38` |
 
-**Decision for the integration:** deliberately **not** adopted – cloud shut down since 01.07.2023, no access data/product keys in the app, no remote interface. An unexpected `b:/g:/j:/p:/o:/v:/w:` **as a response line** on port 62910 is an unknown opcode and leads to `UnknownCubeOpcodeException` (`CubeCommands.cs:58-60`), not to success. `v:` and `w:` remain valid requests (`CubeCommands.cs:309,338`).
+**Decision for the integration:** deliberately **not** adopted – cloud shutdown announced for 01.07.2023, no access data/product keys in the app, no remote interface. An unexpected `b:/g:/j:/p:/o:/v:/w:` **as a response line** on port 62910 is an unknown opcode and leads to `UnknownCubeOpcodeException` (`CubeCommands.cs:58-60`), not to success. `v:` and `w:` remain valid requests (`CubeCommands.cs:309,338`).
 
 **Ordering guarantee:** There is exactly one worker (`CubeGateway` thread) and one queue; commands are processed in FIFO order (`CubeConnection.java:215-222`, `CubeGateway.java:52-59`). `execute()` is synchronous (semaphore, `CubeConnectionCommand.java:30-49`).
 
@@ -688,7 +688,7 @@ The following sequence is reconstructed from the receive and send paths. Concret
 | `F:` response format | UNKNOWN | Only `startsWith("F:")` checked; parsing not in read files |
 | `OUTGOING_MORE_DATA` (`g:`) | UNKNOWN | Dead constant (`IOperationCodes.java:38`); no producer in Java tree. The operative `g:` response is clarified (section 6.1) |
 | AES algorithm/key | UNKNOWN | Delegation to cube; no key found in local code |
-| Remote proxy `B/G/J/P/O/V/W` including responses | CODE-VERIFIED, deliberately not adopted | Fully implemented in `decompiled/*/remoteproxy/`; but HTTP cloud protocol, not cube TCP. Cloud shut down since 01.07.2023 (section 6.1) |
+| Remote proxy `B/G/J/P/O/V/W` including responses | CODE-VERIFIED, deliberately not adopted | Fully implemented in `decompiled/*/remoteproxy/`; but HTTP cloud protocol, not cube TCP. Cloud shutdown announced for 01.07.2023 (section 6.1) |
 | 5000-ms scheduler for watchdog/idleCall | INFERENCE | Verified by the commissioner; scheduler bean not in analyzed files |
 | `CubeGateway.run()` loop | INFERENCE | JADX decompilation inconsistent (`CubeGateway.java:63-106`); flow derived from bytecode comment |
 | `SetUrlCommand` default | source-evidenced | `http://www.eq3.de` (`SetUrlCommand.java:9`) |

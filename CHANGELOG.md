@@ -194,7 +194,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Documentation
 
-- Evidence levels corrected: `0x22` (group address) is protocol-evidenced; the 7+6 read-back applies to the `0x11` fields, not the weekly program; the duty-cycle meaning follows Bouni `protocol.md`; the cloud shutdown on 01.07.2023 is documented as an announcement, not a confirmed fact.
+- Evidence levels corrected: `0x22` (group address) is protocol-evidenced; the 7+6 read-back applies to the `0x11` fields, not the weekly program; the duty-cycle meaning follows Bouni `protocol.md`; the cloud shutdown on 01.07.2023 is documented as an announcement, not a confirmed fact, in the docs and in the "not included" text of the app (all six languages).
 
 ## [0.6.8] - 2026-11-26
 

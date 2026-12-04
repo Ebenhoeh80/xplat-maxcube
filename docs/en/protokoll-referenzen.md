@@ -70,7 +70,7 @@
 `EVIDENCED` from Q3 (user manual): only mounting, commissioning, LEDs,
 factory reset, and inclusion. No port, no command list, no byte fields.
 
-`EVIDENCED` from Q15: MAX! cloud was shut down on 01.07.2023; local operation
+`EVIDENCED` from Q15: MAX! cloud shutdown announced for 01.07.2023 (the shutdown itself `UNKNOWN`); local operation
 and programming via PC remain permanently possible. **Consequence:** All
 portal functions (`u:`/portal URL, `e:`/`d:` cloud crypto) are of no practical
 value for the reimplementation; the local TCP path is the only relevant one.

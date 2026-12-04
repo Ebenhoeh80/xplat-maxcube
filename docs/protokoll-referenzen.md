@@ -69,7 +69,7 @@
 `BELEGT` aus Q3 (Bedienungsanleitung): nur Montage, Inbetriebnahme, LEDs,
 Werkseinstellungen, Anlernen. Kein Port, keine Kommandoliste, keine Bytefelder.
 
-`BELEGT` aus Q15: MAX!-Cloud wurde zum 01.07.2023 abgeschaltet; lokaler Betrieb
+`BELEGT` aus Q15: MAX!-Cloud-Abschaltung zum 01.07.2023 ist angekündigt (Abschaltung selbst `(unbelegt)`); lokaler Betrieb
 und Programmierung über PC bleiben dauerhaft möglich. **Konsequenz:** Alle
 Portalfunktionen (`u:`/Portal-URL, `e:`/`d:`-Cloud-Krypto) sind für die
 Neuimplementierung ohne praktischen Wert; der lokale TCP-Pfad ist der einzig

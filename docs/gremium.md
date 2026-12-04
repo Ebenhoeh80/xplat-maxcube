@@ -98,7 +98,7 @@ erfundene Stimmen gefüllt. Der Rest der Prüfung leistet die Test-/Verifikation
 
 1. **Was „alle Features“ bedeutet.** Die Feature-Matrix (`docs/features.md`) hat 61 Zeilen.
    Abgebildet werden alle, die lokal möglich sind. Zehn Zeilen sind **nicht abbildbar**:
-   die Cloud ist seit 01.07.2023 abgeschaltet (Fernzugriff, Produktkonto, Kontoinfo,
+   die Cloud-Abschaltung zum 01.07.2023 ist angekündigt (Fernzugriff, Produktkonto, Kontoinfo,
    Ablaufwarnung, Passwortstärke), Proxy/App-Update/Update-Splash gehören zu Cloud und
    Update-Server, die Browserwarnung zum Browser, und **Cube-Firmware schreiben** bleibt
    deaktiviert (Gerätedefekt-Risiko, keine Firmwaredatei, kein Golden-Capture). Der
