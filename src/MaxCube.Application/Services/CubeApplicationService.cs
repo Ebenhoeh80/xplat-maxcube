@@ -408,6 +408,7 @@ public sealed partial class CubeApplicationService : IAsyncDisposable
         int roomId, Temperature setPoint, CancellationToken cancellationToken = default)
     {
         RequireOnline();
+        RequireRadioCapacity();
         var room = RequireRoom(roomId);
         // Der Builder schneidet auf 0,5 °C ab. Ohne Quantisierung würde die UI einen
         // Wert anzeigen, den der Cube nie erhalten hat (Sonnet N5).
@@ -441,6 +442,7 @@ public sealed partial class CubeApplicationService : IAsyncDisposable
         CancellationToken cancellationToken = default)
     {
         RequireOnline();
+        RequireRadioCapacity();
         var room = RequireRoom(roomId);
         if (mode == RoomControlMode.Permanently && setPoint is null)
         {
@@ -517,6 +519,7 @@ public sealed partial class CubeApplicationService : IAsyncDisposable
     {
         DayProfile.Validate(profile);
         RequireOnline();
+        RequireRadioCapacity();
         var room = RequireRoom(roomId);
         if (!room.HasWeekProfile || room.WeekProfile!.GetDay(profile.Day) is null)
         {

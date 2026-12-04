@@ -32,6 +32,18 @@ public sealed partial class CubeApplicationService
     /// <summary>INFERENZ: Schwelle für den Hinweis „hohe Funkauslastung“; der Original-Wert ist UNBEKANNT.</summary>
     public const int HighDutyCycleThreshold = 80;
 
+    /// <summary>
+    /// Schreibsperre ab dieser Funkauslastung (ha-maxcube const.py:21, schedule.py:236-246).
+    /// Der Cube bleibt ab diesem Wert sonst oft ohne Quittung (docs/HARDWARE-VERIFY.md:232).
+    /// </summary>
+    public const int WriteDutyCycleLimit = 90;
+
+    /// <summary>
+    /// Pause nach einer Messung ab <see cref="WriteDutyCycleLimit"/>, bevor wieder gesendet wird.
+    /// Die Sperre endet nach dieser Zeit; der nächste `S:` liefert dann eine frische Messung.
+    /// </summary>
+    public static readonly TimeSpan WriteDutyCycleCooldown = TimeSpan.FromSeconds(180);
+
     private static readonly int[] AllowedBoostMinutes = [0, 5, 10, 15, 20, 25, 30, 60];
 
     private readonly ICubeAdminGateway? _admin;
@@ -44,6 +56,8 @@ public sealed partial class CubeApplicationService
     public event EventHandler<AirtimeStatus>? AirtimeChanged;
 
     public AirtimeStatus? LastAirtime { get; private set; }
+
+    private DateTimeOffset _lastAirtimeAt;
 
     public bool SupportsAdministration => _admin is not null;
 
@@ -62,9 +76,28 @@ public sealed partial class CubeApplicationService
         }
     }
 
+    /// <summary>
+    /// Verweigert Funkbefehle, solange die letzte Messung ab <see cref="WriteDutyCycleLimit"/> liegt
+    /// und die Pause von <see cref="WriteDutyCycleCooldown"/> noch läuft. Ohne Messung wird nicht gesperrt.
+    /// </summary>
+    private void RequireRadioCapacity()
+    {
+        if (LastAirtime is not { DutyCycle: >= WriteDutyCycleLimit } airtime)
+        {
+            return;
+        }
+
+        if (_clock.Now - _lastAirtimeAt < WriteDutyCycleCooldown)
+        {
+            throw new InvalidOperationException(
+                $"Funkauslastung {airtime.DutyCycle} %: Schreiben ist für {WriteDutyCycleCooldown.TotalSeconds:0} s nach der Messung gesperrt.");
+        }
+    }
+
     private void OnAirtimeChanged(object? sender, AirtimeStatus status)
     {
         LastAirtime = status;
+        _lastAirtimeAt = _clock.Now;
         if (status.DutyCycle >= HighDutyCycleThreshold)
         {
             RaiseWarning("WarnAirtime", $"Hohe Funkauslastung ({status.DutyCycle}); weitere Befehle später senden.", status.DutyCycle.ToString());
@@ -82,6 +115,7 @@ public sealed partial class CubeApplicationService
     {
         var admin = RequireAdmin();
         RequireOnline();
+        RequireRadioCapacity();
         var room = RequireRoom(roomId);
         var normalized = NormalizeConfiguration(values);
         var boostMinutes = room.BoostDurationMinutes;
@@ -148,6 +182,7 @@ public sealed partial class CubeApplicationService
     {
         var admin = RequireAdmin();
         RequireOnline();
+        RequireRadioCapacity();
         var room = RequireRoom(roomId);
         if (!room.HasValveConfiguration)
         {
@@ -202,6 +237,7 @@ public sealed partial class CubeApplicationService
     {
         var admin = RequireAdmin();
         RequireOnline();
+        RequireRadioCapacity();
         var device = RequireCube().GetDevice(wallThermostat)
             ?? throw new DomainValidationException(
                 DomainValidationCodes.InvalidDeviceRadioAddress, $"Device {wallThermostat} does not exist.");

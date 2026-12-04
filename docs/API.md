@@ -64,7 +64,7 @@ Datei: `src/MaxCube.Application/Abstractions/ICubeAdminGateway.cs`.
 | Methode / Typ | Zweck | Beleg |
 |---|---|---|
 | `record FoundDevice(DeviceType, int NumericType, RadioAddress, string SerialNumber)` | Gerät aus `N:`-Antwort | `:8-13` |
-| `record AirtimeStatus(int DutyCycle, int FreeMemorySlots)` | Funkauslastung aus `S:` | `:15-16` |
+| `record AirtimeStatus(int DutyCycle, int FreeMemorySlots)` | Funkauslastung aus `S:`; Grundlage der Funkschreibsperre (Abschnitt 1.6) | `:15-16` |
 | `record RoomConfigurationValues(Comfort, Eco, Maximum, Minimum, double Offset, WindowOpen, int WindowOpenMinutes)` | Frame `0x11` | `:18-26` |
 | `record ValveFunctionValues(BoostMinutes, BoostValveAngle, DecalcificationDay, DecalcificationHour, MaxValveRaw, ValveOffsetRaw)` | Frame `0x12` (`INFERENZ`) | `:28-35` |
 | Event `AirtimeChanged` | nach jedem erfolgreich gesendeten Radiogramm | `:45-46` |
@@ -125,6 +125,7 @@ Datei: `src/MaxCube.Application/Services/CubeApplicationService.cs`; Admin-Teil:
 | `GetWeekDayProfile` / `HasWeekProfile` | Sendesperre, wenn Tag nicht vom Cube gelesen | `:389-403` |
 | `ApplyEcoAsync` / `ApplyComfortAsync` | sendet die **belegten** ECO-/Komfort-Sollwerte | `:405-411` |
 | `SetWeekDayProfileAsync(...)` | 1–2 Telegramme; Audit bei Erfolg und bei Fehler mit Teilsendungshinweis; `S:` nur Sendestatus | `:413-468` |
+| Funkschreibsperre (`RequireRadioCapacity`, privat) | Alle Funkschreibwege (`SetRoomTemperatureAsync`, `SetRoomControlModeAsync`, `SetWeekDayProfileAsync`, `SetRoomConfigurationAsync`, `SetValveFunctionsAsync`, `SetWallThermostatDisplayAsync`) lehnen ab, solange die letzte `S:`-Messung `WriteDutyCycleLimit` (90 %) oder mehr zeigt und weniger als `WriteDutyCycleCooldown` (180 s) vergangen sind. Ohne Messung gibt es keine Sperre. Fehler: `InvalidOperationException` mit der gemessenen Auslastung. `HighDutyCycleThreshold` (80 %) löst nur eine Warnung aus und sperrt nicht. | `CubeApplicationService.Admin.cs` (`RequireRadioCapacity`, `OnAirtimeChanged`); Tests in `AdminServiceTests.cs` |
 | `DisconnectAsync(...)` | stoppt Reconnect, Gate 250 ms, `q:` mit 1 s Obergrenze, Audit | `:470-519` |
 | Admin-Mutationen | `RunReadAsync`/`RunWriteAsync` erzwingen Online, Cube, Gate und Audit; destruktive Aktionen brauchen `confirmed` | `Admin.cs:349-951` |
 | `BuildDiagnosticReportAsync(appVersion, ...)` | lokaler Textbericht, **kein Versand** | `Admin.cs:840-876` |
