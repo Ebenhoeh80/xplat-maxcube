@@ -754,6 +754,19 @@ public class AdminServiceTests
     }
 
     [Fact]
+    public async Task Wake_up_is_refused_while_the_duty_cycle_is_at_least_90_percent()
+    {
+        var h = new Harness();
+        var service = await h.ConnectAsync();
+        h.Admin.RaiseAirtime(new AirtimeStatus(CubeApplicationService.WriteDutyCycleLimit, 3));
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => service.WakeUpRoomAsync(1, true, 45));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => service.WakeUpDeviceAsync(Wall, true));
+
+        h.Admin.WakeUps.Should().BeEmpty();
+    }
+
+    [Fact]
     public async Task Wake_up_room_requires_confirmation_and_audits_the_send()
     {
         var h = new Harness();
