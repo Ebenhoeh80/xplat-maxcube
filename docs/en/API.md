@@ -66,7 +66,7 @@ File: `src/MaxCube.Application/Abstractions/ICubeAdminGateway.cs`.
 | Method / type | Purpose | Evidence |
 |---|---|---|
 | `record FoundDevice(DeviceType, int NumericType, RadioAddress, string SerialNumber)` | device from `N:` response | `:8-13` |
-| `record AirtimeStatus(int DutyCycle, int FreeMemorySlots)` | radio utilization from `S:` | `:15-16` |
+| `record AirtimeStatus(int DutyCycle, int FreeMemorySlots)` | radio utilization from `S:`; basis of the radio write block (section 1.6) | `:15-16` |
 | `record RoomConfigurationValues(Comfort, Eco, Maximum, Minimum, double Offset, WindowOpen, int WindowOpenMinutes)` | frame `0x11` | `:18-26` |
 | `record ValveFunctionValues(BoostMinutes, BoostValveAngle, DecalcificationDay, DecalcificationHour, MaxValveRaw, ValveOffsetRaw)` | frame `0x12` (`INFERENCE`) | `:28-35` |
 | Event `AirtimeChanged` | after every successfully sent radiogram | `:45-46` |
@@ -127,6 +127,7 @@ File: `src/MaxCube.Application/Services/CubeApplicationService.cs`; admin part: 
 | `GetWeekDayProfile` / `HasWeekProfile` | send lock if day not read from cube | `:389-403` |
 | `ApplyEcoAsync` / `ApplyComfortAsync` | sends the **evidenced** ECO/comfort target values | `:405-411` |
 | `SetWeekDayProfileAsync(...)` | 1–2 telegrams; audit on success and on error with partial-send note; `S:` only send status | `:413-468` |
+| Radio write block (`RequireRadioCapacity`, private) | All radio write paths (`SetRoomTemperatureAsync`, `SetRoomControlModeAsync`, `SetWeekDayProfileAsync`, `SetRoomConfigurationAsync`, `SetValveFunctionsAsync`, `SetWallThermostatDisplayAsync`) refuse while the last `S:` reading is at or above `WriteDutyCycleLimit` (90 %) and less than `WriteDutyCycleCooldown` (180 s) has passed. Without a reading there is no block. Error: `InvalidOperationException` with the measured duty cycle. `HighDutyCycleThreshold` (80 %) only raises a warning and does not block. | `CubeApplicationService.Admin.cs` (`RequireRadioCapacity`, `OnAirtimeChanged`); tests in `AdminServiceTests.cs` |
 | `DisconnectAsync(...)` | stops reconnect, gate 250 ms, `q:` with 1 s upper bound, audit | `:470-519` |
 | Admin mutations | `RunReadAsync`/`RunWriteAsync` enforce online, cube, gate, and audit; destructive actions need `confirmed` | `Admin.cs:349-951` |
 | `BuildDiagnosticReportAsync(appVersion, ...)` | local text report, **no transmission** | `Admin.cs:840-876` |
