@@ -27,7 +27,7 @@ flowchart LR
   LOG[(logs/)]
   RPT[(reports/)]
   NET[LAN 192.168.x.x]
-  Cube[eQ-3 MAX! Cube 192.168.10.60]
+  Cube[eQ-3 MAX! Cube <cube-ip>]
   UDP[UDP 23272 Broadcast/Multicast]
   TCP[TCP 62910]
 

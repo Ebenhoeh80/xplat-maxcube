@@ -50,9 +50,9 @@
 | Original-`architecture.md` und neue Entwickler-Doku kollidierten auf case-insensitive NTFS | REA-Bestandsdoku als `docs/architecture-rea.md` erhalten (319 Zeilen, Deckung mit `raw/.../architecture.md`), neue Doku unter `docs/ARCHITECTURE.md`; [INDEX.md](INDEX.md) nachgezogen |
 | Broadcast beim Start wäre ein Datenschutz-/Netzwerkvorstoß ohne Useraktion | UDP nur über „Cube suchen“; `--selfcheck` sendet nichts (`docs/features.md:41`, `Program.cs:26-29`) |
 
-## 5. Rückkopplung nach Hardwareprüfung (192.168.10.60)
+## 5. Rückkopplung nach Hardwareprüfung (<cube-ip>)
 
-**FAKT (25.11.2026):** Die Prüfung gegen den echten Cube ist durchgeführt. Auto-Discovery war mit ephemeralem lokalen UDP-Port fehlerhaft und funktioniert nach Bindung an Port `23272` (`Treffer: 1`, `192.168.10.60`, Seriennummer `JEQ0355273`, Firmware `275`). Das Senden der Standardkonfiguration `0x11` mit Komfort 22,0 °C / Eco 17,0 °C war am Cube wirksam; der Zustand wurde danach auf 21,5 °C / 16,5 °C zurückgesetzt und nur-lesend bestätigt. Details und Mitschnitte: [HARDWARE-VERIFY.md](HARDWARE-VERIFY.md).
+**FAKT (25.11.2026):** Die Prüfung gegen den echten Cube ist durchgeführt. Auto-Discovery war mit ephemeralem lokalen UDP-Port fehlerhaft und funktioniert nach Bindung an Port `23272` (`Treffer: 1`, `<cube-ip>`, Seriennummer `<cube-serial>`, Firmware `275`). Das Senden der Standardkonfiguration `0x11` mit Komfort 22,0 °C / Eco 17,0 °C war am Cube wirksam; der Zustand wurde danach auf 21,5 °C / 16,5 °C zurückgesetzt und nur-lesend bestätigt. Details und Mitschnitte: [HARDWARE-VERIFY.md](HARDWARE-VERIFY.md).
 
 Wenn echte Hardwarebefunde vorliegen, ist die Reihenfolge:
 

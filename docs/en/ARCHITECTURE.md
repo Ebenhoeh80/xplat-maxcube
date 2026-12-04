@@ -213,7 +213,7 @@ sequenceDiagram
 
 **FACT:** No broadcast is sent at app startup (`docs/features.md:41`, `CubeDiscoveryProtocol.cs:15-20`, `UdpDiscoveryTransport.cs:9-19`).
 
-**FACT (hardware 25.11.2026):** The UDP client must be bound to port 23272; with an ephemeral port, no response arrived. After the fix, `192.168.10.60` returned a 26-byte response with serial number and firmware 275 (`UdpDiscoveryTransport.cs:23`, `docs/HARDWARE-VERIFY.md` §3). The earlier `UNKNOWN` classification is therefore lifted for this format.
+**FACT (hardware 25.11.2026):** The UDP client must be bound to port 23272; with an ephemeral port, no response arrived. After the fix, `<cube-ip>` returned a 26-byte response with serial number and firmware 275 (`UdpDiscoveryTransport.cs:23`, `docs/HARDWARE-VERIFY.md` §3). The earlier `UNKNOWN` classification is therefore lifted for this format.
 
 ### 5.4 Cache and source of truth
 

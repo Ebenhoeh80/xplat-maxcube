@@ -173,7 +173,7 @@ words of 2 bytes each; bit layout: 7 bits temperature (×2) + 9 bits time in
 
 `EVIDENCED` (Q1):
 
-- `H:KEQ0523864,097f2c,0113,00000000,477719c0,00,32,0d0c09,1404,03,0000\r\n`
+- `H:<cube-serial>,097f2c,0113,00000000,477719c0,00,32,0d0c09,1404,03,0000\r\n`
   = serial, RF address, firmware, unknown, HTTP connection ID, duty cycle,
   free slots, date `YYMMDD`, time `HHMM`, state, NTP counter.
 - `v:<Base64 timezone>,<UTC seconds since 2000-01-01 as HEX>\r\n`; cube replies `A:`.
@@ -356,7 +356,7 @@ this key (`EVIDENCED`, local check). Therefore:
 `EVIDENCED`:
 
 - MAX! binding: discovery via UDP, bridge with IP + serial number, reboot action.
-- Wiki: default IP 192.168.0.222, port 62910, `refreshInterval=10000`,
+- Wiki: default IP <cube-ip>, port 62910, `refreshInterval=10000`,
   `maxRequestsPerConnection`, **exclusive mode** (one client only).
 - Confirms the 10-second polling frequency from MAXSharp (section 6.1).
 

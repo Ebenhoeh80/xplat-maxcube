@@ -180,7 +180,7 @@ flowchart LR
 | `schema.version` | `SqliteStateStore.InitializeSchema` (`:114`) | diagnostics/display | `"1"` = `CurrentSchemaVersion` |
 | `app.version` | `SqliteStateStore.InitializeSchema` (`:115`) | diagnostics/display | version from `IAppVersionProvider`, e.g. `0.8.3`; `"unbekannt"` as fallback (`:32-34`) |
 | `cube.serial` | `CubeApplicationService.ConnectAsync` (`:306`) | `LoadCachedAsync` (`:370`) | serial number of the last connected cube |
-| `cube.endpoint` | `CubeApplicationService.ConnectAsync` (`:307`) | `GetLastEndpointAsync` (`:347`) | `host:port`, e.g. `192.168.10.60:62910` |
+| `cube.endpoint` | `CubeApplicationService.ConnectAsync` (`:307`) | `GetLastEndpointAsync` (`:347`) | `host:port`, e.g. `<cube-ip>:62910` |
 | `ui.language` | `MainWindowViewModel.Settings.cs:21` | Localizer/view model | `de`, `en`, `fr`, `it`, `nl`, `pl` |
 | `log.retentionDays` | `MainWindowViewModel.Settings.cs:22` | `FileAppLog` / settings | retention in days, default 30 (`:27`) |
 | `audit.retentionDays` | `MainWindowViewModel.Settings.cs:23` | `CubeApplicationService.CleanupAuditAsync` (`:904`) | audit retention in days, default 30 (`:27`), valid 1..365 |

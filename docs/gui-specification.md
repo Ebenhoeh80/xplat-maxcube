@@ -382,7 +382,7 @@ Ansichten im HTML: `.j_roomStrucView` (`:1703-1725`), `.j_changeRoomNameView` (`
 | Fehler | `onFail(e, errors)`, `bindBackFromErrorAction` | `:134`, `:226` |
 | Validierung | Felder mit `elvMin=0`, `elvMax=255`, `checkInteger=true`, `maxlength=3`, `required` | `index.html:1047-1055` |
 
-`dhcpOffSubview` wird bei deaktiviertem DHCP eingeblendet (`index.html:1015`). Das zugrunde liegende Objekt ist `NetworkConfiguration` mit den belegten Defaults `192.168.0.123 / 255.255.255.0 / 192.168.0.1` und `dhcpEnabled=true` (`decompiled/essentials/sources/de/eq3/max/al/core/cubestate/NetworkConfiguration.java:17-24`).
+`dhcpOffSubview` wird bei deaktiviertem DHCP eingeblendet (`index.html:1015`). Das zugrunde liegende Objekt ist `NetworkConfiguration` mit den belegten Defaults `<cube-ip> / 255.255.255.0 / <cube-ip>` und `dhcpEnabled=true` (`decompiled/essentials/sources/de/eq3/max/al/core/cubestate/NetworkConfiguration.java:17-24`).
 
 ### 9.2 Cube-Zeit
 

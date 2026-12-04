@@ -1,13 +1,13 @@
-# Hardwareprüfung am Original-Cube 192.168.10.60
+# Hardwareprüfung am Original-Cube <cube-ip>
 
-> Stand 25.11.2026. Freigabe durch den Nutzer: „prüfe nochmal an einer richtigen cube hardware mit ip 192.168.10.60 … auto discovery … standardkonfigurationsdaten senden wie komfort- und eco-temperatur auf der ‚Konfigurationsseite‘“. Kennzeichnung wie in [INDEX.md](INDEX.md): `FAKT` = direkt belegt, `BEOBACHTUNG` = gemessen, `INFERENZ` = abgeleitet, `UNBEKANNT` = nicht geprüft.
+> Stand 25.11.2026. Freigabe durch den Nutzer: „prüfe nochmal an einer richtigen cube hardware mit ip <cube-ip> … auto discovery … standardkonfigurationsdaten senden wie komfort- und eco-temperatur auf der ‚Konfigurationsseite‘“. Kennzeichnung wie in [INDEX.md](INDEX.md): `FAKT` = direkt belegt, `BEOBACHTUNG` = gemessen, `INFERENZ` = abgeleitet, `UNBEKANNT` = nicht geprüft.
 
 ## 1. Ergebnis auf einen Blick
 
 ```mermaid
 flowchart LR
   A[UDP-Transport mit ephemeralem Port] -->|0 Treffer| B[UdpDiscoveryTransport auf Port 23272]
-  B -->|1 Treffer: 192.168.10.60| C[0x11 Komfort/Eco senden]
+  B -->|1 Treffer: <cube-ip>| C[0x11 Komfort/Eco senden]
   C -->|6 s Funkuebernahme| D[Read-back 22,0/17,0]
   D --> E[Ursprung 21,5/16,5 zuruecksetzen]
   E --> F[Nur-Lese-Lauf bestaetigt]
@@ -20,7 +20,7 @@ flowchart LR
 | Rücksetzung auf Ursprungswerte | **ERFOLGREICH** (Komfort 21,5 °C, Eco 16,5 °C) | Abschnitt 4 |
 | Regression nach Codekorrektur (historisch) | Build ohne Fehler, 442/442 Tests grün, `--selfcheck OK` | Abschnitt 5 |
 
-**FAKT:** Der Cube war während der gesamten Prüfung über TCP `192.168.10.60:62910` erreichbar (Seriennummer `JEQ0355273`, Firmware `275`, 6 Räume). Die Seriennummer ist laut Nutzerlinie nicht schützenswert (`SecondBrain/CLAUDE.md:109-114`).
+**FAKT:** Der Cube war während der gesamten Prüfung über TCP `<cube-ip>:62910` erreichbar (Seriennummer `<cube-serial>`, Firmware `275`, 6 Räume). Die Seriennummer ist laut Nutzerlinie nicht schützenswert (`SecondBrain/CLAUDE.md:109-114`).
 
 ## 2. Methode
 
@@ -37,7 +37,7 @@ flowchart LR
 
 **FAKT:** Der erste Lauf mit dem Original-`UdpDiscoveryTransport` meldete `Treffer: 0`; auch der Rohmitschnitt über denselben Transport hatte `Anzahl roher Datagramme: 0`. Die TCP-Seite war normal erreichbar. Damit war der vom Nutzer gemeldete Fehler reproduziert.
 
-**BEOBACHTUNG:** Ein manueller Prober mit lokal gebundenem Port `23272` empfing die eigene Anfrage (Loopback der Broadcasts) und danach die echte Antwort von `192.168.10.60`. Der Original-Transport nutzte dagegen einen ephemeralen lokalen Port (`new IPEndPoint(IPAddress.Any, 0)`, `UdpDiscoveryTransport.cs:23` vor der Änderung).
+**BEOBACHTUNG:** Ein manueller Prober mit lokal gebundenem Port `23272` empfing die eigene Anfrage (Loopback der Broadcasts) und danach die echte Antwort von `<cube-ip>`. Der Original-Transport nutzte dagegen einen ephemeralen lokalen Port (`new IPEndPoint(IPAddress.Any, 0)`, `UdpDiscoveryTransport.cs:23` vor der Änderung).
 
 **INFERENZ (jetzt durch Hardware belegt):** Der Cube adressiert seine UDP-Antwort an den Absenderport `23272`, nicht an einen beliebigen ephemeralen Port (`CubeFinder.java:40`). Ein ephemeraler Port macht die Antwort für den Client unerreichbar.
 
@@ -53,15 +53,15 @@ using var client = new UdpClient(new IPEndPoint(IPAddress.Any, CubeDiscoveryProt
 
 ### 3.3 Befund nach der Korrektur
 
-**FAKT:** `Treffer: 1` mit `192.168.10.60 | Serial=JEQ0355273 | Firmware(dez)=275 | Bootloader=False`.
+**FAKT:** `Treffer: 1` mit `<cube-ip> | Serial=<cube-serial> | Firmware(dez)=275 | Bootloader=False`.
 
-**FAKT:** Rohmitschnitt der Antwort (26 Byte, von `192.168.10.60`):
+**FAKT:** Rohmitschnitt der Antwort (26 Byte, von `<cube-ip>`):
 
 ```text
 hex =6551334D617841704A4551303335353237333E49000469F50113
 ascii=eQ3MaxApJEQ0355273>I...i?..
-parse=DiscoveredCube { SerialNumber = JEQ0355273, FirmwareVersion = 275,
-       Bootloader = False, IpAddress = 192.168.10.60 }
+parse=DiscoveredCube { SerialNumber = <cube-serial>, FirmwareVersion = 275,
+       Bootloader = False, IpAddress = <cube-ip> }
 ```
 
 **FAKT:** Zusätzlich wurden sechs Loopback-Datagramme der eigenen Anfragen empfangen (19 Byte, `eQ3Max*\0**********I`), die `TryParse` korrekt ablehnt. Die Entdopplung in `CubeDiscoveryService.cs:88-100` lieferte genau einen Cube.
@@ -162,7 +162,7 @@ Tests: 64 + 80 + 187 + 50 + 61 = 442/442 erfolgreich, 0 Fehler
 Selfcheck: SELFCHECK OK: MAX! Cube - Aplikacja lokalna 0.3.0 | Microsoft Windows 10.0.26300 | ... | SQLite ok
 ```
 
-**FAKT:** Nach der Korrektur erneut nur-lesend geprüft: `Treffer: 1`, `192.168.10.60`, `21,5/16,5`, kein Schreibbefehl. Damit ist der Cube-Zustand dokumentiert zurückgesetzt.
+**FAKT:** Nach der Korrektur erneut nur-lesend geprüft: `Treffer: 1`, `<cube-ip>`, `21,5/16,5`, kein Schreibbefehl. Damit ist der Cube-Zustand dokumentiert zurückgesetzt.
 
 ## 7. Auswirkungen auf die zehn Zieldateien
 
@@ -184,11 +184,11 @@ Selfcheck: SELFCHECK OK: MAX! Cube - Aplikacja lokalna 0.3.0 | Microsoft Windows
 
 ## 8. Lesende Verifikation für 0.5.0 (25.11.2026)
 
-**FAKT:** Nur-Lese-Capture (`state`, kein gesendeter Befehl) gegen `192.168.10.60:62910`:
+**FAKT:** Nur-Lese-Capture (`state`, kein gesendeter Befehl) gegen `<cube-ip>:62910`:
 
 ```text
-H:JEQ0355273,0469f5,0113,00000000,0d8074dd,17,32,1a0b19,0824,03,0000
-CUBE serial=JEQ0355273 fw=275 rooms=6 devices=9
+H:<cube-serial>,0469f5,0113,00000000,0d8074dd,17,32,1a0b19,0824,03,0000
+CUBE serial=<cube-serial> fw=275 rooms=6 devices=9
 Räume: Esszimmer/Wohnzimmer/Bad/Kinderzimmer 21.5/16.5, Büro/Schlafzimmer 21.0/17.0,
        Boost 5 min/80°, Entkalkung Saturday/12, Valve 255/0
 C: 11 Konfigurationsblöcke (238/207/211 Byte), M: 1 Block (536 Byte Base64)
@@ -202,8 +202,8 @@ NUR-LESE-MODUS: keine Befehle gesendet.
 **FAKT:** Nach Einführung der Statusleiste und des Protokolls erneut nur-lesend geprüft (`--read-only`, kein Schreibbefehl):
 
 ```text
-Discovery: Treffer 1 -> 192.168.10.60 | Serial=JEQ0355273 | Firmware=275 | Bootloader=False
-Cube: serial=JEQ0355273, firmware=275, raeume=6, geraete=9
+Discovery: Treffer 1 -> <cube-ip> | Serial=<cube-serial> | Firmware=275 | Bootloader=False
+Cube: serial=<cube-serial>, firmware=275, raeume=6, geraete=9
 Raum 1 'Esszimmer': master=1AB088, komfort=21.5, eco=16.5, max=ON, min=OFF,
        offset=0, fenster=12.0/15min
 Nur-Lese-Modus: kein Schreibbefehl gesendet.
@@ -216,8 +216,8 @@ Nur-Lese-Modus: kein Schreibbefehl gesendet.
 **FAKT:** Nach der Thread-Affinitätskorrektur erneut nur-lesend geprüft (`--read-only`, kein Schreibbefehl):
 
 ```text
-Discovery: Treffer 1 -> 192.168.10.60 | Serial=JEQ0355273 | Firmware=275 | Bootloader=False
-Cube: serial=JEQ0355273, firmware=275, raeume=6, geraete=9
+Discovery: Treffer 1 -> <cube-ip> | Serial=<cube-serial> | Firmware=275 | Bootloader=False
+Cube: serial=<cube-serial>, firmware=275, raeume=6, geraete=9
 Raum 1 'Esszimmer': master=1AB088, komfort=21.5, eco=16.5, max=ON, min=OFF,
        offset=0, fenster=12.0/15min
 Nur-Lese-Modus: kein Schreibbefehl gesendet.
@@ -261,7 +261,7 @@ SETPOINT RESTORE OK
 
 **BEOBACHTUNG:** Versuche, die Wandthermostate mit den Master-Werten zu überschreiben, wurden mit `S:` quittiert (`dutyCycle=4` → `1d`), aber nach 180 s blieben ihre `C:`-Blöcke unverändert. **INFERENZ:** Wandthermostate behalten geräteeigene Konfigurationswerte; die Raumansicht ist bei Mehrgeräte-Räumen keine verlässliche Kopie der Master-Konfiguration. Es wurden danach keine weiteren Schreibversuche unternommen.
 
-**FAKT:** Nach den Tests ist der Cube wieder im dokumentierten Ursprungszustand, soweit er in §8/§10 belegt ist: Serie `JEQ0355273`, FW 275, 6 Räume, 9 Geräte, alle Master-Basiskonfiguration, Raum 1/4/5/6 auch in der Raumansicht baseline. Räume 2/3 weichen in der Raumansicht nur durch die eigenen Wandthermostat-Werte ab. Ein abschließender nur-lesender HwCheck war wegen eines einzelnen Timeouts beim `L:`-Empfang nicht vollständig; die Roh-`C:`-Lesung oben ersetzt ihn für die Konfigurationsaussage. **UNBEKANNT:** ob die Wandthermostat-Werte vor allen Tests exakt dieselben waren (kein vollständiger Vorab-Capture aller `C:`-Blöcke vorhanden).
+**FAKT:** Nach den Tests ist der Cube wieder im dokumentierten Ursprungszustand, soweit er in §8/§10 belegt ist: Serie `<cube-serial>`, FW 275, 6 Räume, 9 Geräte, alle Master-Basiskonfiguration, Raum 1/4/5/6 auch in der Raumansicht baseline. Räume 2/3 weichen in der Raumansicht nur durch die eigenen Wandthermostat-Werte ab. Ein abschließender nur-lesender HwCheck war wegen eines einzelnen Timeouts beim `L:`-Empfang nicht vollständig; die Roh-`C:`-Lesung oben ersetzt ihn für die Konfigurationsaussage. **UNBEKANNT:** ob die Wandthermostat-Werte vor allen Tests exakt dieselben waren (kein vollständiger Vorab-Capture aller `C:`-Blöcke vorhanden).
 
 ## 13. Hardwarefreie Abnahme der UX v0.6.2 (25.11.2026)
 
@@ -303,7 +303,7 @@ SETPOINT RESTORE OK
 
 ## 18. Netzbefund 0.6.4: gespeicherte vs. aktive IP
 
-**FAKT (Hardware 25.11.2026):** Der Cube war unter `192.168.10.60` erreichbar; die `c`-Antwort trug `192.168.0.222`, Gateway `192.168.0.1`, Maske `255.255.0.0` und DHCP-Flag `01` (Rohhex in `tests/MaxCube.Infrastructure.Tests/UdpNetworkConfiguratorTests.cs:74-82`).
+**FAKT (Hardware 25.11.2026):** Der Cube war unter `<cube-ip>` erreichbar; die `c`-Antwort trug `<cube-ip>`, Gateway `<cube-ip>`, Maske `255.255.0.0` und DHCP-Flag `01` (Rohhex in `tests/MaxCube.Infrastructure.Tests/UdpNetworkConfiguratorTests.cs:74-82`).
 
 **INFERENZ (hohe Konfidenz):** Die Anzeige „IP“ zeigte die gespeicherte Konfigurations-IP, nicht die aktive Adresse. Der Decoder ist bitweise korrekt; eine Vertauschung der Byte-Reihenfolge würde den in `CHANGELOG.md` Abschnitt 0.4.0 behobenen Fehler zurückbringen. Seit 0.6.4 werden „Konfigurierte IP“ und „Aktive IP (verbinden)“ getrennt angezeigt, und Netzwerklesen ist gesperrt, wenn die angezeigte Host-Zeile nicht mehr zum verbundenen Endpoint passt.
 
@@ -375,11 +375,11 @@ SETPOINT RESTORE OK
 
 **FAKT (Sichtprüfung jetzt hardwarefrei automatisiert):** Der Headless-Test rendert den echten `MainWindow` mit Fluent-Theme und prüft DE→EN für „Verbinden“/`Connect`, „Trennen“/`Disconnect`, Reiter „Geräte“/`Devices`, Überschrift „Gerät“/`Device` und Gerätetyp „Heizkörperthermostat“/`Heating thermostat`. Eine Theory wiederholt die Gerätetexte für EN, FR, IT, NL und PL. Damit ist die frühere UNBEKANNT-Markierung „Avalonia-Sichtprüfung“ aufgehoben. Die Muttersprachlerprüfung bleibt offen.
 
-**FAKT (Hardwaresonde 26.11.2026):** Eine lesende Protokollsonde an `192.168.10.60:62910` mit `H:`-Handshake, anschließendem `q:` und EOF-Lesen ergab:
+**FAKT (Hardwaresonde 26.11.2026):** Eine lesende Protokollsonde an `<cube-ip>:62910` mit `H:`-Handshake, anschließendem `q:` und EOF-Lesen ergab:
 
 | Messung | Ergebnis |
 |---|---|
-| Connect + `H:` | 0,344 s; `H:JEQ0355273,…` |
+| Connect + `H:` | 0,344 s; `H:<cube-serial>,…` |
 | EOF nach `q:` | ja, 0,009 s; Restzeile `M:00,01,VgIGAQlFc3N6aW1tZXI…` |
 | erneuter Connect nach 2 s | 0,289 s, neuer `H:`-Handshake, EOF erneut in 0,010 s |
 | harter Close ohne `q:` | erneuter Connect nach 2 s in 0,299 s, EOF nach `q:` in 0,016 s |
@@ -414,9 +414,9 @@ Ohne die Variable ist der Test ein No-op, damit CI und Entwicklerrechner kein Ge
 
 ## 27. Quality-Sweep: Hardware-Gegenprobe und Desktop-Sichtprüfung (27.11.2026)
 
-**FAKT (freigegebener Endpoint):** Der Nutzer stellte den Cube unter `192.168.10.60:62910` exklusiv zur Verfügung (HA-Integration bewusst deaktiviert). Der opt-in-Test `Hardware_disconnect_releases_the_only_cube_session` (`CubeGatewayTests.cs:97-125`) lief damit **1/1 grün** (2 s): zwei vollständige Zyklen `H:`-Handshake + Zustandslesen bis `L:` → `q:` → EOF → Socket-Close → erneuter Connect. Rein lesend; keine Konfigurations-, Schreib-, Reboot- oder Werksresetbefehle, kein `nmap`. Der Endpoint kam ausschließlich aus `MAXCUBE_HARDWARE_ENDPOINT`; im Code ist weiterhin keine feste Adresse verdrahtet.
+**FAKT (freigegebener Endpoint):** Der Nutzer stellte den Cube unter `<cube-ip>:62910` exklusiv zur Verfügung (HA-Integration bewusst deaktiviert). Der opt-in-Test `Hardware_disconnect_releases_the_only_cube_session` (`CubeGatewayTests.cs:97-125`) lief damit **1/1 grün** (2 s): zwei vollständige Zyklen `H:`-Handshake + Zustandslesen bis `L:` → `q:` → EOF → Socket-Close → erneuter Connect. Rein lesend; keine Konfigurations-, Schreib-, Reboot- oder Werksresetbefehle, kein `nmap`. Der Endpoint kam ausschließlich aus `MAXCUBE_HARDWARE_ENDPOINT`; im Code ist weiterhin keine feste Adresse verdrahtet.
 
-**FAKT (Desktop-Darstellung):** Nach Installation des `Microsoft.WindowsDesktop.App 10.0.15` startete `MaxCube.UI.Desktop.exe` (0.6.8) fensterbar mit Titel `MAX! Cube - Lokale App 0.6.8`. Ein `PrintWindow`-Screenshot wurde per Windows-OCR ausgewertet und zeigte die gerenderte Oberfläche: Host `192.168.10.60`, Port `62910`, Schaltflächen `Cube suchen`, `Verbinden`, `Trennen`, `Cache laden`, die Tabs `Räume`, `Wochenprofil`, `Haus`, `Konfiguration`, `Geräte`, `Cube`, `Status`, `Hilfe`, `Einstellungen`, `Über` sowie `Solltemperatur 21`, `ECO`, `Comfort`, `Temporary (1 h)`, `Nicht vom Cube gelesen`. Beleg: `C:\Users\ebenh\AppData\Local\Temp\opencode\maxcube-window.png` (Sitzungsartefakt, nicht repo-versioniert). **Restrisiko:** OCR bestätigt Text und Struktur, aber keine Pixelgenauigkeit, Farben oder Layout bei anderen Fenstergrößen/Sprachen.
+**FAKT (Desktop-Darstellung):** Nach Installation des `Microsoft.WindowsDesktop.App 10.0.15` startete `MaxCube.UI.Desktop.exe` (0.6.8) fensterbar mit Titel `MAX! Cube - Lokale App 0.6.8`. Ein `PrintWindow`-Screenshot wurde per Windows-OCR ausgewertet und zeigte die gerenderte Oberfläche: Host `<cube-ip>`, Port `62910`, Schaltflächen `Cube suchen`, `Verbinden`, `Trennen`, `Cache laden`, die Tabs `Räume`, `Wochenprofil`, `Haus`, `Konfiguration`, `Geräte`, `Cube`, `Status`, `Hilfe`, `Einstellungen`, `Über` sowie `Solltemperatur 21`, `ECO`, `Comfort`, `Temporary (1 h)`, `Nicht vom Cube gelesen`. Beleg: `C:\Users\ebenh\AppData\Local\Temp\opencode\maxcube-window.png` (Sitzungsartefakt, nicht repo-versioniert). **Restrisiko:** OCR bestätigt Text und Struktur, aber keine Pixelgenauigkeit, Farben oder Layout bei anderen Fenstergrößen/Sprachen.
 
 **FAKT (Gesamtsuite):** Windows und Debian 13 (WSL2) je **519/519** Tests grün, Build 0 Warnungen/0 Fehler, `--selfcheck` `OK`; GitHub-CI und CodeQL auf `main` grün. Details in `CHANGELOG.md`.
 

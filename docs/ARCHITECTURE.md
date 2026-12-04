@@ -211,7 +211,7 @@ sequenceDiagram
 
 **FAKT:** Beim App-Start wird kein Broadcast gesendet (`docs/features.md:41`, `CubeDiscoveryProtocol.cs:15-20`, `UdpDiscoveryTransport.cs:9-19`).
 
-**FAKT (Hardware 25.11.2026):** Der UDP-Client muss an Port 23272 gebunden sein; mit ephemeralem Port kam keine Antwort an. Nach der Korrektur lieferte `192.168.10.60` eine 26-Byte-Antwort mit Seriennummer und Firmware 275 (`UdpDiscoveryTransport.cs:23`, `docs/HARDWARE-VERIFY.md` §3). Die frühere Einstufung als `UNBEKANNT` ist damit für dieses Format aufgehoben.
+**FAKT (Hardware 25.11.2026):** Der UDP-Client muss an Port 23272 gebunden sein; mit ephemeralem Port kam keine Antwort an. Nach der Korrektur lieferte `<cube-ip>` eine 26-Byte-Antwort mit Seriennummer und Firmware 275 (`UdpDiscoveryTransport.cs:23`, `docs/HARDWARE-VERIFY.md` §3). Die frühere Einstufung als `UNBEKANNT` ist damit für dieses Format aufgehoben.
 
 ### 5.4 Cache und Source of Truth
 

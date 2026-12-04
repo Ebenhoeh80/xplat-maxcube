@@ -173,7 +173,7 @@ Worte à 2 Byte; Bitlayout: 7 Bit Temperatur (×2) + 9 Bit Uhrzeit in
 
 `BELEGT` (Q1):
 
-- `H:KEQ0523864,097f2c,0113,00000000,477719c0,00,32,0d0c09,1404,03,0000\r\n`
+- `H:<cube-serial>,097f2c,0113,00000000,477719c0,00,32,0d0c09,1404,03,0000\r\n`
   = Serie, RF-Adresse, Firmware, unbekannt, HTTP-Connection-ID, Duty-Cycle,
   freie Slots, Datum `YYMMDD`, Zeit `HHMM`, State, NTP-Counter.
 - `v:<Base64-Zeitzonen>,<UTC-Sekunden seit 2000-01-01 als HEX>\r\n`; Cube antwortet `A:`.
@@ -356,7 +356,7 @@ diesen Key (`BELEGT`, lokale Prüfung). Deshalb:
 `BELEGT`:
 
 - MAX!-Binding: Discovery per UDP, Bridge mit IP + Seriennummer, Reboot-Action.
-- Wiki: Default-IP 192.168.0.222, Port 62910, `refreshInterval=10000`,
+- Wiki: Default-IP <cube-ip>, Port 62910, `refreshInterval=10000`,
   `maxRequestsPerConnection`, **Exclusive-Mode** (nur ein Client).
 - Bestätigt die 10-s-Poll-Frequenz aus MAXSharp (Abschnitt 6.1).
 

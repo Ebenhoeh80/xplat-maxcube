@@ -298,7 +298,7 @@ sequenceDiagram
 - Signaturen: `eQ3MaxAp` (regulär) und `eQ3MaxBl` (Bootloader); Bootloader verliert gegen reguläre Antwort gleicher Seriennummer (`:34-65,68-105`).
 - Multicast-Join kann in Containern scheitern; Broadcast bleibt nutzbar (`UdpDiscoveryTransport.cs:26-36`).
 - Discovery-Firmware ist **dezimal**, TCP-Header **hexadezimal**; die Discovery-Werte werden deshalb nicht in den Firmware-Guard eingespeist (`CubeDiscoveryService.cs:8-12,10-11`).
-- **FAKT (Hardware 25.11.2026, `192.168.10.60`):** Antwort 26 Byte, `eQ3MaxAp` + 10 Byte Seriennummer + `>I` + 2 Byte Firmware (dezimal) + 2 Byte unbekannt + `0x01 0x13`; der Parser ergab `192.168.10.60`, `JEQ0355273`, Firmware `275`. Mitschnitt in [HARDWARE-VERIFY.md](HARDWARE-VERIFY.md) §3.3. Bootloader-Antwort weiterhin `UNBEKANNT`.
+- **FAKT (Hardware 25.11.2026, `<cube-ip>`):** Antwort 26 Byte, `eQ3MaxAp` + 10 Byte Seriennummer + `>I` + 2 Byte Firmware (dezimal) + 2 Byte unbekannt + `0x01 0x13`; der Parser ergab `<cube-ip>`, `<cube-serial>`, Firmware `275`. Mitschnitt in [HARDWARE-VERIFY.md](HARDWARE-VERIFY.md) §3.3. Bootloader-Antwort weiterhin `UNBEKANNT`.
 
 ## 4. Fehlervertrag
 
