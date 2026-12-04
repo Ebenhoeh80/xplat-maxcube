@@ -1,4 +1,4 @@
-> English translation of docs/HARDWARE-VERIFY.md. Machine-created; DE/EN reviewed by the user on 27.11.2026; FR/IT/NL/PL feedback expected via issues/PRs.
+﻿> English translation of docs/HARDWARE-VERIFY.md. Machine-created; DE/EN reviewed by the user on 27.11.2026; FR/IT/NL/PL feedback expected via issues/PRs.
 
 # Hardware verification on the original cube <cube-ip>
 
@@ -61,7 +61,7 @@ using var client = new UdpClient(new IPEndPoint(IPAddress.Any, CubeDiscoveryProt
 
 ```text
 hex =6551334D617841704A4551303335353237333E49000469F50113
-ascii=eQ3MaxApJEQ0355273>I...i?..
+ascii=eQ3MaxAp<cube-serial>>I...i?..
 parse=DiscoveredCube { SerialNumber = <cube-serial>, FirmwareVersion = 275,
        Bootloader = False, IpAddress = <cube-ip> }
 ```
