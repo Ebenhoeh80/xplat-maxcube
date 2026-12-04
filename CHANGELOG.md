@@ -183,6 +183,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Room temperature and control mode writes are verified 300 s after sending, against the next state read from the Cube. A mismatch raises a warning; nothing is resent automatically. Week profiles, room configuration and valve values are not verified yet.
+
 ### Changed
 
 - Radio writes (room temperature, control mode, week profile, room configuration, valve functions, wall thermostat display, wake-up) are refused while the last radio reading is at least 90 % duty cycle, for 180 s after that reading. Earlier, only a warning appeared at 80 %, and writes continued. The pause prevents bursts of retries at high utilization, as observed on the Cube (`docs/HARDWARE-VERIFY.md:232`; ha-maxcube `const.py:21`).

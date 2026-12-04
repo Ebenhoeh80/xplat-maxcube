@@ -22,6 +22,13 @@ public sealed partial class CubeApplicationService : IAsyncDisposable
     private readonly ICubeMaintenanceGateway? _maintenance;
     private readonly OperationGate _gate = new();
 
+    /// <summary>Wartezeit, nach der ein Raum-Befehl gegen den gelesenen Cube-Zustand geprüft wird.</summary>
+    public static readonly TimeSpan WriteVerificationDelay = TimeSpan.FromSeconds(300);
+
+    private readonly Dictionary<int, PendingRoomWrite> _pendingRoomWrites = new();
+
+    private sealed record PendingRoomWrite(int RoomId, Temperature? SetPoint, RoomControlMode? Mode, DateTimeOffset DueAt);
+
     /// <summary>Obergrenze für den Gateway-Trennaufruf (N7).</summary>
     private static readonly TimeSpan GatewayDisconnectTimeout = TimeSpan.FromSeconds(1);
 
@@ -131,6 +138,7 @@ public sealed partial class CubeApplicationService : IAsyncDisposable
     {
         SetStale(false);
         LastReadAt = _clock.Now;
+        VerifyDueRoomWrites(refreshed);
         try
         {
             await PersistAsync(CancellationToken.None).ConfigureAwait(false);
@@ -147,6 +155,54 @@ public sealed partial class CubeApplicationService : IAsyncDisposable
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
             RaiseWarning("WarnStateListenerFailed", "Live-Zustand konnte nicht gemeldet werden.");
+        }
+    }
+
+    private void RecordRoomWrite(int roomId, Temperature? setPoint, RoomControlMode? mode)
+    {
+        lock (_pendingRoomWrites)
+        {
+            _pendingRoomWrites[roomId] = new PendingRoomWrite(roomId, setPoint, mode, _clock.Now + WriteVerificationDelay);
+        }
+    }
+
+    private void ClearPendingRoomWrites()
+    {
+        lock (_pendingRoomWrites)
+        {
+            _pendingRoomWrites.Clear();
+        }
+    }
+
+    /// <summary>
+    /// Prüft fällige Raum-Befehle gegen den frisch gelesenen Zustand (L:-Telemetrie setzt Modus und
+    /// Sollwert des Raums). Es gibt keinen automatischen Nachversand; Abweichungen werden nur gemeldet.
+    /// </summary>
+    private void VerifyDueRoomWrites(Cube refreshed)
+    {
+        List<PendingRoomWrite> due = [];
+        lock (_pendingRoomWrites)
+        {
+            foreach (var write in _pendingRoomWrites.Values.Where(write => write.DueAt <= _clock.Now).ToList())
+            {
+                due.Add(write);
+                _pendingRoomWrites.Remove(write.RoomId);
+            }
+        }
+
+        foreach (var write in due)
+        {
+            var room = refreshed.GetRoom(write.RoomId);
+            var confirmed = room is not null
+                && (write.Mode is null || room.ControlMode == write.Mode)
+                && (write.SetPoint is null || room.SetPointTemperature == write.SetPoint.Value);
+            if (!confirmed)
+            {
+                RaiseWarning(
+                    "WarnWriteNotConfirmed",
+                    $"Raum {write.RoomId}: Befehl nach {WriteVerificationDelay.TotalSeconds:0} s nicht im Cube-Zustand bestätigt. Bitte prüfen.",
+                    write.RoomId.ToString());
+            }
         }
     }
 
@@ -284,6 +340,7 @@ public sealed partial class CubeApplicationService : IAsyncDisposable
     {
         ArgumentNullException.ThrowIfNull(endpoint);
         _lastEndpoint = endpoint;
+        ClearPendingRoomWrites();
         if (!_reconnecting)
         {
             StopReconnect();
@@ -427,6 +484,7 @@ public sealed partial class CubeApplicationService : IAsyncDisposable
                 _current!.SetControlMode(roomId, RoomControlMode.Permanently);
                 _current.SetRoomTemperature(roomId, setPoint);
             }, $"Temperatur {roomId}={setPoint.Value:F1} (Permanently)", active).ConfigureAwait(false);
+            RecordRoomWrite(roomId, setPoint, RoomControlMode.Permanently);
         }
         finally
         {
@@ -483,6 +541,7 @@ public sealed partial class CubeApplicationService : IAsyncDisposable
                 },
                 $"Modus {roomId}={mode}",
                 active).ConfigureAwait(false);
+            RecordRoomWrite(roomId, mode == RoomControlMode.Auto ? null : setPoint, mode);
         }
         finally
         {
@@ -580,6 +639,7 @@ public sealed partial class CubeApplicationService : IAsyncDisposable
     public async Task DisconnectAsync(CancellationToken cancellationToken = default)
     {
         StopReconnect();
+        ClearPendingRoomWrites();
         SetStale(false);
         _gate.CancelActive();
         OperationLease lease;

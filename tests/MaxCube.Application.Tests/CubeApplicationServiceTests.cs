@@ -89,6 +89,65 @@ public class CubeApplicationServiceTests
     }
 
     [Fact]
+    public async Task A_room_write_confirmed_by_the_next_reading_raises_no_warning()
+    {
+        var clock = new FakeClock();
+        var cube = BuildCube();
+        var gateway = new FakeGateway { CubeToReturn = cube };
+        var service = new CubeApplicationService(gateway, new FakeStore(), clock);
+        var warnings = new List<string>();
+        service.Warning += (_, text) => warnings.Add(text);
+        await service.ConnectAsync(new CubeEndpoint("cube", 62910));
+        await service.SetRoomTemperatureAsync(1, new Temperature(22.5));
+
+        clock.Now += CubeApplicationService.WriteVerificationDelay;
+        gateway.RaiseCubeRefreshed(cube);
+
+        warnings.Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task A_room_write_the_cube_does_not_show_is_reported_after_the_delay()
+    {
+        var clock = new FakeClock();
+        var cube = BuildCube();
+        var gateway = new FakeGateway { CubeToReturn = cube };
+        var service = new CubeApplicationService(gateway, new FakeStore(), clock);
+        var warnings = new List<string>();
+        service.Warning += (_, text) => warnings.Add(text);
+        await service.ConnectAsync(new CubeEndpoint("cube", 62910));
+        await service.SetRoomTemperatureAsync(1, new Temperature(22.5));
+        cube.ApplyDeviceTelemetry(new RadioAddress(0x0A0B0C), DeviceStateInfo.Valid, RadioState.Ok, new Temperature(20.0));
+
+        clock.Now += CubeApplicationService.WriteVerificationDelay;
+        gateway.RaiseCubeRefreshed(cube);
+
+        warnings.Should().ContainSingle().Which.Should().Contain("Raum 1");
+    }
+
+    [Fact]
+    public async Task The_verification_waits_for_the_full_delay()
+    {
+        var clock = new FakeClock();
+        var cube = BuildCube();
+        var gateway = new FakeGateway { CubeToReturn = cube };
+        var service = new CubeApplicationService(gateway, new FakeStore(), clock);
+        var warnings = new List<string>();
+        service.Warning += (_, text) => warnings.Add(text);
+        await service.ConnectAsync(new CubeEndpoint("cube", 62910));
+        await service.SetRoomTemperatureAsync(1, new Temperature(22.5));
+        cube.ApplyDeviceTelemetry(new RadioAddress(0x0A0B0C), DeviceStateInfo.Valid, RadioState.Ok, new Temperature(20.0));
+
+        clock.Now += CubeApplicationService.WriteVerificationDelay - TimeSpan.FromSeconds(1);
+        gateway.RaiseCubeRefreshed(cube);
+        warnings.Should().BeEmpty();
+
+        clock.Now += TimeSpan.FromSeconds(1);
+        gateway.RaiseCubeRefreshed(cube);
+        warnings.Should().ContainSingle();
+    }
+
+    [Fact]
     public async Task Setpoints_are_quantised_to_the_wire_grid()
     {
         var gateway = new FakeGateway { CubeToReturn = BuildCube() };
