@@ -635,6 +635,59 @@ public class AdminServiceTests
     }
 
     [Fact]
+    public async Task Radio_writes_are_refused_while_the_duty_cycle_is_at_least_90_percent()
+    {
+        var h = new Harness();
+        var service = await h.ConnectAsync();
+        h.Admin.RaiseAirtime(new AirtimeStatus(CubeApplicationService.WriteDutyCycleLimit, 3));
+
+        var configuration = () => service.SetRoomConfigurationAsync(1, new RoomConfigurationValues(
+            new Temperature(21.5), new Temperature(17.0), new Temperature(28.0), new Temperature(6.0),
+            0, new Temperature(10.0), 10));
+        var display = () => service.SetWallThermostatDisplayAsync(Wall, true);
+        var temperature = () => service.SetRoomTemperatureAsync(1, new Temperature(21.5));
+
+        await configuration.Should().ThrowAsync<InvalidOperationException>().WithMessage("*Funkauslastung 90*");
+        await display.Should().ThrowAsync<InvalidOperationException>().WithMessage("*Funkauslastung 90*");
+        await temperature.Should().ThrowAsync<InvalidOperationException>().WithMessage("*Funkauslastung 90*");
+        h.Admin.Configurations.Should().BeEmpty();
+        h.Admin.Displays.Should().BeEmpty();
+        h.Core.LastTemperatures.Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task Radio_writes_below_the_limit_are_not_affected()
+    {
+        var h = new Harness();
+        var service = await h.ConnectAsync();
+        h.Admin.RaiseAirtime(new AirtimeStatus(CubeApplicationService.WriteDutyCycleLimit - 1, 3));
+
+        await service.SetRoomConfigurationAsync(1, new RoomConfigurationValues(
+            new Temperature(21.5), new Temperature(17.0), new Temperature(28.0), new Temperature(6.0),
+            0, new Temperature(10.0), 10));
+
+        h.Admin.Configurations.Should().ContainSingle();
+    }
+
+    [Fact]
+    public async Task The_radio_block_ends_after_the_cooldown()
+    {
+        var clock = new MutableClock();
+        var admin = new FakeAdmin();
+        var service = new CubeApplicationService(new FakeCore { CubeToReturn = BuildCube() }, new FakeStore(), clock, admin: admin);
+        await service.ConnectAsync(new CubeEndpoint("192.168.1.5", 62910));
+        admin.RaiseAirtime(new AirtimeStatus(95, 3));
+
+        var blocked = () => service.SetWallThermostatDisplayAsync(Wall, true);
+        await blocked.Should().ThrowAsync<InvalidOperationException>();
+
+        clock.Now += CubeApplicationService.WriteDutyCycleCooldown;
+        await service.SetWallThermostatDisplayAsync(Wall, true);
+
+        admin.Displays.Should().ContainSingle();
+    }
+
+    [Fact]
     public async Task Admin_functions_are_blocked_for_the_offline_cache()
     {
         var h = new Harness();
@@ -743,6 +796,11 @@ public class AdminServiceTests
     private sealed class FakeClock : IClock
     {
         public DateTimeOffset Now { get; } = new(2026, 11, 24, 12, 0, 0, TimeSpan.Zero);
+    }
+
+    private sealed class MutableClock : IClock
+    {
+        public DateTimeOffset Now { get; set; } = new(2026, 11, 24, 12, 0, 0, TimeSpan.Zero);
     }
 
     private sealed class FakeCore : ICubeGateway
