@@ -19,7 +19,7 @@ public class StateReceiverTests
         var cubeConfig = B64(new byte[] { 1, 0, 0x1D, 0x2A, 0x3C, 2 });
         var deviceConfig = B64(new byte[] { 1, 0, 0x1D, 0x2A, 0x01, 1 });
         var metadata = B64(Encoding.UTF8.GetBytes("{\"rooms\":[]}"));
-        var deviceList = B64(new byte[] { 6, 0x1D, 0x2A, 0x01, 0, 0x06});
+        var deviceList = B64(new byte[] { 6, 0x1D, 0x2A, 0x01, 0, 0x06 });
         var transport = new ScriptedCubeTransport(
             $"C:1d2a3c,{cubeConfig}",
             $"C:1d2a01,{deviceConfig}",

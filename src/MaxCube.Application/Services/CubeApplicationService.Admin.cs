@@ -847,6 +847,7 @@ public sealed partial class CubeApplicationService
         ValidateWakeupDuration(durationMinutes);
         RequireConfirmed(confirmed);
         RequireRoom(roomId);
+        RequireRadioCapacity();
         return RunWriteAsync(
             (admin, _, token) => admin.WakeUpRoomAsync(roomId, durationMinutes, token),
             $"Wake-up Raum {roomId} gesendet ({durationMinutes})",
@@ -864,6 +865,7 @@ public sealed partial class CubeApplicationService
             throw new DomainValidationException(DomainValidationCodes.Validation, "Gerät ist nicht verbunden.");
         }
 
+        RequireRadioCapacity();
         return RunWriteAsync(
             (admin, _, token) => admin.WakeUpDeviceAsync(device, durationMinutes, token),
             $"Wake-up Gerät {device} gesendet ({durationMinutes})",

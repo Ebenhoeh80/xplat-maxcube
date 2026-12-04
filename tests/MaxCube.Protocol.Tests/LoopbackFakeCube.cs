@@ -37,7 +37,7 @@ internal sealed class LoopbackFakeCube : IAsyncDisposable
                 "H:JEQTEST001,1d2a3c,0113,00,00,05,1f,1a0b18,0c1e,3,0002",
                 $"C:1d2a3c,{Convert.ToBase64String(new byte[] { 1, 0, 0x1D, 0x2A, 0x3C, 2, 1 })}",
                 $"M:00,01,{Convert.ToBase64String(Encoding.UTF8.GetBytes("{\"rooms\":[]}"))}",
-                $"L:{Convert.ToBase64String(new byte[] { 6, 0x1D, 0x2A, 0x01, 0, 0x06})}");
+                $"L:{Convert.ToBase64String(new byte[] { 6, 0x1D, 0x2A, 0x01, 0, 0x06 })}");
 
             var buffer = new byte[4096];
             var pending = new StringBuilder();
@@ -72,7 +72,7 @@ internal sealed class LoopbackFakeCube : IAsyncDisposable
 
                     var reply = line switch
                     {
-                        "l:" => $"L:{Convert.ToBase64String(new byte[] { 6, 0x1D, 0x2A, 0x01, 0, 0x06})}",
+                        "l:" => $"L:{Convert.ToBase64String(new byte[] { 6, 0x1D, 0x2A, 0x01, 0, 0x06 })}",
                         _ when line.StartsWith("s:", StringComparison.Ordinal) => "S:05,0,1f",
                         _ => "A:",
                     };

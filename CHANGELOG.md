@@ -185,7 +185,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Radio writes (room temperature, control mode, week profile, room configuration, valve functions, wall thermostat display) are refused while the last radio reading is at least 90 % duty cycle, for 180 s after that reading. Earlier, only a warning appeared at 80 %, and writes continued. The pause prevents bursts of retries at high utilization, as observed on the Cube (`docs/HARDWARE-VERIFY.md:232`; ha-maxcube `const.py:21`).
+- Radio writes (room temperature, control mode, week profile, room configuration, valve functions, wall thermostat display, wake-up) are refused while the last radio reading is at least 90 % duty cycle, for 180 s after that reading. Earlier, only a warning appeared at 80 %, and writes continued. The pause prevents bursts of retries at high utilization, as observed on the Cube (`docs/HARDWARE-VERIFY.md:232`; ha-maxcube `const.py:21`).
 
 ## [0.6.8] - 2026-11-26
 
