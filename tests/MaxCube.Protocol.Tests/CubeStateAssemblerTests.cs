@@ -109,6 +109,23 @@ public class CubeStateAssemblerTests
     }
 
     [Fact]
+    public async Task The_battery_flag_is_read_from_the_second_status_byte()
+    {
+        // state[0] = 0x81: Bit 7 = Batterie leer, Bits 1-0 = Modus 1 (Permanently).
+        byte[] deviceList = [13, 0x0A, 0x0B, 0x0C, 0x00, 0x12, 0x81, 0x00, 42, 0x00, 0x00, 0x00, 0x00, 0x00];
+        var transport = new ScriptedCubeTransport(
+            "C:0a0b0c," + Convert.ToBase64String(Configuration()),
+            "M:00,01," + Convert.ToBase64String(Metadata()),
+            "L:" + Convert.ToBase64String(deviceList));
+        var raw = await new StateReceiver(new CubeConnectionOptions()).ReceiveAsync(transport, Hello());
+
+        var cube = CubeStateAssembler.Assemble(Hello(), raw);
+
+        cube.Devices.Should().ContainSingle().Which.BatteryLow.Should().BeTrue();
+        cube.Rooms[0].ControlMode.Should().Be(RoomControlMode.Permanently);
+    }
+
+    [Fact]
     public async Task Full_configuration_loads_the_week_profile_into_the_room()
     {
         // Gremium Runde 2: Ende-zu-Ende C: -> Assembler -> Room.WeekProfile -> Editor-Sperre.

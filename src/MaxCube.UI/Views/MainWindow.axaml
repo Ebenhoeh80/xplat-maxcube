@@ -104,6 +104,7 @@
                           <TextBlock Text="{Binding Type}" />
                           <TextBlock Text="{Binding Address}" />
                           <TextBlock Text="{Binding State}" />
+                          <TextBlock Text="{Binding BatteryText}" Foreground="OrangeRed" />
                         </WrapPanel>
                       </Border>
                     </DataTemplate>

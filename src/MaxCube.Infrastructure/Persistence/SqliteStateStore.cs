@@ -13,7 +13,7 @@ namespace MaxCube.Infrastructure.Persistence;
 public sealed class SqliteStateStore : ICubeStateStore, IAsyncDisposable
 {
     /// <summary>Erste Schemafassung mit Wochenprofil-Spalte und Versionssettings.</summary>
-    public const int CurrentSchemaVersion = 1;
+    public const int CurrentSchemaVersion = 2;
 
     private readonly SqliteConnection _connection;
     private readonly IClock _clock;
@@ -103,6 +103,16 @@ public sealed class SqliteStateStore : ICubeStateStore, IAsyncDisposable
             using var alter = _connection.CreateCommand();
             alter.CommandText = "ALTER TABLE rooms ADD COLUMN week_profile TEXT NULL";
             alter.ExecuteNonQuery();
+        }
+
+        // Schema 2: Batterie-Flag je Gerät. Bestehende Zeilen gelten als „nicht schwach“, bis der Cube sie neu meldet.
+        using var batteryColumns = _connection.CreateCommand();
+        batteryColumns.CommandText = "SELECT COUNT(*) FROM pragma_table_info('devices') WHERE name = 'battery_low'";
+        if (Convert.ToInt32(batteryColumns.ExecuteScalar()) == 0)
+        {
+            using var alterBattery = _connection.CreateCommand();
+            alterBattery.CommandText = "ALTER TABLE devices ADD COLUMN battery_low INTEGER NOT NULL DEFAULT 0";
+            alterBattery.ExecuteNonQuery();
         }
 
         // Versionierung des Caches: PRAGMA user_version ist die kompakte, von SQLite
@@ -280,9 +290,9 @@ public sealed class SqliteStateStore : ICubeStateStore, IAsyncDisposable
                 command.Transaction = transaction;
                 command.CommandText = """
                     INSERT INTO devices (
-                        serial, address, type, numeric_type, serial_number, name, room_id, state_info, radio_state)
+                        serial, address, type, numeric_type, serial_number, name, room_id, state_info, radio_state, battery_low)
                     VALUES (
-                        $serial, $address, $type, $numericType, $serialNumber, $name, $roomId, $stateInfo, $radioState)
+                        $serial, $address, $type, $numericType, $serialNumber, $name, $roomId, $stateInfo, $radioState, $batteryLow)
                     """;
                 command.Parameters.AddWithValue("$serial", snapshot.SerialNumber);
                 command.Parameters.AddWithValue("$address", device.Address);
@@ -293,6 +303,7 @@ public sealed class SqliteStateStore : ICubeStateStore, IAsyncDisposable
                 command.Parameters.AddWithValue("$roomId", device.RoomId);
                 command.Parameters.AddWithValue("$stateInfo", (int)device.StateInfo);
                 command.Parameters.AddWithValue("$radioState", (int)device.RadioState);
+                command.Parameters.AddWithValue("$batteryLow", device.BatteryLow ? 1 : 0);
                 await command.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
             }
 
@@ -380,7 +391,8 @@ public sealed class SqliteStateStore : ICubeStateStore, IAsyncDisposable
                         reader.GetString(reader.GetOrdinal("name")),
                         reader.GetInt32(reader.GetOrdinal("room_id")),
                         (DeviceStateInfo)reader.GetInt32(reader.GetOrdinal("state_info")),
-                        (RadioState)reader.GetInt32(reader.GetOrdinal("radio_state"))));
+                        (RadioState)reader.GetInt32(reader.GetOrdinal("radio_state")),
+                        reader.GetInt32(reader.GetOrdinal("battery_low")) != 0));
                 }
             }
 

@@ -135,6 +135,19 @@ public class SqliteStateStoreTests
     }
 
     [Fact]
+    public async Task The_battery_flag_survives_the_cache_roundtrip()
+    {
+        var cube = BuildCube();
+        cube.UpdateDeviceState(new RadioAddress(0x0A0B0C), DeviceStateInfo.Valid, RadioState.Ok, batteryLow: true);
+        await using var store = new SqliteStateStore("Data Source=:memory:", new FakeClock());
+        await store.SaveAsync(CubeSnapshot.From(cube, DateTimeOffset.UtcNow));
+
+        var restored = (await store.LoadAsync("JEQTEST001"))!.ToCube();
+
+        restored.GetDevice(new RadioAddress(0x0A0B0C))!.BatteryLow.Should().BeTrue();
+    }
+
+    [Fact]
     public async Task Schema_and_app_version_are_stored_idempotently()
     {
         var database = Path.Combine(Path.GetTempPath(), $"maxcube-version-{Guid.NewGuid():N}.db");
@@ -151,7 +164,7 @@ public class SqliteStateStoreTests
             await connection.OpenAsync();
             using var version = connection.CreateCommand();
             version.CommandText = "PRAGMA user_version";
-            Convert.ToInt32(await version.ExecuteScalarAsync()).Should().Be(1);
+            Convert.ToInt32(await version.ExecuteScalarAsync()).Should().Be(2);
 
             using var settings = connection.CreateCommand();
             settings.CommandText = "SELECT key, value FROM settings WHERE key IN ('app.version', 'schema.version') ORDER BY key";
@@ -163,7 +176,7 @@ public class SqliteStateStoreTests
             }
 
             values["app.version"].Should().Be("0.3.0");
-            values["schema.version"].Should().Be("1");
+            values["schema.version"].Should().Be("2");
         }
         finally
         {

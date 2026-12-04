@@ -34,6 +34,7 @@ public sealed class Device
     public int RoomId { get; private set; }
     public DeviceStateInfo StateInfo { get; private set; } = DeviceStateInfo.NotInitialized;
     public RadioState RadioState { get; private set; } = RadioState.Ok;
+    public bool BatteryLow { get; private set; }
 
     /// <summary>Name darf nicht null sein und höchstens 32 Zeichen haben (ConfigureDeviceValidator.java:148-154).</summary>
     public static string ValidateName(string? name)
@@ -57,10 +58,11 @@ public sealed class Device
 
     internal void Rename(string name) => Name = ValidateName(name);
 
-    internal void SetState(DeviceStateInfo stateInfo, RadioState radioState)
+    internal void SetState(DeviceStateInfo stateInfo, RadioState radioState, bool batteryLow = false)
     {
         StateInfo = stateInfo;
         RadioState = radioState;
+        BatteryLow = batteryLow;
     }
 
     public override string ToString() => $"{Name} ({RadioAddress})";

@@ -278,7 +278,7 @@ Sample wire lines from tests: `n:003c`, `r:01,HSo8`, `i:000003e8,00000000`, `z:1
 | `NewDeviceDecoder` | `N:` device → `FoundDevice` | `NewDeviceDecoder.cs` |
 | `MetadataDecoder` / `MetadataEncoder` | `M:` blocks; version 1 without magic/master/DST, version 2 with magic 86 |  |
 | `WeekProfileDecoder` / `WeekProfileSerializer` | 13 points/day, 7+6 telegrams | `docs/INDEX.md:37`, `WeekProfileSerializer.cs` |
-| `CubeStateAssembler` | `H:/L:/C:/M:` → aggregate | `CubeStateAssembler.cs` |
+| `CubeStateAssembler` | `H:/L:/C:/M:` → aggregate; device status from byte 4 (valid bit 4, initialized bit 1, radio error bit 3); battery flag = bit 7 of the first status byte (`state[0]`), only for a valid state; `Device.BatteryLow`, in the cache since schema 2 | `CubeStateAssembler.cs`, `Device.cs` |
 
 ## 3. UDP discovery (port 23272)
 

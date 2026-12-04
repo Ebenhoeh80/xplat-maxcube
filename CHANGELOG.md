@@ -185,6 +185,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Devices with a low battery show "Battery low" in the device list. The flag is read from the Cube state and kept in the cache (schema 2, migrated automatically). A device's state can flicker; the flag is shown as reported, without a hold period.
 - Room temperature and control mode writes are verified 300 s after sending, against the next state read from the Cube. A mismatch raises a warning; nothing is resent automatically. Week profiles, room configuration and valve values are not verified yet.
 
 ### Changed
