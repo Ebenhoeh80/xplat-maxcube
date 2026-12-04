@@ -306,6 +306,7 @@ Die sieben Großbuchstaben-Opcodes und `g:` gehören zu einem **zweiten Protokol
   - Bei `commandDiscarded == true`: `CubeCommunicationFailedException("Command discarded")` (`:36-38`).
 - Danach wird `MaxCubeAirtimeStatus(dutyCycle, discarded, freeSlots, null)` erzeugt und erst in `CubeGateway.commitDeviceRadiogram()` mit `cubeState.getCubeDate()` versehen (`DeviceSendCommand.java:49,66-69`; `CubeGateway.java:165-170`).
 - Der Duty-Cycle wird zusätzlich aus dem `H:`-Header (Index 5) gelesen (`MaxCubeStateFactory.java:120-122,143-144`).
+- **Bedeutung (extern belegt, Bouni `protocol.md`, `S-Message.md`):** `dutyCycle` ist der verbrauchte Anteil des 1-%-Budgets (36 s je Stunde), **nicht** Prozent der Stunde: 2 % entsprechen 0,72 s Sendezeit. Laut Bouni stoppt der Cube das Senden bei 99 %. Die Grenzen der App (80 % Warnung, 90 % Schreibsperre) sind eigene Puffer, keine Protokollkonstanten.
 
 ### 7.6 `w:` – Push-Button-Konfiguration
 

@@ -26,7 +26,7 @@ flowchart TB
   C -- "unkommentierte Wire-Protokolle" --> S
 ```
 
-**FAKT:** Die Cloud ist seit 01.07.2023 abgeschaltet; laut Nutzerhinweis 25.11.2026 wurde die App aus Android-/iOS-Stores entfernt (`docs/features.md:34-36`). Deshalb gibt es keine Fernzugriffs-, Produktkonto- oder Proxy-Funktion, die Zugangsdaten speichern müsste.
+**Nutzerhinweis (25.11.2026, nicht extern verifiziert):** Die Cloud-Steuerung ist laut Nutzer abgeschaltet und die App aus Android-/iOS-Stores entfernt; die Abschaltung zum 01.07.2023 ist nur angekündigt (`docs/features.md:34-36`). Deshalb gibt es keine Fernzugriffs-, Produktkonto- oder Proxy-Funktion, die Zugangsdaten speichern müsste.
 
 ## 2. Authentifizierung
 

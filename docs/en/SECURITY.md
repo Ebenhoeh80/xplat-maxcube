@@ -28,7 +28,7 @@ flowchart TB
   C -- "unkommentierte Wire-Protokolle" --> S
 ```
 
-**FACT:** The cloud has been shut down since 01.07.2023; according to the user notice of 25.11.2026, the app was removed from the Android/iOS stores (`docs/features.md:34-36`). Therefore there is no remote access, product account, or proxy function that would need to store credentials.
+**User notice (25 Nov 2026, not externally verified):** according to the user, the cloud control is shut down and the app was removed from the Android/iOS stores; the shutdown on 01.07.2023 is only announced (`docs/features.md:34-36`). Therefore there is no remote access, product account, or proxy function that would need to store credentials.
 
 ## 2. Authentication
 

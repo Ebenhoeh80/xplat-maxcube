@@ -45,7 +45,7 @@ C4Context
   System(App, "MAX! Cube Local App 0.8.3", "Avalonia-Desktop-App, Windows/Linux")
   System(Cube, "eQ-3 MAX! Cube", "Firmware 273–275, TCP 62910, UDP 23272")
   SystemDb(Cache, "maxcube.db", "SQLite-Cache, Einstellungen, Audit")
-  SystemExt(Cloud, "MAX! Cloud", "seit 01.07.2023 abgeschaltet; App laut Nutzerhinweis aus Stores entfernt")
+  SystemExt(Cloud, "MAX! Cloud", "shutdown announced for 01.07.2023; according to the user notice shut down, app removed from stores")
   Rel(Betreiber, App, "Bedient Räume, Profile, Struktur")
   Rel(App, Cube, "TCP-Kommandos, L/C/M/S-Telegramme; UDP nur benutzerinitiiert")
   Rel(App, Cache, "Offline-Anzeige, Einstellungen, Audit")
