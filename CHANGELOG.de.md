@@ -7,6 +7,10 @@ Alle bemerkenswerten Änderungen dieses Projekts werden in dieser Datei dokument
 Das Format orientiert sich am [Keep a Changelog](https://keepachangelog.com/de/1.1.0/)-Standard und folgt [Semantic Versioning](https://semver.org/lang/de/).
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+### Verifikation
+
+- Release-Build mit 0 Warnungen / 0 Fehlern und 577/577 hardwarefreie Tests grün (Domain 67, Application 100, Protocol 201, Infrastructure 73, UI 136). `dotnet format --verify-no-changes` ohne Befund. Ausgeführt unter WSL2 (Debian 13, .NET 10). Kein Hardware-Schreibtest.
+
 ## [0.8.3] - 2026-11-27
 
 ### Behoben
@@ -182,6 +186,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   relativen Links; alle Versionsangaben zum Ist-Zustand lauten nun 0.6.9.
 
 ## [Unreleased]
+
+## [0.9.0] - 2026-12-04
 
 ### Hinzugefügt
 
@@ -550,7 +556,8 @@ Gleichzeitig werden die gefährlichsten Erstnutzer-Fallen geschlossen.
   Seriennummern und Raumwerte enthalten und ist vor der Weitergabe zu prüfen;
   ein Hinweis steht direkt im Viewer. Keine Cloud, kein HTTP, keine Telemetrie.
 
-[Unreleased]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v0.8.3...HEAD
+[Unreleased]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/Ebenhoeh80/xplat-maxcube/releases/tag/v0.9.0
 [0.8.3]: https://github.com/Ebenhoeh80/xplat-maxcube/releases/tag/v0.8.3
 [0.8.2]: https://github.com/Ebenhoeh80/xplat-maxcube/releases/tag/v0.8.2
 [0.8.1]: https://github.com/Ebenhoeh80/xplat-maxcube/releases/tag/v0.8.1

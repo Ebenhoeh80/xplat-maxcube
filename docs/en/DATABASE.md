@@ -13,7 +13,7 @@
 | Write lock | loaded offline state is read-only; write commands require a connection | `CubeApplicationService.cs:305-334` |
 | Overwrite | On every connect, rooms/devices of a serial are completely replaced | `SqliteStateStore.cs:236-255` |
 | File | `<data folder>/maxcube.db`, changeable with `MAXCUBE_DATA_DIR` | `AppPaths.cs:10,20-26` |
-| Schema version | `PRAGMA user_version = 1`; additionally `settings.schema.version` and `settings.app.version` | `SqliteStateStore.cs:15-16,108-115` |
+| Schema version | `PRAGMA user_version = 2`; additionally `settings.schema.version` and `settings.app.version` | `SqliteStateStore.cs:15-16,108-115` |
 
 **FACT:** There are no FOREIGN KEY constraints, no explicit `CREATE INDEX` statements, and no foreign key checks. Relationships are established logically via `serial` or `rooms.id` (`SqliteStateStore.cs:43-94`).
 
@@ -177,7 +177,7 @@ flowchart LR
 
 | Key | set by | read by | Value/meaning |
 |---|---|---|---|
-| `schema.version` | `SqliteStateStore.InitializeSchema` (`:114`) | diagnostics/display | `"1"` = `CurrentSchemaVersion` |
+| `schema.version` | `SqliteStateStore.InitializeSchema` (`:114`) | diagnostics/display | `"2"` = `CurrentSchemaVersion` |
 | `app.version` | `SqliteStateStore.InitializeSchema` (`:115`) | diagnostics/display | version from `IAppVersionProvider`, e.g. `0.8.3`; `"unbekannt"` as fallback (`:32-34`) |
 | `cube.serial` | `CubeApplicationService.ConnectAsync` (`:306`) | `LoadCachedAsync` (`:370`) | serial number of the last connected cube |
 | `cube.endpoint` | `CubeApplicationService.ConnectAsync` (`:307`) | `GetLastEndpointAsync` (`:347`) | `host:port`, e.g. `<cube-ip>:62910` |
@@ -196,6 +196,7 @@ Any additional keys can be written via `CubeApplicationService.ReadSettingAsync`
 | 0 → 1 | tables `settings`, `cubes`, `rooms`, `devices`, `audit_log` | `CREATE TABLE IF NOT EXISTS` | `SqliteStateStore.cs:43-95` |
 | 1 (additive) | `ALTER TABLE rooms ADD COLUMN week_profile TEXT NULL`, only if `pragma_table_info` does not know the column | yes, column check before `ALTER` | `SqliteStateStore.cs:97-106` |
 | 1 (metadata) | `PRAGMA user_version = 1`, `schema.version`, `app.version` | yes, upsert | `SqliteStateStore.cs:108-115` |
+| 2 (battery flag) | `PRAGMA user_version = 2`; `devices.battery_low INTEGER NOT NULL DEFAULT 0` added by an idempotent `ALTER TABLE` | yes, default 0 | `SqliteStateStore.cs` (migration block after `week_profile`) |
 
 **FACT:** There is no migratory downgrade and no check whether `user_version` is higher than `CurrentSchemaVersion`. A foreign, newer DB would be opened unchanged; unknown columns are ignored by the SELECT (`INFERENCE` from `LoadAsync`).
 

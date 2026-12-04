@@ -11,7 +11,7 @@
 | Schreibsperre | geladener Offline-Zustand ist schreibgeschützt; Schreibbefehle brauchen Verbindung | `CubeApplicationService.cs:305-334` |
 | Über schreiben | Bei jedem Connect werden Räume/Geräte eines Serials vollständig ersetzt | `SqliteStateStore.cs:236-255` |
 | Datei | `<Datenordner>/maxcube.db`, änderbar mit `MAXCUBE_DATA_DIR` | `AppPaths.cs:10,20-26` |
-| Schema-Version | `PRAGMA user_version = 1`; zusätzlich `settings.schema.version` und `settings.app.version` | `SqliteStateStore.cs:15-16,108-115` |
+| Schema-Version | `PRAGMA user_version = 2`; zusätzlich `settings.schema.version` und `settings.app.version` | `SqliteStateStore.cs:15-16,108-115` |
 
 **FAKT:** Es gibt keine FOREIGN-KEY-Constraints, keine expliziten `CREATE INDEX`-Statements und keine Fremdschlüssel-Prüfung. Beziehungen werden logisch über `serial` bzw. `rooms.id` hergestellt (`SqliteStateStore.cs:43-94`).
 
@@ -175,7 +175,7 @@ flowchart LR
 
 | Key | gesetzt von | gelesen von | Wert/Bedeutung |
 |---|---|---|---|
-| `schema.version` | `SqliteStateStore.InitializeSchema` (`:114`) | Diagnose/Anzeige | `"1"` = `CurrentSchemaVersion` |
+| `schema.version` | `SqliteStateStore.InitializeSchema` (`:114`) | Diagnose/Anzeige | `"2"` = `CurrentSchemaVersion` |
 | `app.version` | `SqliteStateStore.InitializeSchema` (`:115`) | Diagnose/Anzeige | Version aus `IAppVersionProvider`, z. B. `0.8.3`; `"unbekannt"` als Fallback (`:32-34`) |
 | `cube.serial` | `CubeApplicationService.ConnectAsync` (`:306`) | `LoadCachedAsync` (`:370`) | Seriennummer des zuletzt verbundenen Cubes |
 | `cube.endpoint` | `CubeApplicationService.ConnectAsync` (`:307`) | `GetLastEndpointAsync` (`:347`) | `host:port`, z. B. `<cube-ip>:62910` |
@@ -194,6 +194,7 @@ Beliebige weitere Keys können über `CubeApplicationService.ReadSettingAsync`/`
 | 0 → 1 | Tabellen `settings`, `cubes`, `rooms`, `devices`, `audit_log` | `CREATE TABLE IF NOT EXISTS` | `SqliteStateStore.cs:43-95` |
 | 1 (additiv) | `ALTER TABLE rooms ADD COLUMN week_profile TEXT NULL`, nur wenn `pragma_table_info` die Spalte nicht kennt | ja, Spaltenprüfung vor `ALTER` | `SqliteStateStore.cs:97-106` |
 | 1 (metadaten) | `PRAGMA user_version = 1`, `schema.version`, `app.version` | ja, Upsert | `SqliteStateStore.cs:108-115` |
+| 2 (Batterie-Flag) | `PRAGMA user_version = 2`; `devices.battery_low INTEGER NOT NULL DEFAULT 0` per idempotentem `ALTER TABLE` ergänzt | ja, Standard 0 | `SqliteStateStore.cs` (Migrationsblock nach `week_profile`) |
 
 **FAKT:** Es gibt kein migratorisches Downgrade und keine Prüfung, ob `user_version` höher als `CurrentSchemaVersion` ist. Eine fremde, neuere DB würde unverändert geöffnet; unbekannte Spalten werden vom SELECT ignoriert (`INFERENZ` aus `LoadAsync`).
 
