@@ -66,7 +66,7 @@ cd /pfad/zu/app-maxcube
 bash start.sh
 ```
 
-Beide Skripte bauen die Solution inkrementell und starten `bin/Debug/net10.0/MaxCube.UI.Desktop.dll` (`start.cmd:34-43`, `start.sh:32-35`).
+Beide Skripte bauen die Solution inkrementell. `start.cmd` startet die eigene exe `bin/Debug/net10.0/MaxCube.UI.Desktop.exe` (mit App-Icon), `start.sh` das Linux-Binary der Debug-DLL (`start.cmd:34-47`, `start.sh:32-35`).
 
 ### 3.2 Variante B – veröffentlichtes Paket (Betrieb)
 

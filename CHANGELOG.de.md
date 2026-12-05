@@ -13,10 +13,6 @@ Das Format orientiert sich am [Keep a Changelog](https://keepachangelog.com/de/1
 - App-Icon: Thermostat-Skala mit Flamme. Die SVG-Quelle liegt in `assets/icon/`, dazu PNG-Exporte von 16 bis 256 px und ein Windows-`.ico` mit mehreren Größen. Das Icon erscheint im Fenster, im Tray, in der Taskleiste und in der Windows-exe. Keine funktionale Änderung.
 - Einzelgerät-Sollwert: `SetDeviceTemperatureAsync` sendet einem Heizkörperthermostat ein Telegramm mit Flag 00 (ohne Raum-Flag), Modusbit Manuell und Temperatur in Byte 10. Raumbefehle bleiben unverändert. Beleg: `BEOBACHTUNG` aus dem Livetest am 04./05.12.2026 (Stichprobe 2, keine Nachbaränderung beobachtet); Konfidenz mittel, auf der Hardware nicht wiederholt.
 
-### Behoben
-
-- Fenster- und Tray-Symbol zeigten unter Windows das Standard-.NET-Symbol statt des App-Icons. Ursache: Das PNG wurde über einen Bitmap-Umweg ohne Größenauswahl in ein Icon umgewandelt. Windows nutzt jetzt das eingebettete Multi-Size-`app-icon.ico`. Der Selbsttest lädt beide App-Icons über die echte Ladefunktion.
-
 ### Geändert
 
 - Das Tray-Symbol nutzt das App-Icon statt eines gezeichneten orangefarbenen Punkts. Das Icon ist für 16 px vereinfacht: dickerer Ring, ohne Punkt, einfachere Flamme.
@@ -31,6 +27,14 @@ Das Format orientiert sich am [Keep a Changelog](https://keepachangelog.com/de/1
 ### Verifikation
 
 - Release-Build mit 0 Warnungen / 0 Fehlern und 577/577 hardwarefreie Tests grün (Domain 67, Application 100, Protocol 201, Infrastructure 73, UI 136). `dotnet format --verify-no-changes` ohne Befund. Ausgeführt unter WSL2 (Debian 13, .NET 10). Kein Hardware-Schreibtest.
+
+## [0.9.0-a] - 2026-12-05
+
+### Behoben
+
+- Fenster- und Tray-Symbol zeigten unter Windows das Standard-.NET-Symbol statt des App-Icons. Ursache: Das PNG wurde über einen Bitmap-Umweg ohne Größenauswahl in ein Icon umgewandelt. Windows nutzt jetzt das eingebettete Multi-Size-`app-icon.ico`. Der Selbsttest lädt beide App-Icons über die echte Ladefunktion.
+- `start.cmd` startete die DLL über den dotnet-Host, daher zeigte der Prozess das .NET-Symbol. Jetzt startet es die eigene exe `MaxCube.UI.Desktop.exe` (mit App-Icon); ein Test prüft das.
+- Version auf `0.9.0-a` erhöht, damit sich ein Build von 0.9.0 unterscheiden lässt. Die Version steht einmal in `Directory.Build.props`; ein Test prüft, dass Fenstertitel und Assembly-Version übereinstimmen.
 
 ## [0.8.3] - 2026-11-27
 
