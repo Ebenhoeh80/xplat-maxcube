@@ -8,6 +8,8 @@ Das Format orientiert sich am [Keep a Changelog](https://keepachangelog.com/de/1
 
 ## [Unreleased]
 
+## [0.9.0-a] - 2026-12-05
+
 ### Hinzugefügt
 
 - App-Icon: Thermostat-Skala mit Flamme. Die SVG-Quelle liegt in `assets/icon/`, dazu PNG-Exporte von 16 bis 256 px und ein Windows-`.ico` mit mehreren Größen. Das Icon erscheint im Fenster, im Tray, in der Taskleiste und in der Windows-exe. Keine funktionale Änderung.
@@ -20,21 +22,16 @@ Das Format orientiert sich am [Keep a Changelog](https://keepachangelog.com/de/1
 - Ein Gerät, dessen `L:`-Block das Initialized-Bit nicht trägt, wird als „Verbindung verloren“ angezeigt (neu: `DeviceStateInfo.LinkLost`). Sein Block setzt keinen Sollwert, Modus oder keine Temperatur mehr im Raum; zuvor konnte ein solcher Block als Automatik mit 0 °C erscheinen.
 - Verlieren drei oder mehr Geräte im selben `l:`-Abruf die Verbindung, erscheint eine Meldung. Die App setzt den Cube nicht automatisch zurück.
 
-### Verifikation
-
-- Hardwarefreie Tests decken die Frame-Bytes des Einzelgerätebefehls, Verbindungsverlust mit Raumwerten, den reinen Gerätesendepfad und die Schwelle des Massenereignisses ab. Für diese Änderung wurde kein Hardware-Schreibtest durchgeführt.
-
-### Verifikation
-
-- Release-Build mit 0 Warnungen / 0 Fehlern und 577/577 hardwarefreie Tests grün (Domain 67, Application 100, Protocol 201, Infrastructure 73, UI 136). `dotnet format --verify-no-changes` ohne Befund. Ausgeführt unter WSL2 (Debian 13, .NET 10). Kein Hardware-Schreibtest.
-
-## [0.9.0-a] - 2026-12-05
-
 ### Behoben
 
 - Fenster- und Tray-Symbol zeigten unter Windows das Standard-.NET-Symbol statt des App-Icons. Ursache: Das PNG wurde über einen Bitmap-Umweg ohne Größenauswahl in ein Icon umgewandelt. Windows nutzt jetzt das eingebettete Multi-Size-`app-icon.ico`. Der Selbsttest lädt beide App-Icons über die echte Ladefunktion.
 - `start.cmd` startete die DLL über den dotnet-Host, daher zeigte der Prozess das .NET-Symbol. Jetzt startet es die eigene exe `MaxCube.UI.Desktop.exe` (mit App-Icon); ein Test prüft das.
 - Version auf `0.9.0-a` erhöht, damit sich ein Build von 0.9.0 unterscheiden lässt. Die Version steht einmal in `Directory.Build.props`; ein Test prüft, dass Fenstertitel und Assembly-Version übereinstimmen.
+
+### Verifikation
+
+- Hardwarefreie Tests decken die Frame-Bytes des Einzelgerätebefehls, Verbindungsverlust mit Raumwerten, den reinen Gerätesendepfad und die Schwelle des Massenereignisses ab. Für diese Änderung wurde kein Hardware-Schreibtest durchgeführt.
+- Release-Build mit 0 Warnungen / 0 Fehlern und 577/577 hardwarefreie Tests grün (Domain 67, Application 100, Protocol 201, Infrastructure 73, UI 136). `dotnet format --verify-no-changes` ohne Befund. Ausgeführt unter WSL2 (Debian 13, .NET 10). Kein Hardware-Schreibtest.
 
 ## [0.8.3] - 2026-11-27
 
