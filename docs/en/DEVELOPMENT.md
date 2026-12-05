@@ -176,7 +176,15 @@ New tabs follow the pattern `MainWindowViewModel.<area>.cs` + `Strings` keys + c
 
 Version comes **only** from `Directory.Build.props:3-5`; `AppVersionProvider` reads the assembly attribute (`AppVersionProvider.cs:13-24`). Window title and status show the version; the cache additionally stores `app.version` and `schema.version` (`SqliteStateStore.cs:31-37,108-115`).
 
-For changes: increase the version automatically. Currently `1.0.0`; `schema.version` is `2` (battery flag since 0.9.0) and increases with every schema change.
+For changes: increase the version automatically. Currently `1.0.0`; `schema.version` is `2` and increases with every schema change.
+
+The battery flag came with schema 2 in version 0.9.0.
+
+**Release checklist:**
+
+1. Set the version only in `Directory.Build.props` (the single source).
+2. Update the current version references (lines marked "Stand", "Aktuell", "Current", "Expected" or "Erwartet" in README, RUNBOOK and DEVELOPMENT). `VersionConsistencyTests` must be green.
+3. `CHANGELOG.md` and `CHANGELOG.de.md`: move the "Unreleased" section into the new version.
 
 CI: push/PR on `main`/`master`/`develop` or manual; matrix `ubuntu-latest` + `windows-latest`; restore/build/test/self-test, then publish `linux-x64`/`win-x64` with self-test and artifact upload (`ci.yml:3-69`). The release workflow also creates `SHA256SUMS.txt` for both ZIPs (`release.yml:91-105,134`). Artefacts remain **unsigned**; a signature is still an improvement suggestion (`ARCHITECTURE.md` §9).
 

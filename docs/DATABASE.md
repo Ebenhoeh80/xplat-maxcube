@@ -176,7 +176,7 @@ flowchart LR
 | Key | gesetzt von | gelesen von | Wert/Bedeutung |
 |---|---|---|---|
 | `schema.version` | `SqliteStateStore.InitializeSchema` (`:114`) | Diagnose/Anzeige | `"2"` = `CurrentSchemaVersion` |
-| `app.version` | `SqliteStateStore.InitializeSchema` (`:115`) | Diagnose/Anzeige | Version aus `IAppVersionProvider`, z. B. `0.8.3`; `"unbekannt"` als Fallback (`:32-34`) |
+| `app.version` | `SqliteStateStore.InitializeSchema` (`:115`) | Diagnose/Anzeige | Version aus `IAppVersionProvider`, Beispielwert `1.0.0`; `"unbekannt"` als Fallback (`:32-34`) |
 | `cube.serial` | `CubeApplicationService.ConnectAsync` (`:306`) | `LoadCachedAsync` (`:370`) | Seriennummer des zuletzt verbundenen Cubes |
 | `cube.endpoint` | `CubeApplicationService.ConnectAsync` (`:307`) | `GetLastEndpointAsync` (`:347`) | `host:port`, z. B. `<cube-ip>:62910` |
 | `ui.language` | `MainWindowViewModel.Settings.cs:21` | Localizer/ViewModel | `de`, `en`, `fr`, `it`, `nl`, `pl` |
