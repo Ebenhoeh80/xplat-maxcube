@@ -44,6 +44,9 @@ public sealed partial class CubeGateway : ICubeGateway, ICubeAdminGateway, IAsyn
     private string? _sessionMetadata;
     private int _failedRefreshes;
     private int _unreachableRaised;
+    private CubeEndpoint? _endpoint;
+    private DateTimeOffset _lastUseAt;
+    private CancellationTokenSource? _idleCts;
     private volatile CubeConnectionState _state = CubeConnectionState.Disconnected;
     private int _disposed;
 
@@ -85,12 +88,21 @@ public sealed partial class CubeGateway : ICubeGateway, ICubeAdminGateway, IAsyn
         }
 
         using var lease = await _gate.EnterAsync(cancellationToken).ConfigureAwait(false);
-        var active = lease.Token;
         if (_queue is not null)
         {
             throw new InvalidOperationException("Already connected. Disconnect first.");
         }
 
+        return await ConnectCoreAsync(endpoint, lease.Token).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Baut die Sitzung auf. Der Aufrufer muss das Gate halten. Der Watchdog startet erst
+    /// hier und endet beim Trennen; der Leerlauf-Timer begrenzt die Sitzungsdauer.
+    /// </summary>
+    private async Task<Cube> ConnectCoreAsync(CubeEndpoint endpoint, CancellationToken active)
+    {
+        _endpoint = endpoint;
         // Ein unreachable gewordener Monitor wurde nur abgebrochen, weil der Aufruf
         // aus dem Monitor-Task selbst kam. Erst nach seinem Ende darf ein neuer starten
         // (Gremium Runde 2, Technik/Protokoll).
@@ -116,6 +128,8 @@ public sealed partial class CubeGateway : ICubeGateway, ICubeAdminGateway, IAsyn
             _monitor = new CubeSessionMonitor(options);
             _monitorCts = new CancellationTokenSource();
             _monitorTask = _monitor.RunAsync(OnWatchdogAsync, OnKeepAliveAsync, _monitorCts.Token);
+            _lastUseAt = _defaults.TimeProvider.GetUtcNow();
+            StartIdleTimer();
             SetState(CubeConnectionState.Connected);
             return cube;
         }
@@ -188,6 +202,9 @@ public sealed partial class CubeGateway : ICubeGateway, ICubeAdminGateway, IAsyn
 
     public async Task DisconnectAsync(CancellationToken cancellationToken = default)
     {
+        // Ein ausdrückliches Trennen beendet den Befehlsbezug: danach verbindet kein
+        // Befehl mehr selbst (Leerlauf-Trennung behält den Endpoint dagegen).
+        _endpoint = null;
         // Erst die laufende I/O abbrechen, dann das Gate betreten. Ein Transport, der
         // Lesezugriffe ignoriert, darf weder Trennen noch Shutdown festhalten (N7).
         _gate.CancelActive();
@@ -204,6 +221,7 @@ public sealed partial class CubeGateway : ICubeGateway, ICubeAdminGateway, IAsyn
             // Lesevorgang abbricht, und den Zustand trotzdem vollständig aufräumen.
             // Ohne das Zurücksetzen scheitert der nächste Connect an "Already connected"
             // (Gremium Runde 2, alle drei Stimmen).
+            StopIdleTimer();
             await StopMonitorAsync().ConfigureAwait(false);
             var queue = _queue;
             _queue = null;
@@ -227,39 +245,104 @@ public sealed partial class CubeGateway : ICubeGateway, ICubeAdminGateway, IAsyn
 
         using (lease)
         {
-            await StopMonitorAsync().ConfigureAwait(false);
-            _sessionCube = null;
-            var queue = _queue;
-            _queue = null;
-            var transport = _transport;
-            _transport = null;
-            if (queue is not null)
-            {
-                // Der Cube erlaubt nur eine TCP-Session. Java sendet q: und schließt danach
-                // (DisconnectCubeCommand.java:13-19). Das Zeitbudget liegt bewusst deutlich
-                // unter 2 s, damit DisposeAsync/Shutdown nicht blockieren.
-                using var timeout = CancellationTokenSource.CreateLinkedTokenSource(lease.Token);
-                timeout.CancelAfter(DisconnectCommandTimeout);
-                await ExecuteBoundedAsync(
-                    queue.ExecuteAsync(new DisconnectCommand(DisconnectCommandTimeout), timeout.Token))
-                    .ConfigureAwait(false);
-                if (transport is not null)
-                {
-                    await AwaitDisconnectEofAsync(transport, lease.Token).ConfigureAwait(false);
-                }
+            await DisconnectLockedAsync(lease.Token).ConfigureAwait(false);
+        }
+    }
 
-                await DisposeBoundedAsync(queue.DisposeAsync).ConfigureAwait(false);
-            }
-
-            // Die Queue disposed ihren Transport; zusätzlich direkt schließen, falls
-            // ihr Worker hängt. TcpCubeTransport.DisposeAsync ist idempotent.
+    /// <summary>
+    /// Schließt die Sitzung. Der Aufrufer muss das Gate halten; gemeinsamer Pfad für das
+    /// ausdrückliche Trennen und die Leerlauf-Trennung.
+    /// </summary>
+    private async Task DisconnectLockedAsync(CancellationToken token)
+    {
+        StopIdleTimer();
+        await StopMonitorAsync().ConfigureAwait(false);
+        _sessionCube = null;
+        var queue = _queue;
+        _queue = null;
+        var transport = _transport;
+        _transport = null;
+        if (queue is not null)
+        {
+            // Der Cube erlaubt nur eine TCP-Session. Java sendet q: und schließt danach
+            // (DisconnectCubeCommand.java:13-19). Das Zeitbudget liegt bewusst deutlich
+            // unter 2 s, damit DisposeAsync/Shutdown nicht blockieren.
+            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
+            timeout.CancelAfter(DisconnectCommandTimeout);
+            await ExecuteBoundedAsync(
+                queue.ExecuteAsync(new DisconnectCommand(DisconnectCommandTimeout), timeout.Token))
+                .ConfigureAwait(false);
             if (transport is not null)
             {
-                await DisposeBoundedAsync(transport.DisposeAsync).ConfigureAwait(false);
+                await AwaitDisconnectEofAsync(transport, token).ConfigureAwait(false);
             }
 
-            SetState(CubeConnectionState.Disconnected);
+            await DisposeBoundedAsync(queue.DisposeAsync).ConfigureAwait(false);
         }
+
+        // Die Queue disposed ihren Transport; zusätzlich direkt schließen, falls
+        // ihr Worker hängt. TcpCubeTransport.DisposeAsync ist idempotent.
+        if (transport is not null)
+        {
+            await DisposeBoundedAsync(transport.DisposeAsync).ConfigureAwait(false);
+        }
+
+        SetState(CubeConnectionState.Disconnected);
+    }
+
+    /// <summary>
+    /// Leerlauf-Trennung. Prüft die Leerlaufzeit ausschließlich unter dem Gate, also in
+    /// derselben Reihenfolge wie Befehle: Ein Befehl, der gerade läuft oder eingereiht
+    /// wurde, verschiebt die Trennung, und der Timer trennt nie einen laufenden Befehl.
+    /// </summary>
+    private async Task RunIdleDisconnectAsync(CancellationToken cancellationToken)
+    {
+        var timeProvider = _defaults.TimeProvider;
+        var wait = _defaults.IdleDisconnectTimeout;
+        try
+        {
+            while (true)
+            {
+                await Task.Delay(wait, timeProvider, cancellationToken).ConfigureAwait(false);
+                // Das Token gilt nur fürs Warten: die Lease darf nicht mit dem Timer-Abbruch fallen,
+                // sonst bricht der q:-Aufruf der Trennung selbst ab.
+                using var lease = await _gate.EnterAsync(CancellationToken.None, Timeout.InfiniteTimeSpan)
+                    .ConfigureAwait(false);
+                if (cancellationToken.IsCancellationRequested || _queue is null)
+                {
+                    return;
+                }
+
+                var idle = timeProvider.GetUtcNow() - _lastUseAt;
+                if (idle >= _defaults.IdleDisconnectTimeout)
+                {
+                    await DisconnectLockedAsync(lease.Token).ConfigureAwait(false);
+                    return;
+                }
+
+                wait = _defaults.IdleDisconnectTimeout - idle;
+            }
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            // Trennen oder Fehler hat den Timer beendet.
+        }
+    }
+
+    private void StartIdleTimer()
+    {
+        StopIdleTimer();
+        var cts = new CancellationTokenSource();
+        _idleCts = cts;
+        _ = RunIdleDisconnectAsync(cts.Token);
+    }
+
+    /// <summary>Bricht nur ab; die CTS wird nicht disposed, weil der Timer-Task sie noch liest.</summary>
+    private void StopIdleTimer()
+    {
+        var cts = _idleCts;
+        _idleCts = null;
+        cts?.Cancel();
     }
 
     /// <summary>
@@ -272,8 +355,19 @@ public sealed partial class CubeGateway : ICubeGateway, ICubeAdminGateway, IAsyn
     private async Task<TResult> SendAsync<TResult>(CubeCommand<TResult> command, CancellationToken cancellationToken)
     {
         using var lease = await _gate.EnterAsync(cancellationToken).ConfigureAwait(false);
+        if (_queue is null)
+        {
+            // Befehl bei geschlossener Sitzung: auf demselben Endpoint verbinden. Fehler
+            // beim Verbinden kommen unverändert aus ConnectCoreAsync zurück.
+            var endpoint = _endpoint
+                ?? throw new InvalidOperationException("No cube is connected.");
+            var cube = await ConnectCoreAsync(endpoint, lease.Token).ConfigureAwait(false);
+            CubeRefreshed?.Invoke(this, cube);
+        }
+
         var queue = _queue
             ?? throw new InvalidOperationException("No cube is connected.");
+        _lastUseAt = _defaults.TimeProvider.GetUtcNow();
         try
         {
             var result = await queue.ExecuteAsync(command, lease.Token).ConfigureAwait(false);
@@ -299,6 +393,7 @@ public sealed partial class CubeGateway : ICubeGateway, ICubeAdminGateway, IAsyn
                     _transport = null;
                 }
 
+                StopIdleTimer();
                 await StopMonitorAsync().ConfigureAwait(false);
                 _sessionCube = null;
                 await DisposeBoundedAsync(queue.DisposeAsync).ConfigureAwait(false);
@@ -382,6 +477,7 @@ public sealed partial class CubeGateway : ICubeGateway, ICubeAdminGateway, IAsyn
         }
 
         CancelMonitor();
+        StopIdleTimer();
         var queue = _queue;
         _queue = null;
         var transport = _transport;

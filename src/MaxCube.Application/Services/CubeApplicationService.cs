@@ -143,6 +143,9 @@ public sealed partial class CubeApplicationService : IAsyncDisposable
     /// <summary>l:-Antwort des Gateways: nur lesen und in den Cache schreiben.</summary>
     private async void OnCubeRefreshed(object? sender, Cube refreshed)
     {
+        // Ein Befehl auf geschlossener Sitzung verbindet neu; dessen Snapshot ersetzt die
+        // Sicht, damit der anschließende Befehl auf dem frischen Aggregat verbucht wird.
+        _current = refreshed;
         SetStale(false);
         LastReadAt = _clock.Now;
         HoldBatteryWarnings(refreshed);
