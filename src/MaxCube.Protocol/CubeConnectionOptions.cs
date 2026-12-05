@@ -64,6 +64,12 @@ public sealed record CubeConnectionOptions
     /// <summary>Keepalive interval (max.local.properties:5, 900 s).</summary>
     public TimeSpan KeepAliveInterval { get; init; } = TimeSpan.FromSeconds(900);
 
+    /// <summary>
+    /// Time without a command or connect after which the session is closed. The watchdog
+    /// runs only while the session is open. Commands on a closed session reconnect on demand.
+    /// </summary>
+    public TimeSpan IdleDisconnectTimeout { get; init; } = TimeSpan.FromSeconds(60);
+
     // Gremium Runde 2: Der Live-Refresh läuft über den Idle-Watchdog, nicht über eine
     // eigene Option. Die früher nie ausgewertete `RefreshInterval` wurde entfernt;
     // `IdleTimeout` (30 s) steuert die l:-Frequenz.
@@ -96,7 +102,8 @@ public sealed record CubeConnectionOptions
         if (ConnectTimeout <= TimeSpan.Zero || HelloTimeout <= TimeSpan.Zero || SocketTimeout <= TimeSpan.Zero
             || StateReceiveTimeout <= TimeSpan.Zero || CommandTimeout <= TimeSpan.Zero
             || ConnectTimeout > maxTimer || HelloTimeout > maxTimer || SocketTimeout > maxTimer
-            || StateReceiveTimeout > maxTimer || CommandTimeout > maxTimer)
+            || StateReceiveTimeout > maxTimer || CommandTimeout > maxTimer
+            || IdleDisconnectTimeout <= TimeSpan.Zero || IdleDisconnectTimeout > maxTimer)
         {
             throw new ArgumentException($"All timeouts must be between zero and {maxTimer.TotalDays:F1} days.");
         }

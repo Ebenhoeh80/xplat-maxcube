@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The cube session is opened only when needed. It closes after 60 s without a command or connect (`CubeConnectionOptions.IdleDisconnectTimeout`, configurable). The watchdog (`l:` polling, keepalive) runs only while the session is open. A command on a closed session connects on demand to the same endpoint; connection errors are reported as before. The cube allows only one TCP session, so a permanently open session can block other clients. Decision and rationale: `docs/en/ARCHITECTURE.md`, ADR-13. No hardware test was performed.
 - A device whose `L:` block lacks the Initialized bit is shown as "Connection lost" (new `DeviceStateInfo.LinkLost`). Its block no longer sets setpoint, mode or temperature of its room; before, such a block could appear as automatic at 0 °C.
 - Three or more devices losing their connection in the same `l:` refresh raise one warning. The app does not reset the cube automatically.
 

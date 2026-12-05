@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Geändert
 
+- Die Cube-Sitzung wird nur bei Bedarf geöffnet. Sie schließt nach 60 s ohne Befehl oder Verbindungsaufbau (`CubeConnectionOptions.IdleDisconnectTimeout`, konfigurierbar). Der Watchdog (`l:`-Abfrage, Keepalive) läuft nur bei offener Sitzung. Ein Befehl auf geschlossener Sitzung verbindet auf demselben Endpoint neu; Verbindungsfehler werden wie bisher gemeldet. Der Cube erlaubt nur eine TCP-Session, eine dauerhaft offene Sitzung kann daher andere Clients blockieren. Entscheidung und Begründung: `docs/ARCHITECTURE.md`, ADR-13. Kein Hardware-Test durchgeführt.
 - Ein Gerät, dessen `L:`-Block das Initialized-Bit nicht trägt, wird als „Verbindung verloren“ angezeigt (neu: `DeviceStateInfo.LinkLost`). Sein Block setzt keinen Sollwert, Modus oder keine Temperatur mehr im Raum; zuvor konnte ein solcher Block als Automatik mit 0 °C erscheinen.
 - Verlieren drei oder mehr Geräte im selben `l:`-Abruf die Verbindung, erscheint eine Meldung. Die App setzt den Cube nicht automatisch zurück.
 

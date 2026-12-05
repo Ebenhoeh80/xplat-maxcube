@@ -256,6 +256,7 @@ Der Cache wird bei jedem Connect vollständig überschrieben (`SqliteStateStore.
 | ADR-10 | Fensterloser Selbsttest in CI | Verdrahtung, SQLite, Pfade, Sprachen und Instanzschutz ohne Desktop prüfbar | `Program.cs:26-92`, `ci.yml:29-30` |
 | ADR-11 | Metadaten nur nach byte-genauer Rundreise | `m:`-Semantik ist `INFERENZ`; Schutz vor Strukturverlust | `README.md` alt:34,77 |
 | ADR-12 | App-Version zentral + Cache-Version | Anzeige und Diagnose ohne verteilte Konstanten | `Directory.Build.props:3-5`, `SqliteStateStore.cs:108-115` |
+| ADR-13 | Sitzung nur bei Bedarf: die Cube-Verbindung schließt nach `IdleDisconnectTimeout` (Standard 60 s) ohne Befehl oder Verbindungsaufbau; Befehle auf geschlossener Sitzung verbinden auf demselben Endpoint neu; der Watchdog (`l:`, Keepalive) läuft nur bei offener Sitzung | Der Cube erlaubt nur eine TCP-Session (Kommentar an `CubeGateway.cs` zu `DisconnectAsync`), eine dauerhaft offene Sitzung kann daher andere Clients blockieren. Die Leerlaufzeit zählt nur Befehle und Verbindungsaufbau; Watchdog-Abfragen verlängern sie nicht, sonst würde die Sitzung nie schließen. Timer und Befehle teilen sich das `OperationGate`, sodass der Timer keinen laufenden Befehl trennt. Der Wert 60 s ist eine Festlegung des Auftraggebers; kein Hardware-Test durchgeführt | `CubeGateway.cs` (`RunIdleDisconnectAsync`, `ConnectCoreAsync`), `CubeConnectionOptions.cs` (`IdleDisconnectTimeout`), `CubeApplicationService.cs` (`OnCubeRefreshed`) |
 
 ## 8. Risiken und technische Schulden
 

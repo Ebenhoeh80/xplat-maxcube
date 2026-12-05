@@ -204,6 +204,130 @@ public class CubeGatewayTests
         gateway.State.Should().Be(CubeConnectionState.Connected);
     }
 
+    [Fact]
+    public async Task An_idle_session_is_closed_after_the_idle_timeout()
+    {
+        var transport = new ScriptedTransport("H:JEQTEST001,1d2a3c,0113", "L:");
+        var options = new CubeConnectionOptions { IdleDisconnectTimeout = TimeSpan.FromMilliseconds(100) };
+        await using var gateway = new CubeGateway(options, (_, _) => transport);
+        await gateway.ConnectAsync(new CubeEndpoint("fake", 62910));
+
+        await WaitUntilAsync(() => gateway.State == CubeConnectionState.Disconnected);
+
+        transport.SentLines.Should().ContainSingle().Which.Should().Be("q:");
+    }
+
+    [Fact]
+    public async Task A_command_on_a_closed_session_connects_on_demand_and_restarts_the_idle_timer()
+    {
+        var factory = new RecordingTransportFactory();
+        var options = new CubeConnectionOptions { IdleDisconnectTimeout = TimeSpan.FromMilliseconds(100) };
+        await using var gateway = new CubeGateway(options, factory.Create);
+        await gateway.ConnectAsync(new CubeEndpoint("fake", 62910));
+        await WaitUntilAsync(() => gateway.State == CubeConnectionState.Disconnected);
+
+        await gateway.ResetGatewayAsync();
+
+        gateway.State.Should().Be(CubeConnectionState.Connected);
+        factory.Transports.Should().HaveCount(2);
+        factory.Transports[1].SentLines.Should().Contain(line => line == "a:");
+        await WaitUntilAsync(() => gateway.State == CubeConnectionState.Disconnected);
+        factory.Transports[1].SentLines.Should().Contain(line => line == "q:");
+    }
+
+    [Fact]
+    public async Task The_watchdog_stops_when_the_idle_session_is_closed()
+    {
+        var transport = new RefreshTransport();
+        var options = new CubeConnectionOptions
+        {
+            WatchdogInterval = TimeSpan.FromMilliseconds(10),
+            IdleTimeout = TimeSpan.FromMilliseconds(20),
+            KeepAliveInterval = TimeSpan.FromMilliseconds(60),
+            IdleDisconnectTimeout = TimeSpan.FromMilliseconds(200),
+        };
+        await using var gateway = new CubeGateway(options, (_, _) => transport);
+        await gateway.ConnectAsync(new CubeEndpoint("fake", 62910));
+
+        await WaitUntilAsync(() => gateway.State == CubeConnectionState.Disconnected);
+        var sentAtClose = transport.SentLines.Count;
+        await Task.Delay(100);
+
+        transport.SentLines.Should().Contain(line => line == "l:");
+        transport.SentLines.Count.Should().Be(sentAtClose);
+    }
+
+    [Fact]
+    public async Task A_failing_on_demand_connect_reports_the_error_and_faults_the_session()
+    {
+        var factory = new FailingReconnectFactory();
+        var options = new CubeConnectionOptions { IdleDisconnectTimeout = TimeSpan.FromMilliseconds(100) };
+        await using var gateway = new CubeGateway(options, factory.Create);
+        await gateway.ConnectAsync(new CubeEndpoint("fake", 62910));
+        await WaitUntilAsync(() => gateway.State == CubeConnectionState.Disconnected);
+
+        Func<Task> command = () => gateway.ResetGatewayAsync();
+
+        await command.Should().ThrowAsync<System.IO.IOException>().WithMessage("Cube nicht erreichbar");
+        gateway.State.Should().Be(CubeConnectionState.Faulted);
+    }
+
+    private static async Task WaitUntilAsync(Func<bool> condition)
+    {
+        var deadline = DateTimeOffset.UtcNow + TimeSpan.FromSeconds(5);
+        while (!condition())
+        {
+            if (DateTimeOffset.UtcNow > deadline)
+            {
+                throw new TimeoutException("Die erwartete Zustandsänderung blieb aus.");
+            }
+
+            await Task.Delay(10);
+        }
+    }
+
+    private sealed class RecordingTransportFactory
+    {
+        public List<ScriptedTransport> Transports { get; } = new();
+
+        public ICubeTransport Create(CubeEndpoint _, CubeConnectionOptions __)
+        {
+            var transport = new ScriptedTransport("H:JEQTEST001,1d2a3c,0113", "L:");
+            Transports.Add(transport);
+            return transport;
+        }
+    }
+
+    private sealed class FailingReconnectFactory
+    {
+        private int _created;
+
+        public ICubeTransport Create(CubeEndpoint _, CubeConnectionOptions __)
+            => Interlocked.Increment(ref _created) == 1
+                ? new ScriptedTransport("H:JEQTEST001,1d2a3c,0113", "L:")
+                : new UnreachableTransport();
+    }
+
+    private sealed class UnreachableTransport : ICubeTransport
+    {
+        public bool IsConnected { get; private set; }
+
+        public ValueTask ConnectAsync(CancellationToken cancellationToken = default)
+            => ValueTask.FromException(new System.IO.IOException("Cube nicht erreichbar"));
+
+        public ValueTask<string?> ReadLineAsync(CancellationToken cancellationToken = default)
+            => ValueTask.FromResult<string?>(null);
+
+        public ValueTask WriteLineAsync(string line, CancellationToken cancellationToken = default)
+            => ValueTask.CompletedTask;
+
+        public ValueTask DisposeAsync()
+        {
+            IsConnected = false;
+            return ValueTask.CompletedTask;
+        }
+    }
+
     private sealed class ReconnectTransportFactory
     {
         private int _created;
