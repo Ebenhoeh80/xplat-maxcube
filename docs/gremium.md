@@ -98,16 +98,12 @@ erfundene Stimmen gefüllt. Der Rest der Prüfung leistet die Test-/Verifikation
 
 1. **Was „alle Features“ bedeutet.** Die Feature-Matrix (`docs/features.md`) hat 61 Zeilen.
    Abgebildet werden alle, die lokal möglich sind. Zehn Zeilen sind **nicht abbildbar**:
-   die Cloud-Abschaltung zum 01.07.2023 ist angekündigt (Fernzugriff, Produktkonto, Kontoinfo,
+   die Einstellung der Cloud zum 01.07.2023 ist angekündigt (Fernzugriff, Produktkonto, Kontoinfo,
    Ablaufwarnung, Passwortstärke), Proxy/App-Update/Update-Splash gehören zu Cloud und
    Update-Server, die Browserwarnung zum Browser, und **Cube-Firmware schreiben** bleibt
    deaktiviert (Gerätedefekt-Risiko, keine Firmwaredatei, kein Golden-Capture). Der
    Fehlerbericht ist durch einen **lokalen Diagnosebericht ohne Versand ersetzt**.
-   **Nutzerhinweis 25.11.2026 (FAKT, vom Nutzer mitgeteilt, nicht extern verifiziert):**
-   eQ-3 hat die MAX!-Cloud-Steuerung abgeschaltet und nach Angabe des Nutzers auch die
-   Cloud-App aus dem Android- und iOS-App-Store entfernt. Beschluss 1 ist damit zusätzlich
-   gestützt: Es gibt keinen herstellerseitigen Fernzugriffsweg mehr, den die lokale App
-   nachrüsten könnte.
+   **Belegstand (eQ-3-Pressemitteilung, 01.07.2020):** eQ-3 hat 2020 die Einstellung der MAX!-Cloud zum 01.07.2023 angekündigt. Der lokale Betrieb über den Cube bleibt davon unberührt. Die Abschaltung und die Entfernung der offiziellen App aus den Stores sind nicht unabhängig bestätigt. Beschluss 1 bleibt eine Designentscheidung und hängt nicht vom Vollzug der Abschaltung ab.
 2. **Schreibformate ohne Hardwarebeweis.** Boost/Entkalkung (0x12), Gruppen-/Linkzuordnung
    (0x20–0x23), Taster (`w:`), Zeitzone (`v:`) und Netzwerk (UDP) folgen dem Lesepfad bzw.
    der Doku (`INFERENZ`). Schutzmaßnahmen: ausdrückliche Bestätigung für jede verändernde

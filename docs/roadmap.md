@@ -67,7 +67,7 @@ Bewusste, dokumentierte Abweichungen vom Java-Original:
 - `CubeSessionMonitor` kennt noch keine `Unreachable`-Callback und koppelt `LastActivity` nicht automatisch an die Queue; `onWatchdog` wird ab dem KeepAlive-Schwellwert nicht mehr gerufen (Exklusivität ist laut `docs/maxcube-protocol.md` `UNBEKANNT`). Die 60-s-Inclusion-Überwachung aus `max.local.properties:9` ist noch nicht umgesetzt und bleibt als offene Aufgabe für AP-1.6/AP-3 vermerkt.
 
 ### AP-1.4 – Befehlskatalog (App → Cube)
-- **Beschreibung:** Alle outgoing Opcodes aus `IOperationCodes.java:32-59` als typisierte Commands: `u:` URL, `i:` Interval, `s:` Senden/Radiogramm, `m:` Metadaten, `n:`/`x:` Inclusion, `g:` More-Data, `q:` Quit, `e:`/`d:` AES, `a:` Reset-Gateway, `r:` Reset-Radiogramm, `t:` DeleteDevices, `w:` PushButton-Config, `l:` DeviceList, `c:` Configuration, `v:` Timezone, `f:` NTP, `z:` Wakeup. Jeder mit Syntax, Beispiel und Beispielantwort aus `docs/maxcube-protocol.md`. **Korrektur 24.11.2026:** `B:/G:/J:/P:/O:/V:/W:` sind **keine** Cube-TCP-Opcodes, sondern gehören zum HTTP-Remote-Proxy der abgeschalteten Cloud (Abschnitt 6.1 der Protokolldoku); sie werden bewusst nicht als Commands modelliert. Das gilt auch für das `g:`-„More-Data": die operative `g:`-Antwort gehört zur `G:`-Anfrage des Proxys, `OUTGOING_MORE_DATA` ist eine tote Konstante.
+- **Beschreibung:** Alle outgoing Opcodes aus `IOperationCodes.java:32-59` als typisierte Commands: `u:` URL, `i:` Interval, `s:` Senden/Radiogramm, `m:` Metadaten, `n:`/`x:` Inclusion, `g:` More-Data, `q:` Quit, `e:`/`d:` AES, `a:` Reset-Gateway, `r:` Reset-Radiogramm, `t:` DeleteDevices, `w:` PushButton-Config, `l:` DeviceList, `c:` Configuration, `v:` Timezone, `f:` NTP, `z:` Wakeup. Jeder mit Syntax, Beispiel und Beispielantwort aus `docs/maxcube-protocol.md`. **Korrektur 24.11.2026:** `B:/G:/J:/P:/O:/V:/W:` sind **keine** Cube-TCP-Opcodes, sondern gehören zum HTTP-Remote-Proxy der MAX!-Cloud (Einstellung angekündigt) (Abschnitt 6.1 der Protokolldoku); sie werden bewusst nicht als Commands modelliert. Das gilt auch für das `g:`-„More-Data": die operative `g:`-Antwort gehört zur `G:`-Anfrage des Proxys, `OUTGOING_MORE_DATA` ist eine tote Konstante.
 - **Aufwand:** 8 PT
 - **Risiken:** Mehrfach belegte Präfixe (`s:`, `u:`, `v:`, `w:`, `g:`) kontextabhängig; unbekannte Antworten.
 - **Abhängigkeiten:** AP-1.3, vollständige Protokolldoku.
@@ -219,7 +219,7 @@ Bewusste, dokumentierte Abweichungen vom Java-Original:
   3. Backoff ist mit FakeClock testbar; keine Busy-Loops.
 
 ### AP-4.4 – (verworfen) Remote-Proxy-Adapter
-- **Beschreibung:** ~~Fachliche Entsprechung zu `IMaxRemoteProxy`, `RemoteCredentials`, `ActivateProductRequest`, `CheckProductActivationRequest` (`localbackend/.../remoteproxy/*`). Feature-Flag, standardmäßig aus.~~ **Entscheidung 24.11.2026: verworfen.** Die Opcode-Familie ist inzwischen vollständig `CODE-BELEGT` (HTTP-Cloud-Protokoll, Abschnitt 6.1 der Protokolldoku); die MAX!-Cloud-Abschaltung war zum 01.07.2023 angekündigt; laut Nutzerhinweis ist sie abgeschaltet. Eine lokale Integration braucht weder Fernzugriff noch Produktaktivierung noch Zugangsdaten. Der Aufwand von 6 PT entfällt; `Phase-4-Gesamtaufwand` sinkt damit von 30 PT auf 24 PT.
+- **Beschreibung:** ~~Fachliche Entsprechung zu `IMaxRemoteProxy`, `RemoteCredentials`, `ActivateProductRequest`, `CheckProductActivationRequest` (`localbackend/.../remoteproxy/*`). Feature-Flag, standardmäßig aus.~~ **Entscheidung 24.11.2026: verworfen.** Die Opcode-Familie ist inzwischen vollständig `CODE-BELEGT` (HTTP-Cloud-Protokoll, Abschnitt 6.1 der Protokolldoku); die Einstellung der MAX!-Cloud war zum 01.07.2023 angekündigt; ihr Vollzug ist nicht unabhängig bestätigt. Eine lokale Integration braucht weder Fernzugriff noch Produktaktivierung noch Zugangsdaten. Der Aufwand von 6 PT entfällt; `Phase-4-Gesamtaufwand` sinkt damit von 30 PT auf 24 PT.
 - **Aufwand:** 6 PT
 - **Risiken:** Externe Dienste (`http://max.eq-3.de/cube`, `Default.settings:1-9`) nicht mehr erreichbar; Datenschutz.
 - **Abhängigkeiten:** AP-4.1, AP-3.2.
@@ -463,10 +463,8 @@ Hardware-Empfang der UDP-Antwort bleibt `UNBEKANNT`.
 Modellstimmen. Die Umsetzung folgt den bindenden Beschlüssen der Runden 1–4 und dem
 Nutzerauftrag (`docs/gremium.md`, Runde 5). Details der Entscheidungen dort.
 
-**Nutzerergänzung 25.11.2026 (FAKT, vom Nutzer mitgeteilt, nicht extern verifiziert):**
-eQ-3 hat die MAX!-Cloud-Steuerung abgeschaltet und die Cloud-App aus dem Android- und
-iOS-App-Store entfernt. Das stützt den Ausschluss von Fernzugriff, Produktkonto, Proxy und
-App-Update in Beschluss 1; eine lokale App muss ohne Hersteller-Cloud auskommen.
+**Cloud-Status (BELEGT, eQ-3-Pressemitteilung, 01.07.2020):**
+eQ-3 hat 2020 die Einstellung der MAX!-Cloud zum 01.07.2023 angekündigt. Der lokale Betrieb über den Cube bleibt davon unberührt. Die Abschaltung und die Entfernung der offiziellen App aus den Stores sind nicht unabhängig bestätigt. Der Ausschluss von Fernzugriff, Produktkonto, Proxy und App-Update in Beschluss 1 ist eine Designentscheidung und hängt nicht davon ab; eine lokale App muss ohne Hersteller-Cloud auskommen.
 
 | Paket | Umsetzung | Belege |
 | --- | --- | --- |

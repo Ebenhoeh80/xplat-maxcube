@@ -69,7 +69,7 @@ Deliberate, documented deviations from the Java original:
 - `CubeSessionMonitor` does not yet know an `Unreachable` callback and does not automatically couple `LastActivity` to the queue; `onWatchdog` is no longer called from the keepalive threshold onward (exclusivity is `UNKNOWN` according to `docs/maxcube-protocol.md`). The 60 s inclusion monitoring from `max.local.properties:9` is not yet implemented and remains noted as an open task for AP-1.6/AP-3.
 
 ### AP-1.4 – Command catalogue (App → Cube)
-- **Description:** All outgoing opcodes from `IOperationCodes.java:32-59` as typed commands: `u:` URL, `i:` interval, `s:` send/radiogram, `m:` metadata, `n:`/`x:` inclusion, `g:` more-data, `q:` quit, `e:`/`d:` AES, `a:` gateway reset, `r:` radiogram reset, `t:` delete devices, `w:` push-button config, `l:` device list, `c:` configuration, `v:` timezone, `f:` NTP, `z:` wakeup. Each with syntax, example and example response from `docs/maxcube-protocol.md`. **Correction 24.11.2026:** `B:/G:/J:/P:/O:/V:/W:` are **not** cube TCP opcodes but belong to the HTTP remote proxy of the shut-down cloud (section 6.1 of the protocol document); they are deliberately not modelled as commands. The same applies to `g:` "more-data": the operative `g:` response belongs to the proxy's `G:` request, `OUTGOING_MORE_DATA` is a dead constant.
+- **Description:** All outgoing opcodes from `IOperationCodes.java:32-59` as typed commands: `u:` URL, `i:` interval, `s:` send/radiogram, `m:` metadata, `n:`/`x:` inclusion, `g:` more-data, `q:` quit, `e:`/`d:` AES, `a:` gateway reset, `r:` radiogram reset, `t:` delete devices, `w:` push-button config, `l:` device list, `c:` configuration, `v:` timezone, `f:` NTP, `z:` wakeup. Each with syntax, example and example response from `docs/maxcube-protocol.md`. **Correction 24.11.2026:** `B:/G:/J:/P:/O:/V:/W:` are **not** cube TCP opcodes but belong to the HTTP remote proxy of the MAX! cloud (discontinuation announced) (section 6.1 of the protocol document); they are deliberately not modelled as commands. The same applies to `g:` "more-data": the operative `g:` response belongs to the proxy's `G:` request, `OUTGOING_MORE_DATA` is a dead constant.
 - **Effort:** 8 PT
 - **Risks:** Multiply assigned prefixes (`s:`, `u:`, `v:`, `w:`, `g:`) depend on context; unknown responses.
 - **Dependencies:** AP-1.3, complete protocol documentation.
@@ -221,7 +221,7 @@ Deliberate, documented deviations from the Java original:
   3. Backoff is testable with FakeClock; no busy loops.
 
 ### AP-4.4 – (discarded) Remote-proxy adapter
-- **Description:** ~~Functional counterpart to `IMaxRemoteProxy`, `RemoteCredentials`, `ActivateProductRequest`, `CheckProductActivationRequest` (`localbackend/.../remoteproxy/*`). Feature flag, off by default.~~ **Decision 24.11.2026: discarded.** The opcode family is now fully `CODE-EVIDENCED` (HTTP cloud protocol, section 6.1 of the protocol document); the MAX! cloud shutdown was announced for 01.07.2023; the user reports it as shut down. A local integration needs neither remote access nor product activation nor access data. The 6 PT effort is dropped; `Phase-4-Gesamtaufwand` thus falls from 30 PT to 24 PT.
+- **Description:** ~~Functional counterpart to `IMaxRemoteProxy`, `RemoteCredentials`, `ActivateProductRequest`, `CheckProductActivationRequest` (`localbackend/.../remoteproxy/*`). Feature flag, off by default.~~ **Decision 24.11.2026: discarded.** The opcode family is now fully `CODE-EVIDENCED` (HTTP cloud protocol, section 6.1 of the protocol document); the MAX! cloud discontinuation was announced for 01.07.2023; its execution is not independently confirmed. A local integration needs neither remote access nor product activation nor access data. The 6 PT effort is dropped; `Phase-4-Gesamtaufwand` thus falls from 30 PT to 24 PT.
 - **Effort:** 6 PT
 - **Risks:** External services (`http://max.eq-3.de/cube`, `Default.settings:1-9`) no longer reachable; data protection.
 - **Dependencies:** AP-4.1, AP-3.2.
@@ -465,10 +465,8 @@ Hardware receipt of the UDP response remains `UNKNOWN`.
 model votes. Implementation follows the binding decisions of rounds 1–4 and the
 user instruction (`docs/gremium.md`, round 5). Details of the decisions there.
 
-**User addition 25.11.2026 (FACT, reported by the user, not externally verified):**
-eQ-3 has shut down MAX! cloud control and removed the cloud app from the Android and
-iOS app stores. This supports the exclusion of remote access, product account, proxy and
-app update in decision 1; a local app must work without the manufacturer's cloud.
+**Cloud status (EVIDENCED, eQ-3 press release, 01.07.2020):**
+eQ-3 announced in 2020 that the MAX! cloud would be discontinued on 01.07.2023. Local operation via the Cube is not affected. The shutdown and the removal of the official app from the stores are not independently confirmed. The exclusion of remote access, product account, proxy and app update in decision 1 is a design decision and does not depend on this; a local app must work without the manufacturer's cloud.
 
 | Package | Implementation | Evidence |
 | --- | --- | --- |

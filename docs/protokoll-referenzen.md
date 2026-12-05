@@ -38,7 +38,7 @@
 | Q12 | https://github.com/openhab/openhab1-addons/wiki/MAX!Cube-Binding | `UNBEKANNT` | Wiki gelesen, Datum `UNBEKANNT` | Community, gelesen |
 | Q13 | https://insinuator.net/2016/04/discover-the-unknown-analyzing-an-iot-device/ | Blog, `UNBEKANNT` | 2016-04 (`BELEGT`) | Security-RE, sehr wertvoll, aber teils spekulativ |
 | Q14 | https://github.com/ernw/insinuator-snippets/tree/master/maxcube/firmware/parser | `UNBEKANNT` | Repo-Inhalt gelesen, Datum `UNBEKANNT` | RE-Artefakte, gelesen |
-| Q15 | http://www.eq-3.de/produkte/max.html | Herstellerseite (`UNBEKANNT`) | Cloud-Abschaltung 2023-07-01 genannt (`BELEGT`) | offiziell |
+| Q15 | http://www.eq-3.de/produkte/max.html | Herstellerseite (`UNBEKANNT`) | Einstellung der Cloud zum 2023-07-01 angekündigt (`BELEGT`) | offiziell |
 | Q16 | https://azuresearch-usnc.nuget.org/query?q=maxcube&prerelease=true | nuget.org API, öffentlich | Abfrage 2026-11-24 (`BELEGT`) | offizielles Package-Index-Result |
 
 ### Explizit leere Suchen
@@ -106,7 +106,7 @@ freie Protokolldokumentation. Einzige Einschränkung: viele Felder heißen
 `BELEGT`, eingehend: `H: F: L: C: M: N: A: E: D: b: g: j: p: o: v: w: S:`
 `BELEGT`, ausgehend: `u: i: s: m: n: x: g: q: e: d: B: G: J: P: O: V: W: a: r: t: w: l: c: v: f: z:`
 
-> **Einordnung 24.11.2026:** Diese Liste stammt aus Q1 (Bouni) und mischt zwei Protokolle. `B:/G:/J:/P:/O:/V:/W:` samt `b:/g:/j:/p:/o:/v:/w:` gehören laut Hersteller-Bytecode (`decompiled/*/remoteproxy/`, `MaxRemoteProxy.java:67-175`) zum **HTTP-Remote-Proxy** der abgeschalteten Cloud, nicht zum Cube-TCP. `g:` ist doppelt belegt (dort `G:`-Antwort, hier `OUTGOING_MORE_DATA` als tote Konstante). Für die C#-Integration bewusst ausgeschlossen; Siehe `docs/maxcube-protocol.md` Abschnitt 6.1.
+> **Einordnung 24.11.2026:** Diese Liste stammt aus Q1 (Bouni) und mischt zwei Protokolle. `B:/G:/J:/P:/O:/V:/W:` samt `b:/g:/j:/p:/o:/v:/w:` gehören laut Hersteller-Bytecode (`decompiled/*/remoteproxy/`, `MaxRemoteProxy.java:67-175`) zum **HTTP-Remote-Proxy** der MAX!-Cloud (Einstellung angekündigt), nicht zum Cube-TCP. `g:` ist doppelt belegt (dort `G:`-Antwort, hier `OUTGOING_MORE_DATA` als tote Konstante). Für die C#-Integration bewusst ausgeschlossen; Siehe `docs/maxcube-protocol.md` Abschnitt 6.1.
 
 | Kommando | Bedeutung | Beleg |
 |---|---|---|
@@ -177,7 +177,7 @@ Worte à 2 Byte; Bitlayout: 7 Bit Temperatur (×2) + 9 Bit Uhrzeit in
   = Serie, RF-Adresse, Firmware, unbekannt, HTTP-Connection-ID, Duty-Cycle,
   freie Slots, Datum `YYMMDD`, Zeit `HHMM`, State, NTP-Counter.
 - `v:<Base64-Zeitzonen>,<UTC-Sekunden seit 2000-01-01 als HEX>\r\n`; Cube antwortet `A:`.
-- `u:http://...:80` setzt die Portal-URL (obsolet seit Cloud-Abschaltung).
+- `u:http://...:80` setzt die Portal-URL (obsolet mit der angekündigten Einstellung der Cloud).
 - `e:`/`E:` verschlüsseln, `d:`/`D:` entschlüsseln; Antworten sind mit Nullbytes
   gepaddet. **Algorithmus und Zweck in Q1 als `UNBEKANNT` beschrieben.**
 - `a:` Factory Reset; `A:` bestätigt auch `t:`, `z:`, `v:`.
@@ -333,7 +333,7 @@ diesen Key (`BELEGT`, lokale Prüfung). Deshalb:
 - Konkreter AES-CBC-Schlüssel aus RE-Snippet: `BELEGT`.
 - Ableitungsregel / Produktionsgültigkeit: `UNBEKANNT`.
 - UDP-Firmware-Frame (Header, Sequence, CRC, Image-Format): `UNBEKANNT`.
-- Für die App: Firmware-Update **nicht** implementieren; Cloud ist abgeschaltet (Q15). Die TCP-Befehle `e:`/`d:` sind dagegen als `EncryptCommand`/`DecryptCommand` implementiert (`CubeCommands.cs:260-271`) und dienen lokal auch als Idle-Keepalive; **nicht** übernommen ist ihre Verwendung als Cloud-Transport (Korrektur 24.11.2026).
+- Für die App: Firmware-Update **nicht** implementieren; die Einstellung der Cloud ist angekündigt (Q15), ihr Vollzug ist nicht bestätigt. Die TCP-Befehle `e:`/`d:` sind dagegen als `EncryptCommand`/`DecryptCommand` implementiert (`CubeCommands.cs:260-271`) und dienen lokal auch als Idle-Keepalive; **nicht** übernommen ist ihre Verwendung als Cloud-Transport (Korrektur 24.11.2026).
 
 ---
 

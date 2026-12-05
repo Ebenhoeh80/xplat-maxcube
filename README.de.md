@@ -103,7 +103,7 @@ Unter Linux starten Sie stattdessen `bash start.sh`.
 
 ## Was die App bewusst nicht tut
 
-- **Keine Cloud und kein Fernzugriff.** eQ-3 hat 2020 angekündigt, die MAX!-Cloud zum 1. Juli 2023 abzuschalten. Die App arbeitet nur lokal über den Cube und ist davon nicht abhängig.[^1] Fernzugriff, ein Produktkonto, ein Proxy und automatische App-Updates sind deshalb bewusst ausgeschlossen.
+- **Keine Cloud und kein Fernzugriff.** eQ-3 hat 2020 die Einstellung der MAX!-Cloud zum 01.07.2023 angekündigt. Der lokale Betrieb über den Cube bleibt davon unberührt. Die Abschaltung und die Entfernung der offiziellen App aus den Stores sind nicht unabhängig bestätigt.[^1] Fernzugriff, ein Produktkonto, ein Proxy und automatische App-Updates sind bewusst ausgeschlossen.
 - **Keine Firmware-Updates.** Die Firmware-Version des Cubes wird nur schreibgeschützt angezeigt.
 - **Keine Änderungen ohne Bestätigung.** Ohne Ihre ausdrückliche Bestätigung geht nichts an den Cube.
 - **Keine Programmierung von Wandthermostaten.** Ihre Anzeigeeinstellung lässt sich lesen und ändern; ihre Zeitpläne nicht.
@@ -152,4 +152,4 @@ Ich entwickle und pflege dieses Projekt in meiner Freizeit und trage die laufend
 
 **Autor:** Ebenhoeh80 · **Projekt:** <https://github.com/Ebenhoeh80/xplat-maxcube>
 
-[^1]: eQ-3 AG, Pressemitteilung „Vom smarten Heizen zum smarten Wohnen“ (Leer, 1. Juli 2020): <https://www.eq-3.de/presse/detail/vom-smarten-heizen-zum-smarten-wohnen-jetzt-g%C3%BCnstig-von-max-auf-homematic-ip-umsteigen.html>. Dieselbe Ankündigung fasst der deutsche Wikipedia-Artikel „EQ-3“, Abschnitt „Max“, zusammen: <https://de.wikipedia.org/wiki/EQ-3>.
+[^1]: eQ-3 AG, Pressemitteilung „Vom smarten Heizen zum smarten Wohnen“ (Leer, 1. Juli 2020): <https://www.eq-3.de/presse/detail/vom-smarten-heizen-zum-smarten-wohnen-jetzt-g%C3%BCnstig-von-max-auf-homematic-ip-umsteigen.html>.

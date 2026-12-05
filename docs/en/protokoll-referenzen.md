@@ -106,7 +106,7 @@ that is continuously maintained. Only limitation: many fields are named
 `EVIDENCED`, incoming: `H: F: L: C: M: N: A: E: D: b: g: j: p: o: v: w: S:`
 `EVIDENCED`, outgoing: `u: i: s: m: n: x: g: q: e: d: B: G: J: P: O: V: W: a: r: t: w: l: c: v: f: z:`
 
-> **Classification 24.11.2026:** This list comes from Q1 (Bouni) and mixes two protocols. `B:/G:/J:/P:/O:/V:/W:` together with `b:/g:/j:/p:/o:/v:/w:` belong, according to manufacturer bytecode (`decompiled/*/remoteproxy/`, `MaxRemoteProxy.java:67-175`), to the **HTTP remote proxy** of the shut-down cloud, not to cube TCP. `g:` is used twice (there `G:` response, here `OUTGOING_MORE_DATA` as a dead constant). Deliberately excluded from the C# integration; see `docs/maxcube-protocol.md` section 6.1.
+> **Classification 24.11.2026:** This list comes from Q1 (Bouni) and mixes two protocols. `B:/G:/J:/P:/O:/V:/W:` together with `b:/g:/j:/p:/o:/v:/w:` belong, according to manufacturer bytecode (`decompiled/*/remoteproxy/`, `MaxRemoteProxy.java:67-175`), to the **HTTP remote proxy** of the MAX! cloud (discontinuation announced), not to cube TCP. `g:` is used twice (there `G:` response, here `OUTGOING_MORE_DATA` as a dead constant). Deliberately excluded from the C# integration; see `docs/maxcube-protocol.md` section 6.1.
 
 | Command | Meaning | Evidence |
 |---|---|---|
@@ -177,7 +177,7 @@ words of 2 bytes each; bit layout: 7 bits temperature (×2) + 9 bits time in
   = serial, RF address, firmware, unknown, HTTP connection ID, duty cycle,
   free slots, date `YYMMDD`, time `HHMM`, state, NTP counter.
 - `v:<Base64 timezone>,<UTC seconds since 2000-01-01 as HEX>\r\n`; cube replies `A:`.
-- `u:http://...:80` sets the portal URL (obsolete since cloud shutdown).
+- `u:http://...:80` sets the portal URL (obsolete since the announced discontinuation of the cloud).
 - `e:`/`E:` encrypt, `d:`/`D:` decrypt; responses are padded with null bytes.
   **Algorithm and purpose described as `UNKNOWN` in Q1.**
 - `a:` factory reset; `A:` also acknowledges `t:`, `z:`, `v:`.
@@ -333,7 +333,7 @@ this key (`EVIDENCED`, local check). Therefore:
 - Concrete AES-CBC key from RE snippet: `EVIDENCED`.
 - Derivation rule / production validity: `UNKNOWN`.
 - UDP firmware frame (header, sequence, CRC, image format): `UNKNOWN`.
-- For the app: do **not** implement firmware update; cloud is shut down (Q15). The TCP commands `e:`/`d:`, by contrast, are implemented as `EncryptCommand`/`DecryptCommand` (`CubeCommands.cs:260-271`) and also serve locally as idle keep-alive; **not** adopted is their use as cloud transport (correction 24.11.2026).
+- For the app: do **not** implement firmware update; the cloud discontinuation is announced (Q15), its execution is not confirmed. The TCP commands `e:`/`d:`, by contrast, are implemented as `EncryptCommand`/`DecryptCommand` (`CubeCommands.cs:260-271`) and also serve locally as idle keep-alive; **not** adopted is their use as cloud transport (correction 24.11.2026).
 
 ---
 

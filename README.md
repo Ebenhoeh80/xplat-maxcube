@@ -101,7 +101,7 @@ On Linux, run `bash start.sh` instead.
 
 ## What the app deliberately does not do
 
-- **No cloud and no remote access.** eQ-3 announced in 2020 that the MAX! cloud would be shut down on 1 July 2023. The app works only locally through the Cube and does not depend on it.[^1] Remote access, a product account, a proxy and automatic app updates are therefore deliberately out of scope.
+- **No cloud and no remote access.** eQ-3 announced in 2020 that the MAX! cloud would be discontinued on 01.07.2023. Local operation via the Cube is not affected. The shutdown and the removal of the official app from the stores are not independently confirmed.[^1] Remote access, a product account, a proxy and automatic app updates are deliberately out of scope.
 - **No firmware updates.** The Cube's firmware version is shown read-only.
 - **No changes without confirmation.** Nothing is sent to the Cube without your explicit confirmation.
 - **No programming of wall thermostats.** Their display setting can be read and changed; their schedules cannot.
@@ -150,4 +150,4 @@ I develop and maintain this project in my spare time and pay the running costs m
 
 **Author:** Ebenhoeh80 · **Project:** <https://github.com/Ebenhoeh80/xplat-maxcube>
 
-[^1]: eQ-3 AG, press release "Vom smarten Heizen zum smarten Wohnen" (Leer, 1 July 2020): <https://www.eq-3.de/presse/detail/vom-smarten-heizen-zum-smarten-wohnen-jetzt-g%C3%BCnstig-von-max-auf-homematic-ip-umsteigen.html>. The same announcement is summarised in the German Wikipedia article "EQ-3", section "Max": <https://de.wikipedia.org/wiki/EQ-3>.
+[^1]: eQ-3 press release, 01.07.2020 (Leer): "Vom smarten Heizen zum smarten Wohnen", <https://www.eq-3.de/presse/detail/vom-smarten-heizen-zum-smarten-wohnen-jetzt-g%C3%BCnstig-von-max-auf-homematic-ip-umsteigen.html>
