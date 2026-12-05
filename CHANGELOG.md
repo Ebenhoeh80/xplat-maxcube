@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- App icon: thermostat dial with a flame. The SVG source lives in `assets/icon/`, with PNG exports from 16 to 256 px and a multi-size Windows `.ico`. The icon is used for the window, the taskbar and the Windows executable. No functional change.
 - Single-device setpoint: `SetDeviceTemperatureAsync` sends one heating thermostat a frame with flag 00 (no room flag), the manual mode bit and the temperature in byte 10. Room commands are unchanged. Evidence: `BEOBACHTUNG` from a live test on 2026-12-04/05 (sample of 2, no neighbour change observed); confidence medium, not repeated on hardware.
 
 ### Changed
