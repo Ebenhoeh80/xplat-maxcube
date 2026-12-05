@@ -334,9 +334,9 @@ bring your own ideas to
 
 ## Verification status
 
-Build **0 warnings / 0 errors** and **596/596** hardware-free tests green as of
-**1.0.0** (`CHANGELOG.md`): Domain 67, Application 104, Protocol 205, Infrastructure
-77, UI 143 (SDK 10.0.404). The 1.0.0 desktop build was checked as a fresh
+Build **0 warnings / 0 errors** and **607/607** hardware-free tests green on the current
+`main` (version **1.0.0**, `CHANGELOG.md`): Domain 67, Application 110, Protocol 205,
+Infrastructure 78, UI 147 (SDK 10.0.404). The 1.0.0 desktop build was checked as a fresh
 self-contained publish. Earlier checks per release (`dotnet format --verify-no-changes`,
 the NuGet vulnerability audit, YAML parsing of both workflows and `--selfcheck`) are
 recorded in the CHANGELOG. No hardware write test

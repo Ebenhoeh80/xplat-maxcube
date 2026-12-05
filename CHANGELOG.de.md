@@ -13,10 +13,13 @@ Das Format orientiert sich am [Keep a Changelog](https://keepachangelog.com/de/1
 - Release-Workflow: optionale Code-Signierung der Windows-exe über SignPath. Sie läuft nur, wenn die Repository-Variablen `SIGNPATH_ORGANIZATION_ID`, `SIGNPATH_PROJECT_SLUG`, `SIGNPATH_POLICY_SLUG` und das Secret `SIGNPATH_API_TOKEN` gesetzt sind. Ohne sie bleiben die Pakete wie bisher unsigniert. Der Workflow prüft die Signatur der exe nach dem Signieren und schlägt fehl, wenn sie nicht gültig ist.
 - Release-Archive erhalten eine Build-Attestation (Build Provenance) in GitHub; Prüfung mit `gh attestation verify`.
 - README (EN/DE) und Betriebsdoku: Smart App Control (SAC) und Prüfung der Downloads (SHA-256, Attestation) sowie ein Abschnitt „Richtlinie zur Code-Signatur“. Die Code-Signatur ist **geplant, noch nicht aktiv**: Aktuelle Releases sind unsigniert, und SAC kann sie blockieren.
+- `start.cmd` gibt vor dem Build die Version aus `Directory.Build.props` und die kurze Commit-Kennung aus. Liegt der Checkout hinter `origin/main`, erscheint eine Warnung; der Start läuft weiter.
+- Tests: `VersionConsistencyTests` prüft die aktuellen Versionsangaben in README, RUNBOOK und DEVELOPMENT (EN/DE) gegen `Directory.Build.props`. Ein Negativtest belegt, dass eine veraltete Angabe gemeldet wird.
 
 ### Dokumentation
 
 - Dokumentation: README auf 1.0.0 nachgezogen, Datenschutz-Bereinigung der Doku (Funkadressen, Seriennummer und Raumnamen durch Platzhalter ersetzt).
+- Dokumentation: aktuelle Versionsangaben in `docs/en/RUNBOOK.md` und in beiden DATABASE-Dateien korrigiert (0.8.3 → 1.0.0; der DATABASE-Wert ist als Beispiel gekennzeichnet). Release-Checkliste in beiden DEVELOPMENT-Dateien ergänzt.
 - Dokumentation: Smart App Control. Die README behauptet nicht mehr, dass SAC nur mit einer Neuinstallation wieder eingeschaltet werden kann. Laut Microsoft-FAQ und dem Known-Issue-Hinweis zu KB5127648 lässt es sich auf unterstützten Geräten mit aktuellen Updates ohne Neuinstallation wieder einschalten. Ausschlussgründe (verwaltete Geräte, S-Modus, Diagnosedaten) und Quellen stehen in README.md und README.de.md.
 - Sprachregel für die Dokumentation: Englisch ist primär, Deutsch ist das vollständige Gegenstück, gemäß der globalen Vorgabe. `docs/INDEX.md` und `docs/en/INDEX.md` legen nun fest, welche Datei welche Fassung ist. Der Inhalt der Dokumente hat sich nicht geändert.
 

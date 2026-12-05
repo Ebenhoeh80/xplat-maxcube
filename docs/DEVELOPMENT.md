@@ -174,7 +174,15 @@ Neue Reiter folgen dem Muster `MainWindowViewModel.<Bereich>.cs` + `Strings`-Key
 
 Version kommt **nur** aus `Directory.Build.props:3-5`; `AppVersionProvider` liest das Assembly-Attribut (`AppVersionProvider.cs:13-24`). Fenstertitel und Status zeigen die Version; der Cache speichert `app.version` und `schema.version` zusätzlich (`SqliteStateStore.cs:31-37,108-115`).
 
-Bei Änderungen: Version automatisch erhöhen. Aktuell `1.0.0`; `schema.version` ist `2` (Batterie-Flag seit 0.9.0) und steigt bei jeder Schemaänderung.
+Bei Änderungen: Version automatisch erhöhen. Aktuell `1.0.0`; `schema.version` ist `2` und steigt bei jeder Schemaänderung.
+
+Das Batterie-Flag kam mit Schema 2 in Version 0.9.0.
+
+**Release-Checkliste:**
+
+1. Version nur in `Directory.Build.props` setzen (einzige Quelle).
+2. Aktuelle Versionsangaben nachziehen (Zeilen mit „Stand“, „Aktuell“, „Erwartet“ in README, RUNBOOK und DEVELOPMENT). `VersionConsistencyTests` muss grün sein.
+3. `CHANGELOG.md` und `CHANGELOG.de.md`: Abschnitt „Unreleased“ in die neue Version überführen.
 
 CI: Push/PR auf `main`/`master`/`develop` oder manuell; Matrix `ubuntu-latest` + `windows-latest`; Restore/Build/Test/Selbsttest, danach Publish `linux-x64`/`win-x64` mit Selbsttest und Artefakt-Upload (`ci.yml:3-69`). Der Release-Workflow erzeugt zusätzlich `SHA256SUMS.txt` für die beiden ZIPs (`release.yml:91-105,134`). Die Artefakte sind weiterhin **unsigniert**; eine Signatur bleibt Verbesserungsvorschlag (`ARCHITECTURE.md` §9).
 

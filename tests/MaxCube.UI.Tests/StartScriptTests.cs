@@ -28,4 +28,18 @@ public class StartScriptTests
         script.Should().NotContain("MaxCube.UI.Desktop.dll");
         script.Should().Contain("\"!APP!\" %*");
     }
+
+    [Fact]
+    public void Start_script_shows_the_version_source_and_warns_without_blocking_when_behind_origin_main()
+    {
+        var script = File.ReadAllText(Path.Combine(RepositoryRoot(), "start.cmd"));
+
+        script.Should().Contain("findstr /c:\"<Version>\" Directory.Build.props");
+        script.Should().Contain("git rev-list --count HEAD..origin/main");
+
+        var warningLine = script.Split('\n').Single(line => line.Contains("hinter origin/main"));
+        warningLine.Should().Contain("Checkout liegt hinter origin/main. Bitte git pull ausfuehren.");
+        warningLine.Should().NotContain("goto");
+        warningLine.Should().NotContain("exit");
+    }
 }

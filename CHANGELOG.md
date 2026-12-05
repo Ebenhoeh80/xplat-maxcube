@@ -14,10 +14,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Release workflow: optional code signing of the Windows executable through SignPath. It runs only when the repository variables `SIGNPATH_ORGANIZATION_ID`, `SIGNPATH_PROJECT_SLUG`, `SIGNPATH_POLICY_SLUG` and the secret `SIGNPATH_API_TOKEN` are set. Without them, the packages stay unsigned as before. The workflow checks the executable's signature after signing and fails if it is not valid.
 - Release archives get a GitHub build provenance attestation; verify with `gh attestation verify`.
 - README (EN/DE) and operations docs: Smart App Control (SAC) and how to check downloads (SHA-256, attestation), plus a "Code signing policy" section. Code signing is **planned, not active**: current releases are unsigned, and SAC can block them.
+- `start.cmd` prints the version from `Directory.Build.props` and the short commit before it builds. If the checkout is behind `origin/main`, it prints a warning and keeps starting.
+- Tests: `VersionConsistencyTests` checks the current version references in README, RUNBOOK and DEVELOPMENT (EN/DE) against `Directory.Build.props`. A negative test proves that a stale reference is reported.
 
 ### Documentation
 
 - Documentation: README brought up to 1.0.0; privacy cleanup of the documentation (RF addresses, serial numbers and room names replaced with placeholders).
+- Documentation: current version references in `docs/en/RUNBOOK.md` and in both DATABASE files corrected (0.8.3 → 1.0.0; the DATABASE value is marked as an example). Release checklist added to both DEVELOPMENT files.
 - Documentation: Smart App Control. The README no longer claims that SAC can only be turned on again with a reinstall. Per Microsoft's FAQ and the KB5127648 known-issue note, supported devices with current updates can turn it on again without one. Exclusions (managed devices, S mode, diagnostic data) and sources are in README.md and README.de.md.
 - Documentation language rule: English is primary and German is the complete counterpart, as set by the global policy. `docs/INDEX.md` and `docs/en/INDEX.md` now state which file is which version. No document content changed.
 
