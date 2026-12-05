@@ -1,5 +1,6 @@
 using System.Text;
 using FluentAssertions;
+using MaxCube.Domain.Enums;
 using MaxCube.Protocol.Handshake;
 using MaxCube.Protocol.State;
 using Xunit;
@@ -117,5 +118,27 @@ public class CubeStateAssemblerRobustnessTests
 
         cube.Rooms.Should().ContainSingle()
             .Which.SetPointTemperature.Value.Should().Be(21.0);
+    }
+
+    [Theory]
+    [InlineData(0x10)] // gültig, aber ohne Initialized-Bit
+    [InlineData(0x00)] // Bits 0000: alle Verbindungsbits gelöscht
+    public async Task A_device_without_the_initialized_bit_is_link_lost_and_keeps_the_last_room_values(int information)
+    {
+        // Die Live-Messung zeigte ohne Initialized-Bit "Automatik 0 °C". Der Raum behält den
+        // letzten gültigen Wert, und das Gerät trägt den eigenen Status LinkLost.
+        var metadata = Metadata(0x1D2A3C, (1, 0x0A0B0C, "Thermostat"));
+        var raw = await Receive(
+            metadata,
+            Block(0x0A0B0C, 0x12, 1, 0, 45, 0, 0, 0, 0, 0)); // Permanent 22,5 °C
+
+        var cube = CubeStateAssembler.Assemble(Hello(), raw);
+        CubeStateAssembler.ApplyDeviceStates(
+            cube, Convert.ToBase64String(Block(0x0A0B0C, (byte)information, 0, 0, 0, 0, 0, 0, 0, 0)));
+
+        cube.Devices.Should().ContainSingle().Which.StateInfo.Should().Be(DeviceStateInfo.LinkLost);
+        var room = cube.Rooms.Should().ContainSingle().Subject;
+        room.SetPointTemperature.Value.Should().Be(22.5);
+        room.ControlMode.Should().Be(RoomControlMode.Permanently);
     }
 }

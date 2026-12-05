@@ -617,3 +617,11 @@ squash `24eac2dd918d2443a0022f605e9d884d37a6f713` (seven checks green); the anno
 `SHA256SUMS.txt` (`sha256sum -c` green). Both downloaded packages ran with
 `SELFCHECK OK … 0.8.3 … SQLite ok` (Windows 10.0.26300, Debian GNU/Linux 13; exit code 0 each).
 No hardware access, no `nmap` and no write test were performed in this step either.
+
+## 19. Findings 2026-12-04/05: single-device setpoint and connection loss
+
+- **Room command affects neighbouring rooms (OBSERVATION):** Room commands (flag 04 with the master address) changed neighbouring rooms several times.
+- **Single-device setpoint (OBSERVATION, confidence medium):** Frame 0x40 with flag 00, manual mode bit (bit 6) and temperature in byte 10 set the target value; no neighbour change in 2 commands. Sample size 2, not repeated. Implementation: SetDeviceSetPointCommand (src/MaxCube.Protocol/Commands/RoomCommands.cs).
+- **Connection loss (OBSERVATION):** In rare cases all devices lose the Initialized bit (bit 1) in the L: block at the same time. The app shows such devices as "Connection lost" (DeviceStateInfo.LinkLost, src/MaxCube.Protocol/State/CubeStateAssembler.cs). Cause unknown.
+- **Session duration (CODE):** The app keeps the TCP session open between polls. Not changed in this step, see open points.
+- **Open:** byte 9 (room ID) stays 0 in the single-device command, as in the tested frame; hardware repetition; cause of the connection loss; releasing the session after each poll.

@@ -28,6 +28,22 @@ public sealed class SetRoomPermanentModeCommand : SendRadiogramCommand
 }
 
 /// <summary>
+/// Einzelgerät-Sollwert: Frame 0x40 mit Flag 00 (ohne Raum-Flag 04), Zieladresse in Byte 6..8,
+/// Modus Manuell (Bit 6) und Temperatur in Byte 10. Der Befehl wirkt nur auf das adressierte
+/// Gerät; Raumbefehle wirken auf die Nachbarräume (BEOBACHTUNG, Live 04./05.12.2026, Stichprobe 2).
+/// Byte 9 (Raum-ID) bleibt 0 wie im getesteten Frame. Ohne Hardware-Wiederholung: Konfidenz mittel.
+/// </summary>
+public sealed class SetDeviceSetPointCommand : SendRadiogramCommand
+{
+    public SetDeviceSetPointCommand(RadioAddress device, Temperature temperature)
+        : base(RadiogramBuilder.ForDevice(FrameTypes.ControlMode, device)
+            .WriteControlMode(10, 6, RoomControlMode.Permanently)
+            .WriteTemperature(10, 0, temperature)
+            .ToBytes())
+    { }
+}
+
+/// <summary>
 /// SetRoomTemporaryMode.java:45-48 – Frame 0x40, Modus 2, Temperatur und Enddatum.
 /// Die ungewöhnlichen Bitpositionen (Monat in 11/4 und 12/7, Tag 11/0, Jahr 12/0, Zeit 13/0)
 /// sind absichtlich Java-getreu; RadiogramSpecification.createBitSet() überschreibt sich

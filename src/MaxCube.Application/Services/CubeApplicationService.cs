@@ -28,7 +28,11 @@ public sealed partial class CubeApplicationService : IAsyncDisposable
     /// <summary>Wartezeit, nach der ein Raum-Befehl gegen den gelesenen Cube-Zustand geprüft wird.</summary>
     public static readonly TimeSpan WriteVerificationDelay = TimeSpan.FromSeconds(300);
 
+    /// <summary>Ab so vielen gleichzeitig neu verlorenen Geräteverbindungen wird ein Massenereignis gemeldet.</summary>
+    public const int LinkLossEventThreshold = 3;
+
     private readonly Dictionary<int, PendingRoomWrite> _pendingRoomWrites = new();
+    private readonly HashSet<RadioAddress> _linkLost = [];
 
     private sealed record PendingRoomWrite(int RoomId, Temperature? SetPoint, RoomControlMode? Mode, DateTimeOffset DueAt);
 
@@ -143,6 +147,15 @@ public sealed partial class CubeApplicationService : IAsyncDisposable
         LastReadAt = _clock.Now;
         HoldBatteryWarnings(refreshed);
         VerifyDueRoomWrites(refreshed);
+        var newlyLost = TrackLinkLoss(refreshed);
+        if (newlyLost >= LinkLossEventThreshold)
+        {
+            RaiseWarning(
+                "WarnLinkLossEvent",
+                $"{newlyLost} Geräte haben gleichzeitig die Verbindung zum Cube verloren. Der Cube wurde nicht verändert; bitte prüfen.",
+                newlyLost.ToString());
+        }
+
         try
         {
             await PersistAsync(CancellationToken.None).ConfigureAwait(false);
@@ -159,6 +172,25 @@ public sealed partial class CubeApplicationService : IAsyncDisposable
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
             RaiseWarning("WarnStateListenerFailed", "Live-Zustand konnte nicht gemeldet werden.");
+        }
+    }
+
+    /// <summary>
+    /// Merkt sich die Geräte ohne Verbindung und liefert, wie viele seit dem letzten Abruf neu
+    /// hinzugekommen sind. Ein Zurücksetzen oder Neuverbinden erfolgt dabei nicht.
+    /// </summary>
+    private int TrackLinkLoss(Cube cube)
+    {
+        var lost = cube.Devices
+            .Where(device => device.StateInfo == DeviceStateInfo.LinkLost)
+            .Select(device => device.RadioAddress)
+            .ToHashSet();
+        lock (_linkLost)
+        {
+            var newlyLost = lost.Count(address => !_linkLost.Contains(address));
+            _linkLost.Clear();
+            _linkLost.UnionWith(lost);
+            return newlyLost;
         }
     }
 
@@ -365,6 +397,7 @@ public sealed partial class CubeApplicationService : IAsyncDisposable
         {
             var cube = await _gateway.ConnectAsync(endpoint, active).ConfigureAwait(false);
             _current = cube;
+            TrackLinkLoss(cube);
             HoldBatteryWarnings(cube);
             LastReadAt = _clock.Now;
             LastConnectedAt = _clock.Now;
@@ -499,6 +532,47 @@ public sealed partial class CubeApplicationService : IAsyncDisposable
                 _current.SetRoomTemperature(roomId, setPoint);
             }, $"Temperatur {roomId}={setPoint.Value:F1} (Permanently)", active).ConfigureAwait(false);
             RecordRoomWrite(roomId, setPoint, RoomControlMode.Permanently);
+        }
+        finally
+        {
+            lease.Dispose();
+        }
+    }
+
+    /// <summary>
+    /// Sollwert eines einzelnen Heizkörperthermostats. Anders als der Raumbefehl wirkt er nur auf
+    /// dieses Gerät. Der Raum im Cache bleibt unverändert, bis der nächste l:-Refresh ihn meldet.
+    /// </summary>
+    public async Task SetDeviceTemperatureAsync(
+        RadioAddress address, Temperature setPoint, CancellationToken cancellationToken = default)
+    {
+        RequireOnline();
+        RequireRadioCapacity();
+        var device = _current?.GetDevice(address)
+            ?? throw new DomainValidationException(
+                DomainValidationCodes.InvalidDeviceRadioAddress, $"Device {address} does not exist.");
+        if (device.DeviceType is not (DeviceType.HeatingThermostat or DeviceType.HeatingThermostatPlus))
+        {
+            throw new DomainValidationException(
+                DomainValidationCodes.Validation, "Only heating thermostats accept a setpoint.");
+        }
+
+        setPoint = Quantize(setPoint);
+        var lease = await _gate.EnterAsync(cancellationToken).ConfigureAwait(false);
+        var active = lease.Token;
+        try
+        {
+            await _gateway.SetDeviceTemperatureAsync(address, setPoint, active).ConfigureAwait(false);
+            try
+            {
+                await _store.AppendAuditAsync(
+                        $"Einzelgerät-Sollwert {setPoint.Value:F1} °C (Manuell)", AuditSource.User, active)
+                    .ConfigureAwait(false);
+            }
+            catch (Exception exception) when (exception is not OperationCanceledException)
+            {
+                RaiseWarning("WarnAuditNotUpdated", "Gesendet, aber Audit nicht aktualisiert.");
+            }
         }
         finally
         {

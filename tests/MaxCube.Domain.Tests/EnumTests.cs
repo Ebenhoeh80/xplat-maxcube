@@ -40,7 +40,7 @@ public class EnumTests
     {
         Enum.GetNames<RoomControlMode>().Should().Equal("Auto", "Permanently", "Temporary", "NotAvailable");
         Enum.GetNames<RoomTemperatureMode>().Should().Equal("Eco", "Comfort", "Normal", "NotAvailable");
-        Enum.GetNames<DeviceStateInfo>().Should().Equal("Valid", "NotInitialized", "OutOfDate");
+        Enum.GetNames<DeviceStateInfo>().Should().Equal("Valid", "NotInitialized", "OutOfDate", "LinkLost");
         Enum.GetNames<RadioState>().Should().Equal(
             "Ok", "Error", "ControlFailed", "ConfigFailed", "AssignFailed", "DeleteFailed");
         Enum.GetNames<PushButtonKeyMode>().Should().Equal(

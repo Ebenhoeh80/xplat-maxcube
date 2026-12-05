@@ -47,6 +47,10 @@ public interface ICubeGateway
         DateTimeOffset? until,
         CancellationToken cancellationToken = default);
 
+    /// <summary>Sollwert eines einzelnen Heizkörperthermostats; wirkt nicht auf andere Räume.</summary>
+    Task SetDeviceTemperatureAsync(
+        RadioAddress device, Temperature setPoint, CancellationToken cancellationToken = default);
+
     /// <summary>Sendet die ein oder zwei 0x10-Telegramme eines Tagesprofils.</summary>
     Task SetWeekDayProfileAsync(
         int roomId, RadioAddress master, DayProfile profile, CancellationToken cancellationToken = default);

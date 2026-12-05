@@ -953,6 +953,10 @@ public class ViewModelTests
             return CubeToReturn ?? throw new InvalidOperationException("No cube configured.");
         }
 
+        public Task SetDeviceTemperatureAsync(
+            RadioAddress device, Temperature setPoint, CancellationToken cancellationToken = default)
+            => Task.CompletedTask;
+
         public Task SetRoomTemperatureAsync(
             int roomId, RadioAddress master, Temperature setPoint, CancellationToken cancellationToken = default)
         {

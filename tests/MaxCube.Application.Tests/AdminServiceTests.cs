@@ -835,6 +835,10 @@ public class AdminServiceTests
             return Task.FromResult(CubeToReturn!);
         }
 
+        public Task SetDeviceTemperatureAsync(
+            RadioAddress device, Temperature setPoint, CancellationToken cancellationToken = default)
+            => Task.CompletedTask;
+
         public Task SetRoomTemperatureAsync(
             int roomId, RadioAddress master, Temperature setPoint, CancellationToken cancellationToken = default)
         {

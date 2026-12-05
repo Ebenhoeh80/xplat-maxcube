@@ -61,6 +61,7 @@ public static class EnumLabels
         DeviceStateInfo.Valid => "StateValid",
         DeviceStateInfo.NotInitialized => "StateNotInitialized",
         DeviceStateInfo.OutOfDate => "StateOutOfDate",
+        DeviceStateInfo.LinkLost => "StateLinkLost",
         _ => "StateNotInitialized",
     };
 

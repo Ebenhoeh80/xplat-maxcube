@@ -620,3 +620,11 @@ Squash `24eac2dd918d2443a0022f605e9d884d37a6f713` gemergt (sieben Checks grün);
 `SHA256SUMS.txt` überein (`sha256sum -c` grün). Beide heruntergeladenen Pakete liefen mit
 `SELFCHECK OK … 0.8.3 … SQLite ok` (Windows 10.0.26300, Debian GNU/Linux 13; Exitcode 0 je).
 Auch in diesem Schritt erfolgte kein Hardwarezugriff, kein `nmap` und kein Schreibtest.
+
+## 19. Befunde 04./05.12.2026: Einzelgerät-Sollwert und Verbindungsverlust
+
+- **Raumbefehl wirkt auf Nachbarräume (BEOBACHTUNG):** Raumbefehle (Flag 04 mit Master-Adresse) haben mehrfach Nachbarräume verändert.
+- **Einzelgerät-Sollwert (BEOBACHTUNG, Konfidenz mittel):** Frame 0x40 mit Flag 00, Modusbit Manuell (Bit 6) und Temperatur in Byte 10 hat den Zielwert übernommen; in 2 Befehlen keine Nachbaränderung. Stichprobe 2, nicht wiederholt. Umsetzung: SetDeviceSetPointCommand (src/MaxCube.Protocol/Commands/RoomCommands.cs).
+- **Verbindungsverlust (BEOBACHTUNG):** In seltenen Fällen verlieren alle Geräte gleichzeitig das Initialized-Bit (Bit 1) im L:-Block. Die App zeigt solche Geräte als „Verbindung verloren“ (DeviceStateInfo.LinkLost, src/MaxCube.Protocol/State/CubeStateAssembler.cs). Ursache unbekannt.
+- **Sitzungsdauer (CODE):** Die App hält die TCP-Sitzung zwischen den Abrufen offen. Keine Änderung in diesem Schritt, siehe offene Punkte.
+- **Offen:** Byte 9 (Raum-ID) bleibt beim Einzelgerätebefehl 0, wie im getesteten Frame; Wiederholung auf der Hardware; Ursache des Verbindungsverlusts; Freigabe der Sitzung nach jedem Abruf.

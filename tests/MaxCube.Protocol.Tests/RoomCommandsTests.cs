@@ -34,6 +34,26 @@ public class RoomCommandsTests
     }
 
     [Fact]
+    public void Single_device_setpoint_uses_flag_zero_and_the_manual_mode_bit()
+    {
+        var command = new SetDeviceSetPointCommand(Master, new Temperature(21.0));
+
+        // Flag 00 (kein Raum-Flag), Adresse 1d2a3c in 6..8, Byte 9 = 0, Byte 10 = 0x40 (Manuell) | 0x2A (21,0 °C * 2)
+        command.WireLine.Should().Be(Wire("0000400000001d2a3c006a000000000000"));
+    }
+
+    [Fact]
+    public void Single_device_setpoint_carries_no_room_id_and_encodes_half_degrees()
+    {
+        var command = new SetDeviceSetPointCommand(Master, new Temperature(19.5));
+
+        var bytes = Convert.FromBase64String(command.WireLine[2..]);
+        bytes[1].Should().Be(0x00);
+        bytes[9].Should().Be(0x00);
+        bytes[10].Should().Be(0x67); // 0x40 Manuell | 39 (19,5 °C * 2)
+    }
+
+    [Fact]
     public void Temporary_mode_uses_the_java_date_bit_positions()
     {
         var command = new SetRoomTemporaryModeCommand(

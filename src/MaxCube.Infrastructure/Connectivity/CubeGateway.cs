@@ -131,6 +131,10 @@ public sealed partial class CubeGateway : ICubeGateway, ICubeAdminGateway, IAsyn
         int roomId, RadioAddress master, Temperature setPoint, CancellationToken cancellationToken = default)
         => await SendAsync(new SetRoomPermanentModeCommand(master, roomId, setPoint), cancellationToken).ConfigureAwait(false);
 
+    public async Task SetDeviceTemperatureAsync(
+        RadioAddress device, Temperature setPoint, CancellationToken cancellationToken = default)
+        => await SendAsync(new SetDeviceSetPointCommand(device, setPoint), cancellationToken).ConfigureAwait(false);
+
     public async Task SetRoomControlModeAsync(
         int roomId,
         RadioAddress master,
