@@ -146,7 +146,15 @@ Ideas and feedback are welcome in [Discussions → Ideas](https://github.com/Ebe
 
 The app is released under the [MIT License](LICENSE). The decompiled and extracted artefacts of the eQ-3 MAX! Local Application are not part of this repository and remain under their original licence terms.
 
-I develop and maintain this project in my spare time and pay the running costs myself. Sponsoring is voluntary and does not buy support, features or response times: [GitHub Sponsors](https://github.com/sponsors/Ebenhoeh80) · [PayPal](https://www.paypal.com/pool/9p84qTHCFr?sr=wccr) · [Buy Me a Coffee](https://buymeacoffee.com/daneben)
+## Support
+
+I develop and maintain this project in my spare time and pay the running costs myself: my time, electricity, tools and IT equipment.
+
+Sponsoring is voluntary and does not buy support, features or response times. Every contribution, however small, helps. Thank you!
+
+- [GitHub Sponsors](https://github.com/sponsors/Ebenhoeh80)
+- [PayPal](https://www.paypal.com/pool/9p84qTHCFr?sr=wccr)
+- [Buy Me a Coffee](https://buymeacoffee.com/daneben)
 
 **Author:** Ebenhoeh80 · **Project:** <https://github.com/Ebenhoeh80/xplat-maxcube>
 
