@@ -2,6 +2,10 @@
 
 # xplat-maxcube
 
+<p align="center">
+  <img src="assets/icon/png/app-icon-128.png" alt="App-Icon von xplat-maxcube" width="96" height="96">
+</p>
+
 [![Sponsor auf GitHub](https://img.shields.io/badge/%E2%9D%A4%20Sponsor%20auf%20GitHub-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Ebenhoeh80)
 [![Über PayPal spenden](https://img.shields.io/badge/%E2%9D%A4%20Über%20PayPal%20spenden-00457C.svg?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/pool/9p84qTHCFr?sr=wccr)
 [![Buy Me a Coffee](https://img.shields.io/badge/%E2%98%95%20Buy%20me%20a%20coffee-FFDD00.svg?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/daneben)
@@ -11,6 +15,7 @@
 
 [![CI](https://github.com/Ebenhoeh80/xplat-maxcube/actions/workflows/ci.yml/badge.svg)](https://github.com/Ebenhoeh80/xplat-maxcube/actions/workflows/ci.yml)
 [![Release](https://github.com/Ebenhoeh80/xplat-maxcube/actions/workflows/release.yml/badge.svg)](https://github.com/Ebenhoeh80/xplat-maxcube/actions/workflows/release.yml)
+[![GitHub Release](https://img.shields.io/github/v/release/Ebenhoeh80/xplat-maxcube)](https://github.com/Ebenhoeh80/xplat-maxcube/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 [English](README.md) · [Deutsch](README.de.md)
@@ -25,6 +30,7 @@ Version **1.0.0** (`Directory.Build.props:3`), veröffentlicht am **05.12.2026**
 
 ## Inhalt
 
+- [Funktionsweise](#funktionsweise)
 - [Funktionen](#funktionen)
 - [Voraussetzungen](#voraussetzungen)
 - [Installation](#installation)
@@ -35,7 +41,7 @@ Version **1.0.0** (`Directory.Build.props:3`), veröffentlicht am **05.12.2026**
 - [Screenshots](#screenshots)
 - [Entwicklung](#entwicklung)
 - [Architektur](#architektur)
-- [Grenzen und bewusste Ausschlüsse](#grenzen-und-bewusste-ausschüsse)
+- [Grenzen und bewusste Ausschlüsse](#grenzen-und-bewusste-ausschlüsse)
 - [Roadmap und Ideen](#roadmap-und-ideen)
 - [Datenschutz und Sicherheit](#datenschutz-und-sicherheit)
 - [Verifikationsstand](#verifikationsstand)
@@ -43,6 +49,16 @@ Version **1.0.0** (`Directory.Build.props:3`), veröffentlicht am **05.12.2026**
 - [Projekt unterstützen](#projekt-unterstützen)
 - [Richtlinie zur Code-Signatur](#richtlinie-zur-code-signatur)
 - [Mitmachen und Lizenz](#mitmachen-und-lizenz)
+
+## Funktionsweise
+
+1. Die App verbindet sich über **lokales TCP, Port `62910`** mit dem Cube. `Cube suchen` sendet einen **UDP-Discovery-Broadcast nur auf Klick** (lokaler Port `23272`) – niemals beim Start.
+2. Räume, Geräte, Zeitpläne und Konfiguration werden **aus dem Cube gelesen**. Der lokale SQLite-Cache dient der Anzeige offline und als Audit-Log; er überschreibt den Cube nie.
+3. Jeder Bereich zeigt seine Datenherkunft: *nicht vom Cube gelesen*, *Cache von …*, *live …*, *veraltet* oder *fehlgeschlagen* – immer mit Symbol **und** lokalisiertem Text, nie nur mit Farbe. Der Cube-Reiter liest bei bestehender Verbindung automatisch (`src/MaxCube.UI/ViewModels/MainWindowViewModel.cs:567`).
+4. Schreiben braucht eine ausdrückliche Bestätigung **und** eine tatsächlich gelesene Ausgangsbasis. Platzhalter ohne Lesevorgang, veraltete Daten und Offline-Zustand sperren Schreibbefehle; Cache-Werte sind nur offline schreibbar, nie bei bestehender Verbindung (`src/MaxCube.UI/ViewModels/MainWindowViewModel.cs:1074-1106,1210-1225`).
+5. Eine dauerhafte Statusleiste zeigt Verbindung, Host/Port, Datenherkunft, letzte Aktion mit Uhrzeit und Protokollstatus. Diagnose ist opt-in und bleibt lokal; Viewer und ZIP-Export liegen im Reiter **Status**.
+
+**Wichtig:** Der Cube akzeptiert nur **eine Client-Verbindung gleichzeitig**. Die MAX!-Smartphone-App und andere Integrationen vor dem Verbinden schließen, sonst scheitert die Verbindung.
 
 ## Funktionen
 
@@ -118,7 +134,7 @@ diese Quellen prüfen: Microsoft Support, *Smart App Control Frequently Asked Qu
   ```
 
 - Die von GitHub Actions erzeugte Build-Attestation prüfen (benötigt die
-  [GitHub CLI](https://cli.github.com/); ab dem ersten Release mit Attestation):
+  [GitHub CLI](https://cli.github.com/); Attestationen entstehen ab **v1.0.1**, Archive von `v1.0.0` haben keine):
 
   ```bash
   gh attestation verify xplat-maxcube-<version>-win-x64.zip --repo Ebenhoeh80/xplat-maxcube
@@ -283,7 +299,7 @@ Geplant und in Betrachtung – **reagiere auf das, was dir wichtig ist**, und br
 
 ## Verifikationsstand
 
-Build **0 Warnungen / 0 Fehler** und **564/564** hardwarefreie Tests grün unter Windows 10 und Debian 13 (WSL2) - Domain 64, Application 92, Protocol 200, Infrastructure 72, UI 136. `dotnet format --verify-no-changes`, die NuGet-Schwachstellenprüfung und das YAML-Parsing beider Workflows sind grün; `--selfcheck` meldet `OK` mit 0.8.3 auf beiden Systemen und in beiden selbstständigen Publish-Paketen. Für Wake-up wurde kein Hardware-Schreibtest hinzugefügt (`docs/HARDWARE-VERIFY.md` §30); der UDP-Race aus dem Nutzerprotokoll vom 27.11.2026 ist hardwarefrei behoben (`docs/HARDWARE-VERIFY.md` §32). Die UDP-Timeouts aus dem zweiten Protokoll werden über denselben zugriffsfreien Pfad, detailliertere Logs und eine robustere Empfangsschleife adressiert; die Hardwarekausalität bleibt `UNBEKANNT` (`docs/HARDWARE-VERIFY.md` §33). Diese Ergebnisse sind `BEOBACHTUNG`.
+Build **0 Warnungen / 0 Fehler** und **596/596** hardwarefreie Tests grün zum Stand **1.0.0** (`CHANGELOG.de.md`): Domain 67, Application 104, Protocol 205, Infrastructure 77, UI 143 (SDK 10.0.404). Das Desktop-Paket von 1.0.0 wurde als frisches, selbstständiges Publish geprüft. Frühere Prüfungen je Release (`dotnet format --verify-no-changes`, NuGet-Schwachstellenprüfung, YAML-Parsing beider Workflows und `--selfcheck`) stehen im CHANGELOG. Für Wake-up wurde kein Hardware-Schreibtest hinzugefügt (`docs/HARDWARE-VERIFY.md` §30); der UDP-Race aus dem Nutzerprotokoll vom 27.11.2026 ist hardwarefrei behoben (`docs/HARDWARE-VERIFY.md` §32). Die UDP-Timeouts aus dem zweiten Protokoll werden über denselben zugriffsfreien Pfad, detailliertere Logs und eine robustere Empfangsschleife adressiert; die Hardwarekausalität bleibt `UNBEKANNT` (`docs/HARDWARE-VERIFY.md` §33). Diese Ergebnisse sind `BEOBACHTUNG`.
 
 Ein Wechsel der Oberflächensprache aktualisiert ohne Neustart und ohne Cube-Zugriff alle sichtbaren Bereiche: zwischengespeicherte Status-/Ergebnistexte, Schreibvorschau, Dirty-Hinweis, Wochentags- und Modusbezeichnungen, Gerätestatus und Fehlerhinweise (`CHANGELOG.md`, `docs/HARDWARE-VERIFY.md` §17).
 
@@ -314,12 +330,9 @@ Ein Wechsel der Oberflächensprache aktualisiert ohne Neustart und ohne Cube-Zug
 
 Sponsoring ist freiwillig und begründet keinen Anspruch auf Support, Funktionen oder Antwortzeiten. Jeder Beitrag, egal wie klein, hilft. Vielen Dank! 🙏
 
-  <img src="https://img.shields.io/badge/%E2%9D%A4%20Auf%20GitHub%20sponsern-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="GitHub Sponsors" height="42">
-</a>
-  <img src="https://img.shields.io/badge/%E2%9D%A4%20Spenden%20via%20PayPal-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white" alt="Spenden via PayPal" height="42">
-</a>
-  <img src="https://img.shields.io/badge/%E2%98%95%20Spendier%20mir%20einen%20Kaffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee" height="42">
-</a>
+  <a href="https://github.com/sponsors/Ebenhoeh80"><img src="https://img.shields.io/badge/%E2%9D%A4%20Auf%20GitHub%20sponsern-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="GitHub Sponsors" height="42"></a>
+  <a href="https://www.paypal.com/pool/9p84qTHCFr?sr=wccr"><img src="https://img.shields.io/badge/%E2%9D%A4%20Spenden%20via%20PayPal-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white" alt="Spenden via PayPal" height="42"></a>
+  <a href="https://buymeacoffee.com/daneben"><img src="https://img.shields.io/badge/%E2%98%95%20Spendier%20mir%20einen%20Kaffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee" height="42"></a>
 
 </div>
 

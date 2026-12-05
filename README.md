@@ -1,5 +1,9 @@
 # xplat-maxcube
 
+<p align="center">
+  <img src="assets/icon/png/app-icon-128.png" alt="xplat-maxcube app icon" width="96" height="96">
+</p>
+
 [![Sponsor on GitHub](https://img.shields.io/badge/%E2%9D%A4%20Sponsor%20on%20GitHub-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Ebenhoeh80)
 [![Donate via PayPal](https://img.shields.io/badge/%E2%9D%A4%20Donate-PayPal-00457C.svg?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/pool/9p84qTHCFr?sr=wccr)
 [![Buy Me a Coffee](https://img.shields.io/badge/%E2%98%95%20Buy%20me%20a%20coffee-FFDD00.svg?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/daneben)
@@ -29,7 +33,7 @@ Version **1.0.0** (`Directory.Build.props:3`), published on 2026-12-05 as
 > **FACT (user note 2026-11-25, not independently verified):** eQ-3 has shut down
 > MAX! cloud control and removed the cloud app from the app stores. Remote
 > access, product account, proxy and app updates are therefore deliberately out
-> of scope (`docs/features.md:34-36`).
+> of scope (`docs/en/features.md:38`).
 
 ## Contents
 
@@ -48,6 +52,7 @@ Version **1.0.0** (`Directory.Build.props:3`), published on 2026-12-05 as
 - [Screenshots](#screenshots)
 - [Documentation](#documentation)
 - [Development](#development)
+- [Architecture](#architecture)
 - [Support this project](#support-this-project)
 - [Code signing policy](#code-signing-policy)
 - [Contributing and license](#contributing-and-license)
@@ -179,7 +184,7 @@ known issue *You might be unable to turn on Smart App Control*.
   ```
 
 - Verify the build provenance attestation created by GitHub Actions (needs the
-  [GitHub CLI](https://cli.github.com/); from the first release with attestations on):
+  [GitHub CLI](https://cli.github.com/); attestations are created from **v1.0.1** on, `v1.0.0` archives have none):
 
   ```bash
   gh attestation verify xplat-maxcube-<version>-win-x64.zip --repo Ebenhoeh80/xplat-maxcube
@@ -257,7 +262,7 @@ to it in the data folder.
 
 Most local functions of the original MAX! Local Application are implemented;
 49 of 61 catalogued features are complete, 1 partial, 1 replaced and 10 not
-mappable (cloud/update/firmware-write) (`docs/features.md`).
+mappable (cloud/update/firmware-write) (`docs/en/features.md`).
 
 | Area | Read | Write |
 | :--- | :--- | :--- |
@@ -294,7 +299,7 @@ mappable (cloud/update/firmware-write) (`docs/features.md`).
 
 Statements in this project are classified as `FACT`, `OBSERVATION`, `INFERENCE`
 or `UNKNOWN` with a `file:line` reference. Hardware evidence is in
-[docs/HARDWARE-VERIFY.md](docs/HARDWARE-VERIFY.md).
+[docs/en/HARDWARE-VERIFY.md](docs/en/HARDWARE-VERIFY.md).
 
 ## Roadmap and ideas
 
@@ -322,59 +327,60 @@ bring your own ideas to
   inspect a ZIP export before sharing it. No payloads, credentials or tokens
   are logged (`src/MaxCube.Application/Abstractions/IAppLog.cs:1-5`).
 - Reverse-engineering inputs (`decompiled/`, `extracted/`, `evidence/`) are
-  **not** part of this repository; only our own documentation under `docs/` is
-  open source (see [docs/INDEX.md](docs/INDEX.md)).
+  **not** part of this repository; only our own documentation under `docs/en/` is
+  open source (see [docs/en/INDEX.md](docs/en/INDEX.md)).
 - The decompiled and extracted artefacts of the eQ-3 MAX! Local Application
   remain under their original licences.
 
 ## Verification status
 
-Build **0 warnings / 0 errors** and **564/564** hardware-free tests green on Windows
-10 and Debian 13 (WSL2) - Domain 64, Application 92, Protocol 200, Infrastructure
-72, UI 136. `dotnet format --verify-no-changes`, the NuGet vulnerability audit and
-YAML parsing of both workflows are green; `--selfcheck` reports `OK` at 0.8.3 on
-both systems and in both self-contained publish outputs. No hardware write test
-was added for wake-up (`docs/HARDWARE-VERIFY.md` §30); the UDP race from the user
-log of 27.11.2026 is fixed without hardware access (`docs/HARDWARE-VERIFY.md` §32).
+Build **0 warnings / 0 errors** and **596/596** hardware-free tests green as of
+**1.0.0** (`CHANGELOG.md`): Domain 67, Application 104, Protocol 205, Infrastructure
+77, UI 143 (SDK 10.0.404). The 1.0.0 desktop build was checked as a fresh
+self-contained publish. Earlier checks per release (`dotnet format --verify-no-changes`,
+the NuGet vulnerability audit, YAML parsing of both workflows and `--selfcheck`) are
+recorded in the CHANGELOG. No hardware write test
+was added for wake-up (`docs/en/HARDWARE-VERIFY.md` §30); the UDP race from the user
+log of 27.11.2026 is fixed without hardware access (`docs/en/HARDWARE-VERIFY.md` §32).
 The UDP timeouts from the second log are addressed through the same hardware-free
 path, more detailed logs and a more robust receive loop; the hardware causality
-remains `UNKNOWN` (`docs/HARDWARE-VERIFY.md` §33). These results are `OBSERVATION`.
+remains `UNKNOWN` (`docs/en/HARDWARE-VERIFY.md` §33). These results are `OBSERVATION`.
 
 Switching the UI language updates every visible area without a restart or Cube
 access: cached status/result texts, confirmation preview, dirty hint, weekday and
 mode labels, device states and error hints (`CHANGELOG.md`, §17 of
-`docs/HARDWARE-VERIFY.md`).
+`docs/en/HARDWARE-VERIFY.md`).
 
 **FACT (2026-11-25, authorised hardware check):** discovery, `0x11`
 comfort/eco, `0x12`, `0x20`–`0x23`, `m:`, `w:`, `v:` and `z:` were sent to the
 original Cube `<cube-ip>` and acknowledged; the Cube state was restored to
-21.5 °C / 16.5 °C and confirmed read-only (`docs/HARDWARE-VERIFY.md`). The
+21.5 °C / 16.5 °C and confirmed read-only (`docs/en/HARDWARE-VERIFY.md`). The
 functional acceptance by the thermostats is only partially read-back verified.
 
-**FACT (user, 27.11.2026):** The desktop UI on Linux was checked and found visually okay; native-speaker review is complete for German and English. French, Italian, Dutch and Polish await feedback via issues or PRs (`docs/HARDWARE-VERIFY.md` §28).
+**FACT (user, 27.11.2026):** The desktop UI on Linux was checked and found visually okay; native-speaker review is complete for German and English. French, Italian, Dutch and Polish await feedback via issues or PRs (`docs/en/HARDWARE-VERIFY.md` §28).
 
 ## Screenshots
 
 No screenshots have been published yet. The UI is a native Avalonia desktop
 application with a main window (rooms/devices), weekly schedule editor and
 administration views; the intended design is in
-[docs/gui-specification.md](docs/gui-specification.md). Screenshots from a real
+[docs/en/gui-specification.md](docs/en/gui-specification.md). Screenshots from a real
 Cube are planned for a follow-up release.
 
 ## Documentation
 
 | Purpose | Document |
 | :--- | :--- |
-| System understanding, decisions, risks | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
-| Setup, build, tests, conventions | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) |
-| C# interfaces and Cube wire protocol | [docs/API.md](docs/API.md) |
-| SQLite schema, migration, data flows | [docs/DATABASE.md](docs/DATABASE.md) |
-| Network, CI, packages | [docs/OPERATIONS.md](docs/OPERATIONS.md) |
-| Auth, secrets, privacy | [docs/SECURITY.md](docs/SECURITY.md) |
-| Error patterns and diagnostics | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) |
-| Start/stop/update/maintenance | [docs/RUNBOOK.md](docs/RUNBOOK.md) |
-| Hardware verification on the original Cube | [docs/HARDWARE-VERIFY.md](docs/HARDWARE-VERIFY.md) |
-| Reverse-engineering sources and council | [docs/INDEX.md](docs/INDEX.md), [docs/features.md](docs/features.md), [docs/gremium.md](docs/gremium.md) |
+| System understanding, decisions, risks | [docs/en/ARCHITECTURE.md](docs/en/ARCHITECTURE.md) |
+| Setup, build, tests, conventions | [docs/en/DEVELOPMENT.md](docs/en/DEVELOPMENT.md) |
+| C# interfaces and Cube wire protocol | [docs/en/API.md](docs/en/API.md) |
+| SQLite schema, migration, data flows | [docs/en/DATABASE.md](docs/en/DATABASE.md) |
+| Network, CI, packages | [docs/en/OPERATIONS.md](docs/en/OPERATIONS.md) |
+| Auth, secrets, privacy | [docs/en/SECURITY.md](docs/en/SECURITY.md) |
+| Error patterns and diagnostics | [docs/en/TROUBLESHOOTING.md](docs/en/TROUBLESHOOTING.md) |
+| Start/stop/update/maintenance | [docs/en/RUNBOOK.md](docs/en/RUNBOOK.md) |
+| Hardware verification on the original Cube | [docs/en/HARDWARE-VERIFY.md](docs/en/HARDWARE-VERIFY.md) |
+| Reverse-engineering sources and council | [docs/en/INDEX.md](docs/en/INDEX.md), [docs/en/features.md](docs/en/features.md), [docs/en/gremium.md](docs/en/gremium.md) |
 
 ## Development
 
@@ -403,6 +409,24 @@ Conventions:
   controlled reset; hardware tests only against an authorised device.
 - Do not add cloud, HTTP or update dependencies.
 
+## Architecture
+
+```mermaid
+flowchart LR
+  User[User] --> UI[Avalonia UI / MVVM]
+  UI --> App[CubeApplicationService]
+  App --> GW[ICubeGateway / CubeGateway]
+  App --> Store[ICubeStateStore / SQLite]
+  App --> Disc[ICubeDiscovery / UDP]
+  GW --> Proto[MaxCube.Protocol]
+  Proto --> TCP[(MAX! Cube TCP 62910)]
+  Disc --> UDP[(UDP 23272)]
+  Store --> DB[(maxcube.db)]
+  UI --> Log[(logs/maxcube-*.log)]
+```
+
+Details: [Architecture](docs/en/ARCHITECTURE.md), [API](docs/en/API.md), [Database](docs/en/DATABASE.md), [Modules](docs/en/modules.md).
+
 ## ❤️ Support this project
 
 <div align="center">
@@ -411,12 +435,9 @@ Conventions:
 
 Sponsoring is voluntary and does not buy support, features or response times. Every contribution, however small, helps. Thank you! 🙏
 
-  <img src="https://img.shields.io/badge/%E2%9D%A4%20Sponsor%20on%20GitHub-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="GitHub Sponsors" height="42">
-</a>
-  <img src="https://img.shields.io/badge/%E2%9D%A4%20Donate%20via%20PayPal-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white" alt="Donate via PayPal" height="42">
-</a>
-  <img src="https://img.shields.io/badge/%E2%98%95%20Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee" height="42">
-</a>
+  <a href="https://github.com/sponsors/Ebenhoeh80"><img src="https://img.shields.io/badge/%E2%9D%A4%20Sponsor%20on%20GitHub-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="GitHub Sponsors" height="42"></a>
+  <a href="https://www.paypal.com/pool/9p84qTHCFr?sr=wccr"><img src="https://img.shields.io/badge/%E2%9D%A4%20Donate%20via%20PayPal-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white" alt="Donate via PayPal" height="42"></a>
+  <a href="https://buymeacoffee.com/daneben"><img src="https://img.shields.io/badge/%E2%98%95%20Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee" height="42"></a>
 
 </div>
 

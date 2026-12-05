@@ -1,4 +1,4 @@
-﻿# Hardwareprüfung am Original-Cube <cube-ip>
+# Hardwareprüfung am Original-Cube <cube-ip>
 
 > Stand 25.11.2026. Freigabe durch den Nutzer: „prüfe nochmal an einer richtigen cube hardware mit ip <cube-ip> … auto discovery … standardkonfigurationsdaten senden wie komfort- und eco-temperatur auf der ‚Konfigurationsseite‘“. Kennzeichnung wie in [INDEX.md](INDEX.md): `FAKT` = direkt belegt, `BEOBACHTUNG` = gemessen, `INFERENZ` = abgeleitet, `UNBEKANNT` = nicht geprüft.
 
@@ -58,7 +58,7 @@ using var client = new UdpClient(new IPEndPoint(IPAddress.Any, CubeDiscoveryProt
 **FAKT:** Rohmitschnitt der Antwort (26 Byte, von `<cube-ip>`):
 
 ```text
-hex =6551334D617841704A4551303335353237333E49000469F50113
+hex =6551334D617841704A<serial-hex>3E4900<rf-hex>0113
 ascii=eQ3MaxAp<cube-serial>>I...i?..
 parse=DiscoveredCube { SerialNumber = <cube-serial>, FirmwareVersion = 275,
        Bootloader = False, IpAddress = <cube-ip> }
@@ -74,7 +74,7 @@ parse=DiscoveredCube { SerialNumber = <cube-serial>, FirmwareVersion = 275,
 
 ### 4.1 Ist-Werte vor dem Test
 
-**FAKT:** Raum 1 `Esszimmer`, Master `1AB088`:
+**FAKT:** Raum 1 `<room-name>`, Master `<rf-address>`:
 
 | Wert | Ursprung |
 |---|---|
@@ -118,7 +118,7 @@ Ursprung erreicht: komfort=False, eco=False
 **FAKT:** Nach dem entscheidenden Lauf bestätigte ein zusätzlicher **nur-lesender** Lauf exakt die Ursprungswerte:
 
 ```text
-Raum 1 'Esszimmer': master=1AB088, komfort=21.5, eco=16.5, max=ON, min=OFF,
+Raum 1 '<room-name>': master=<rf-address>, komfort=21.5, eco=16.5, max=ON, min=OFF,
 offset=0, fenster=12.0/15min
 Nur-Lese-Modus: kein Schreibbefehl gesendet.
 ```
@@ -137,7 +137,7 @@ Nur-Lese-Modus: kein Schreibbefehl gesendet.
 
 **FAKT (Java-Quelle):** `decompiled/localbackend/sources/de/eq3/max/il/local/commands/DeviceSendCommand.java:42-49` parst genau drei Argumente: `dutyCycle = Integer.parseInt(args[0], 16)`, `commandDiscarded = (args[1].charAt(0) == '1')`, `freeMemorySlot = Integer.parseInt(args[2], 16)`. Feld 0 und 2 sind also **Hexadezimalzahlen**, Feld 1 ist ein **einzelnes Flag-Zeichen**. Bei `discarded` wirft Java `CubeCommunicationFailedException("Command discarded")` (`:36-38`); ein `A:`-ACK wird hier **nicht** gelesen. Der gleiche Status entsteht aus dem `H:`-Header (`MaxCubeStateFactory.java:112-125`). Die Browser-UI des Originals sperrt weitere Aktionen ab `dutyCycle >= 98` (`extracted/rootwar/js/com_structure/controllers/indexStructureController.js:803-811`); unsere Warnschwelle 80 in `CubeApplicationService.Admin.cs:33` ist eine bewusst eigene, nicht-java-belegte Policy.
 
-**FAKT (Hardware 25.11.2026):** Mitschnitt am Original-Cube beim Senden des bereits live bestätigten `0x82`-Anzeigeframes an das Wandthermostat `19C15A`:
+**FAKT (Hardware 25.11.2026):** Mitschnitt am Original-Cube beim Senden des bereits live bestätigten `0x82`-Anzeigeframes an das Wandthermostat `<rf-address>`:
 
 ```text
 W > s:AACCAAAAGcFaAAQ=
@@ -184,9 +184,9 @@ Selfcheck: SELFCHECK OK: MAX! Cube - Aplikacja lokalna 0.3.0 | Microsoft Windows
 **FAKT:** Nur-Lese-Capture (`state`, kein gesendeter Befehl) gegen `<cube-ip>:62910`:
 
 ```text
-H:<cube-serial>,0469f5,0113,00000000,0d8074dd,17,32,1a0b19,0824,03,0000
+H:<cube-serial>,<rf-address>,0113,00000000,0d8074dd,17,32,1a0b19,0824,03,0000
 CUBE serial=<cube-serial> fw=275 rooms=6 devices=9
-Räume: Esszimmer/Wohnzimmer/Bad/Kinderzimmer 21.5/16.5, Büro/Schlafzimmer 21.0/17.0,
+Räume: <room-name>/<room-name>/<room-name>/<room-name> 21.5/16.5, <room-name>/<room-name> 21.0/17.0,
        Boost 5 min/80°, Entkalkung Saturday/12, Valve 255/0
 C: 11 Konfigurationsblöcke (238/207/211 Byte), M: 1 Block (536 Byte Base64)
 NUR-LESE-MODUS: keine Befehle gesendet.
@@ -201,7 +201,7 @@ NUR-LESE-MODUS: keine Befehle gesendet.
 ```text
 Discovery: Treffer 1 -> <cube-ip> | Serial=<cube-serial> | Firmware=275 | Bootloader=False
 Cube: serial=<cube-serial>, firmware=275, raeume=6, geraete=9
-Raum 1 'Esszimmer': master=1AB088, komfort=21.5, eco=16.5, max=ON, min=OFF,
+Raum 1 '<room-name>': master=<rf-address>, komfort=21.5, eco=16.5, max=ON, min=OFF,
        offset=0, fenster=12.0/15min
 Nur-Lese-Modus: kein Schreibbefehl gesendet.
 ```
@@ -215,7 +215,7 @@ Nur-Lese-Modus: kein Schreibbefehl gesendet.
 ```text
 Discovery: Treffer 1 -> <cube-ip> | Serial=<cube-serial> | Firmware=275 | Bootloader=False
 Cube: serial=<cube-serial>, firmware=275, raeume=6, geraete=9
-Raum 1 'Esszimmer': master=1AB088, komfort=21.5, eco=16.5, max=ON, min=OFF,
+Raum 1 '<room-name>': master=<rf-address>, komfort=21.5, eco=16.5, max=ON, min=OFF,
        offset=0, fenster=12.0/15min
 Nur-Lese-Modus: kein Schreibbefehl gesendet.
 ```
@@ -246,15 +246,15 @@ SETPOINT RESTORE OK
 **FAKT:** Die Roh-`C:`-Blöcke (nur-lesend, 25.11.2026) zeigen für alle sechs Master-Heizkörperthermostate die dokumentierte Basiskonfiguration:
 
 ```text
-1ab088 2b 21 3d 09 07 18 03 30   (21,5/16,5/ON/OFF/0/12,0/15)
-098e54 2b 21 3d 09 07 18 03 30   (21,5/16,5/ON/OFF/0/12,0/15)
-09a434 2a 22 3d 09 07 18 03 30   (21,0/17,0/ON/OFF/0/12,0/15)
-0991b6 2b 21 3d 09 07 18 03 30
-099186 2a 22 3d 09 07 18 03 30
-098eab 2b 21 3d 09 07 18 03 30
+<rf-address> 2b 21 3d 09 07 18 03 30   (21,5/16,5/ON/OFF/0/12,0/15)
+<rf-address> 2b 21 3d 09 07 18 03 30   (21,5/16,5/ON/OFF/0/12,0/15)
+<rf-address> 2a 22 3d 09 07 18 03 30   (21,0/17,0/ON/OFF/0/12,0/15)
+<rf-address> 2b 21 3d 09 07 18 03 30
+<rf-address> 2a 22 3d 09 07 18 03 30
+<rf-address> 2b 21 3d 09 07 18 03 30
 ```
 
-**FAKT:** `CubeStateAssembler.cs:108-135` wendet **jeden** `C:`-Block eines Raums an; bei mehreren konfigurierbaren Geräten gewinnt der zuletzt gelesene Block. Raum 2 enthält zusätzlich `098e57` (basiskonform) und den Wandthermostaten `07076a` (`29 22 3d 09 44 48 44 6d`), Raum 3 zusätzlich den Wandthermostaten `19c15a` (`2a 22 3d 09 44 48 55 08`). Die raumweise Anzeige (`20,5/17,0/−1,5/4,5/20` bzw. `21,0/17,0/−1,5/4,5/25`) stammt daher aus diesen Wandthermostat-Blöcken, nicht aus einer Mutation der Master.
+**FAKT:** `CubeStateAssembler.cs:108-135` wendet **jeden** `C:`-Block eines Raums an; bei mehreren konfigurierbaren Geräten gewinnt der zuletzt gelesene Block. Raum 2 enthält zusätzlich `<rf-address>` (basiskonform) und den Wandthermostaten `<rf-address>` (`29 22 3d 09 44 48 44 6d`), Raum 3 zusätzlich den Wandthermostaten `<rf-address>` (`2a 22 3d 09 44 48 55 08`). Die raumweise Anzeige (`20,5/17,0/−1,5/4,5/20` bzw. `21,0/17,0/−1,5/4,5/25`) stammt daher aus diesen Wandthermostat-Blöcken, nicht aus einer Mutation der Master.
 
 **BEOBACHTUNG:** Versuche, die Wandthermostate mit den Master-Werten zu überschreiben, wurden mit `S:` quittiert (`dutyCycle=4` → `1d`), aber nach 180 s blieben ihre `C:`-Blöcke unverändert. **INFERENZ:** Wandthermostate behalten geräteeigene Konfigurationswerte; die Raumansicht ist bei Mehrgeräte-Räumen keine verlässliche Kopie der Master-Konfiguration. Es wurden danach keine weiteren Schreibversuche unternommen.
 
@@ -490,7 +490,7 @@ Debian GNU/Linux 13 trixie; Exitcode 0 je). Die Release-Notes stammen aus dem Ab
 
 **FAKT (Fehler):** Im Räume- und Haus-Reiter zeigte das Datumsfeld der `Temporary`-Endzeit
 `System.InvalidCastException: Could not convert '11/27/2026 00:00:00' (System.DateTime) to
-'System.Nullable`1[System.DateTimeOffset]'` (Nutzer-Screenshot, Raum „Esszimmer“). **Ursache
+'System.Nullable`1[System.DateTimeOffset]'` (Nutzer-Screenshot, Raum „<room-name>“). **Ursache
 (Code):** `DatePicker.SelectedDate` ist in Avalonia 12 ein `DateTimeOffset?`, die Property
 `MainWindowViewModel.TemporaryEndDate` war `DateTime?`. **Fix:** Property auf `DateTimeOffset?`
 umgestellt; Zeit und Offset bleiben beim Datumswechsel erhalten.

@@ -4,12 +4,11 @@ cd /d "%~dp0"
 
 rem Die App braucht .NET 10 (TargetFramework net10.0). Systeme mit nur .NET 8
 rem reichen nicht. Wir suchen daher ein SDK, das 10.x meldet - zuerst im PATH,
-rem dann an bekannten lokalen Orten (Gremium Runde 1, Mitnahme).
+rem dann an den ueblichen Installationsorten.
 set "DOTNET="
 
 for %%C in (
     "dotnet"
-    "%LOCALAPPDATA%\Temp\opencode\dotnet10\dotnet.exe"
     "%USERPROFILE%\dotnet\dotnet.exe"
     "%ProgramFiles%\dotnet\dotnet.exe"
     "%ProgramFiles(x86)%\dotnet\dotnet.exe"

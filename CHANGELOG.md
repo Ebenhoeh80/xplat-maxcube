@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Documentation
 
+- Documentation: README brought up to 1.0.0; privacy cleanup of the documentation (RF addresses, serial numbers and room names replaced with placeholders).
 - Documentation: Smart App Control. The README no longer claims that SAC can only be turned on again with a reinstall. Per Microsoft's FAQ and the KB5127648 known-issue note, supported devices with current updates can turn it on again without one. Exclusions (managed devices, S mode, diagnostic data) and sources are in README.md and README.de.md.
 - Documentation language rule: English is primary and German is the complete counterpart, as set by the global policy. `docs/INDEX.md` and `docs/en/INDEX.md` now state which file is which version. No document content changed.
 

@@ -16,6 +16,7 @@ Das Format orientiert sich am [Keep a Changelog](https://keepachangelog.com/de/1
 
 ### Dokumentation
 
+- Dokumentation: README auf 1.0.0 nachgezogen, Datenschutz-Bereinigung der Doku (Funkadressen, Seriennummer und Raumnamen durch Platzhalter ersetzt).
 - Dokumentation: Smart App Control. Die README behauptet nicht mehr, dass SAC nur mit einer Neuinstallation wieder eingeschaltet werden kann. Laut Microsoft-FAQ und dem Known-Issue-Hinweis zu KB5127648 lässt es sich auf unterstützten Geräten mit aktuellen Updates ohne Neuinstallation wieder einschalten. Ausschlussgründe (verwaltete Geräte, S-Modus, Diagnosedaten) und Quellen stehen in README.md und README.de.md.
 - Sprachregel für die Dokumentation: Englisch ist primär, Deutsch ist das vollständige Gegenstück, gemäß der globalen Vorgabe. `docs/INDEX.md` und `docs/en/INDEX.md` legen nun fest, welche Datei welche Fassung ist. Der Inhalt der Dokumente hat sich nicht geändert.
 
