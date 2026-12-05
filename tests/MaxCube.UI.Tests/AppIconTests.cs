@@ -69,8 +69,9 @@ public class AppIconTests
         project.Should().Contain(@"..\..\assets\icon\app-icon.ico");
         project.Should().Contain(@"..\..\assets\icon\png\app-icon-32.png");
         project.Should().Contain(@"..\..\assets\icon\png\app-icon-256.png");
-        project.Should().Contain("app-icon-32.png");
-        project.Should().Contain("app-icon-256.png");
+        project.Should().Contain("LogicalName=\"app-icon.ico\"");
+        project.Should().Contain("LogicalName=\"app-icon-32.png\"");
+        project.Should().Contain("LogicalName=\"app-icon-256.png\"");
     }
 
     [Fact]
@@ -81,6 +82,7 @@ public class AppIconTests
         var loader = File.ReadAllText(Path.Combine(source, "AppIcon.cs"));
 
         File.Exists(Path.Combine(source, "TrayIconFactory.cs")).Should().BeFalse("das Tray-Symbol wird nicht mehr gezeichnet");
+        loader.Should().Contain("\"app-icon.ico\"");
         loader.Should().Contain("$\"app-icon-{size}.png\"");
         app.Should().Contain("Icon = AppIcon.Load(TrayIconSize),");
         app.Should().Contain("TrayIconSize = 32;");

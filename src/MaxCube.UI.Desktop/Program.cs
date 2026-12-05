@@ -160,8 +160,34 @@ internal static class Program
         }
     }
 
+    /// <summary>
+    /// Lädt die App-Icons über die echte Avalonia-Ladefunktion (Windows-Laufzeit, ohne Fenster).
+    /// Eine fehlende Ressource oder ein leeres Icon bricht den Selbsttest ab.
+    /// </summary>
+    private static bool CheckAppIcons()
+    {
+        BuildAvaloniaApp().SetupWithoutStarting();
+        foreach (var size in new[] { 32, 256 })
+        {
+            using var stream = new MemoryStream();
+            AppIcon.Load(size).Save(stream);
+            if (stream.Length == 0)
+            {
+                Console.Error.WriteLine($"SELFCHECK FEHLER: App-Icon {size} px ist leer.");
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     private static int RunChecks(ServiceProvider provider, AppPaths paths)
     {
+        if (OperatingSystem.IsWindows() && !CheckAppIcons())
+        {
+            return 7;
+        }
+
         var viewModel = provider.GetRequiredService<MainWindowViewModel>();
         viewModel.InitializeAsync("de").GetAwaiter().GetResult();
 

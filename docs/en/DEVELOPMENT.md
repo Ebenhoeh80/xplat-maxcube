@@ -119,7 +119,7 @@ There are **62 `[RelayCommand]` attributes** (static inventory 27.11.2026), incl
 
 Context help: six topics `Connect/Rooms/Week/Config/Devices/Cube`, jump to tab 7 (`Settings.cs:27,151-169`, `Strings.cs:265-276`, `MainWindow.axaml:40,198,310,375,451-457`).
 
-Tray: icon from the embedded export `app-icon-32.png` (`AppIcon.cs`, `App.axaml.cs`), `TrayShow`/`TrayExit`, and language change (`App.axaml.cs:51,80-115`). If desktop tray support is missing, the app still starts (`App.axaml.cs:116-121`). "Close hides window" is **off** by default (`Settings.cs:48-53`, `App.axaml.cs:53-60`). Instance protection via exclusive lock file (`InstanceLock.cs:5-10,19-49`, `App.axaml.cs:31-41`, `AlreadyRunningWindow.cs:7-30`).
+Tray and window: icon from `AppIcon.cs` (Windows: embedded `app-icon.ico`, otherwise `app-icon-<size>.png`; `App.axaml.cs`), `TrayShow`/`TrayExit`, and language change (`App.axaml.cs:51,80-115`). If desktop tray support is missing, the app still starts (`App.axaml.cs:116-121`). "Close hides window" is **off** by default (`Settings.cs:48-53`, `App.axaml.cs:53-60`). Instance protection via exclusive lock file (`InstanceLock.cs:5-10,19-49`, `App.axaml.cs:31-41`, `AlreadyRunningWindow.cs:7-30`).
 
 ## 3. Tests
 
