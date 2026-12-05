@@ -17,6 +17,12 @@ Das Format orientiert sich am [Keep a Changelog](https://keepachangelog.com/de/1
 ### Dokumentation
 
 - Dokumentation: Smart App Control. Die README behauptet nicht mehr, dass SAC nur mit einer Neuinstallation wieder eingeschaltet werden kann. Laut Microsoft-FAQ und dem Known-Issue-Hinweis zu KB5127648 lässt es sich auf unterstützten Geräten mit aktuellen Updates ohne Neuinstallation wieder einschalten. Ausschlussgründe (verwaltete Geräte, S-Modus, Diagnosedaten) und Quellen stehen in README.md und README.de.md.
+- Sprachregel für die Dokumentation: Englisch ist primär, Deutsch ist das vollständige Gegenstück, gemäß der globalen Vorgabe. `docs/INDEX.md` und `docs/en/INDEX.md` legen nun fest, welche Datei welche Fassung ist. Der Inhalt der Dokumente hat sich nicht geändert.
+
+### Behoben
+
+- Der Log-Export wird standardmäßig redigiert. IP-Adressen, Seriennummern und Funkadressen werden im exportierten ZIP durch `[IP]`, `[SERIAL]` und `[RF]` ersetzt; bekannte Namen wie bisher. Auch sechsstellige Hex-Folgen in Großbuchstaben werden ersetzt, daher werden auch unbeteiligte Folgen dieser Form redigiert. `LogExportOptions.RedactPersonalData` bleibt erhalten und lässt sich im Code auf `false` setzen.
+- Die IPv4-Prüfung für die Netzwerkeinstellungen lehnt führende Nullen ab (zum Beispiel `001.2.3.4`, `010.0.0.1`). `0.0.0.0` und `255.255.255.255` bleiben gültig.
 
 ## [1.0.0] - 2026-12-05
 

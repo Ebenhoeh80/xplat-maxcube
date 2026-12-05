@@ -18,6 +18,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Documentation
 
 - Documentation: Smart App Control. The README no longer claims that SAC can only be turned on again with a reinstall. Per Microsoft's FAQ and the KB5127648 known-issue note, supported devices with current updates can turn it on again without one. Exclusions (managed devices, S mode, diagnostic data) and sources are in README.md and README.de.md.
+- Documentation language rule: English is primary and German is the complete counterpart, as set by the global policy. `docs/INDEX.md` and `docs/en/INDEX.md` now state which file is which version. No document content changed.
+
+### Fixed
+
+- Log export is redacted by default. IP addresses, serial numbers and radio addresses are replaced with `[IP]`, `[SERIAL]` and `[RF]` in the exported ZIP; known names are replaced as before. Six-digit uppercase hex tokens are also replaced, so unrelated tokens of that shape are redacted too. `LogExportOptions.RedactPersonalData` remains and can be set to `false` in code.
+- The IPv4 check for network settings rejects leading zeros (for example `001.2.3.4`, `010.0.0.1`). `0.0.0.0` and `255.255.255.255` remain valid.
 
 ## [1.0.0] - 2026-12-05
 

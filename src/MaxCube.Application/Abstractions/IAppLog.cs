@@ -10,15 +10,15 @@ public enum LogExportLevel
 
 /// <summary>
 /// Optionen für den lokalen Log-Export. Standardmäßig werden alle protokollierten Stufen
-/// unverändert exportiert; personenbezogene Angaben werden nur auf Wunsch redigiert.
+/// exportiert, und personenbezogene Angaben werden redigiert; die Redaktion lässt sich abschalten.
 /// </summary>
 public sealed record LogExportOptions
 {
     /// <summary>Nur Zeilen ab dieser Stufe aufnehmen (INFO &lt; WARN &lt; ERROR).</summary>
     public LogExportLevel MinLevel { get; init; } = LogExportLevel.Info;
 
-    /// <summary>IP-Adressen, Seriennummern und bekannte Namen durch Platzhalter ersetzen.</summary>
-    public bool RedactPersonalData { get; init; }
+    /// <summary>IP-Adressen, Seriennummern, Funkadressen und bekannte Namen durch Platzhalter ersetzen.</summary>
+    public bool RedactPersonalData { get; init; } = true;
 
     /// <summary>Bekannte Raum- und Gerätenamen, die bei der Redaktion ersetzt werden.</summary>
     public IReadOnlyList<string> KnownNames { get; init; } = Array.Empty<string>();

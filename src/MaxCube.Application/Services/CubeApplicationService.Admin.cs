@@ -982,6 +982,7 @@ public sealed partial class CubeApplicationService
         var octets = value.Split('.');
         return octets.Length == 4 && octets.All(octet =>
             octet.Length is >= 1 and <= 3 &&
+            (octet.Length == 1 || octet[0] != '0') &&
             byte.TryParse(octet, NumberStyles.None, CultureInfo.InvariantCulture, out _));
     }
 

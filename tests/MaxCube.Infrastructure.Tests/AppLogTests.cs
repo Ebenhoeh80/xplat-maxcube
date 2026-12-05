@@ -98,6 +98,7 @@ public sealed class AppLogTests
         var log = new FileAppLog(folder.Path, new FixedTime(ExportTime));
         log.Write("INFO", "Verbindung zu 10.0.0.7 mit JEQTEST014 im Raum Wohnzimmer");
         log.Write("WARN", "Gerät Küche antwortet von 10.0.0.8");
+        log.Write("INFO", "Funkadresse 1D2A3C gelesen");
 
         var archive = log.Export(Path.Combine(folder.Path, "export"), new LogExportOptions
         {
@@ -106,9 +107,39 @@ public sealed class AppLogTests
         });
 
         var text = ReadExportedText(archive);
-        text.Should().Contain("[IP]").And.Contain("[SERIAL]").And.Contain("[NAME]");
+        text.Should().Contain("[IP]").And.Contain("[SERIAL]").And.Contain("[RF]").And.Contain("[NAME]");
         text.Should().NotContain("10.0.0.7").And.NotContain("10.0.0.8");
         text.Should().NotContain("JEQTEST014").And.NotContain("Wohnzimmer").And.NotContain("Küche");
+        text.Should().NotContain("1D2A3C");
+    }
+
+    [Fact]
+    public void Default_export_redacts_personal_data()
+    {
+        using var folder = new TempFolder();
+        var log = new FileAppLog(folder.Path, new FixedTime(ExportTime));
+        log.Write("INFO", "IP 10.0.0.7, JEQTEST014, Funkadresse 1D2A3C");
+
+        var archive = log.Export(Path.Combine(folder.Path, "export"));
+
+        var text = ReadExportedText(archive, "maxcube-20261125.log");
+        text.Should().Contain("[IP]").And.Contain("[SERIAL]").And.Contain("[RF]");
+        text.Should().NotContain("10.0.0.7").And.NotContain("JEQTEST014").And.NotContain("1D2A3C");
+    }
+
+    [Fact]
+    public void Redaction_can_be_switched_off_explicitly()
+    {
+        using var folder = new TempFolder();
+        var log = new FileAppLog(folder.Path, new FixedTime(ExportTime));
+        log.Write("INFO", "IP 10.0.0.7, JEQTEST014, Wohnzimmer");
+
+        var archive = log.Export(Path.Combine(folder.Path, "export"),
+            new LogExportOptions { RedactPersonalData = false });
+
+        var text = ReadExportedText(archive, "maxcube-20261125.log");
+        text.Should().Contain("10.0.0.7").And.Contain("JEQTEST014");
+        text.Should().NotContain("[IP]").And.NotContain("[SERIAL]");
     }
 
     [Fact]
@@ -126,20 +157,6 @@ public sealed class AppLogTests
         archive.Should().BeEmpty();
         Directory.Exists(target).Should().BeTrue();
         Directory.GetFiles(target, "*.zip").Should().BeEmpty();
-    }
-
-    [Fact]
-    public void Default_export_keeps_unredacted_lines_and_the_original_file_name()
-    {
-        using var folder = new TempFolder();
-        var log = new FileAppLog(folder.Path, new FixedTime(ExportTime));
-        log.Write("INFO", "IP 10.0.0.7, JEQTEST014, Wohnzimmer");
-
-        var archive = log.Export(Path.Combine(folder.Path, "export"));
-
-        var text = ReadExportedText(archive, "maxcube-20261125.log");
-        text.Should().Contain("10.0.0.7").And.Contain("JEQTEST014").And.Contain("Wohnzimmer");
-        text.Should().NotContain("[IP]").And.NotContain("[SERIAL]").And.NotContain("[NAME]");
     }
 
     [Fact]
