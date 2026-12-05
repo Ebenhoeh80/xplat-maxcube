@@ -2,7 +2,6 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
-using Avalonia.Media.Imaging;
 using MaxCube.Infrastructure.Platform;
 using MaxCube.UI.Localization;
 using MaxCube.UI.ViewModels;
@@ -17,6 +16,8 @@ namespace MaxCube.UI.Desktop;
 /// </summary>
 public sealed partial class App : global::Avalonia.Application
 {
+    private const int TrayIconSize = 32;
+
     public static IServiceProvider Services { get; private set; } = null!;
 
     private bool _shuttingDown;
@@ -36,7 +37,7 @@ public sealed partial class App : global::Avalonia.Application
                 // Die Sprache steht vor dem Start noch nicht fest; die Systemsprache genügt für diesen Hinweis.
                 var language = new Localizer(Localizer.Detect(null, SystemLanguage.Detect()));
                 var window = new AlreadyRunningWindow(language["AlreadyRunningTitle"], language["AlreadyRunning"], language["Ok"]);
-                window.Icon = AppIcon();
+                window.Icon = AppIcon.Load(256);
                 desktop.MainWindow = window;
                 base.OnFrameworkInitializationCompleted();
                 return;
@@ -47,7 +48,7 @@ public sealed partial class App : global::Avalonia.Application
             viewModel.ReportDirectory = paths.Reports;
             var main = Services.GetRequiredService<MainWindow>();
             main.DataContext = viewModel;
-            main.Icon = AppIcon();
+            main.Icon = AppIcon.Load(256);
             desktop.MainWindow = main;
             _ = viewModel.InitializeAsync(SystemLanguage.Detect());
 
@@ -82,13 +83,6 @@ public sealed partial class App : global::Avalonia.Application
         base.OnFrameworkInitializationCompleted();
     }
 
-    private static WindowIcon AppIcon()
-    {
-        using var stream = typeof(App).Assembly.GetManifestResourceStream("app-icon.png")
-            ?? throw new InvalidOperationException("Eingebettetes App-Icon fehlt.");
-        return new WindowIcon(new Bitmap(stream));
-    }
-
     private void SetUpTray(IClassicDesktopStyleApplicationLifetime desktop, Window main, MainWindowViewModel viewModel)
     {
         try
@@ -108,7 +102,7 @@ public sealed partial class App : global::Avalonia.Application
 
             _tray = new TrayIcon
             {
-                Icon = TrayIconFactory.Create(),
+                Icon = AppIcon.Load(TrayIconSize),
                 ToolTipText = viewModel.WindowTitle,
                 Menu = menu,
             };

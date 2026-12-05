@@ -4,7 +4,8 @@
     <ApplicationIcon>..\..\assets\icon\app-icon.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
-    <EmbeddedResource Include="..\..\assets\icon\png\app-icon-256.png" LogicalName="app-icon.png" />
+    <EmbeddedResource Include="..\..\assets\icon\png\app-icon-32.png" LogicalName="app-icon-32.png" />
+    <EmbeddedResource Include="..\..\assets\icon\png\app-icon-256.png" LogicalName="app-icon-256.png" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
