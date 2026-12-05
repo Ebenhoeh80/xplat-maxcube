@@ -41,6 +41,7 @@ Version **1.0.0** (`Directory.Build.props:3`), veröffentlicht am **05.12.2026**
 - [Verifikationsstand](#verifikationsstand)
 - [Dokumentation](#dokumentation)
 - [Projekt unterstützen](#projekt-unterstützen)
+- [Richtlinie zur Code-Signatur](#richtlinie-zur-code-signatur)
 - [Mitmachen und Lizenz](#mitmachen-und-lizenz)
 
 ## Funktionen
@@ -72,6 +73,40 @@ Unter [Releases](https://github.com/Ebenhoeh80/xplat-maxcube/releases) liegen se
 
 - **Windows:** ZIP entpacken, `MaxCube.UI.Desktop.exe` starten.
 - **Linux:** zuerst die Systembibliotheken installieren (`sudo apt-get update && sudo apt-get install -y libfontconfig1 libx11-6 libxcursor1 libxext6 libxfixes3 libxi6 libxrandr2 libice6 libsm6 libgl1 libvulkan1 xdg-utils` (xdg-utils nur für externe Links); das ZIP enthält keine Systembibliotheken), dann ZIP entpacken, `chmod +x MaxCube.UI.Desktop` und `./MaxCube.UI.Desktop`. Für die Oberfläche sind X11 oder Wayland nötig. Mit `./MaxCube.UI.Desktop --check-linux-deps` lässt sich die Voraussetzung vorab prüfen; fehlen Bibliotheken, erscheint ein konkreter Hinweis statt eines Stacktraces. Im Quellcheckout installiert `./start.sh --install-deps` die Pakete nach Eingabe des sudo-Passworts. Zum Öffnen des Projekt-Links wird `xdg-open`, `gio` oder `wslview` benötigt; ohne einen solchen Opener zeigt die App die URL in der Statusleiste an, statt sich zu beenden.
+
+### Windows: Smart App Control und Prüfung der Downloads
+
+**Smart App Control (SAC)** ist ein Schutz in Windows 11, der unbekannte oder
+unsignierte Programme blockiert. Anders als SmartScreen gibt es dafür **keine
+Option „Trotzdem ausführen“**. Die aktuellen Release-Pakete sind **noch nicht
+code-signiert**. Auf einem PC mit aktivem SAC kann die App deshalb am Start
+gehindert werden. Das ist kein Fehler der App.
+
+Ob SAC aktiv ist, zeigen *Windows-Sicherheit → App- und Browsersteuerung →
+Einstellungen für Smart App Control* oder der Registry-Wert
+`HKLM\SYSTEM\CurrentControlSet\Control\CI\Policy`, `VerifiedAndReputablePolicyState`
+(`0` = aus, `1` = an, `2` = Auswertungsmodus).
+
+**Empfehlung:** SAC nicht abschalten, nur weil diese App blockiert wird. Laut
+Microsoft lässt sich SAC nach dem Ausschalten nur durch eine Neuinstallation von
+Windows wieder aktivieren. Besser ist es, auf eine signierte Version zu warten.
+Die Code-Signatur ist geplant (siehe [Richtlinie zur Code-Signatur](#richtlinie-zur-code-signatur));
+bis zur ersten signierten Veröffentlichung sind alle Releases unsigniert.
+
+**Download prüfen:**
+
+- Die SHA-256-Prüfsumme mit `SHA256SUMS.txt` aus demselben Release vergleichen:
+
+  ```powershell
+  Get-FileHash .\xplat-maxcube-<version>-win-x64.zip -Algorithm SHA256
+  ```
+
+- Die von GitHub Actions erzeugte Build-Attestation prüfen (benötigt die
+  [GitHub CLI](https://cli.github.com/); ab dem ersten Release mit Attestation):
+
+  ```bash
+  gh attestation verify xplat-maxcube-<version>-win-x64.zip --repo Ebenhoeh80/xplat-maxcube
+  ```
 
 ### Aus Quellen bauen
 
@@ -271,6 +306,15 @@ Sponsoring ist freiwillig und begründet keinen Anspruch auf Support, Funktionen
 </a>
 
 </div>
+
+## Richtlinie zur Code-Signatur
+
+Die Code-Signatur ist **geplant, noch nicht aktiv**. Ein Antrag auf kostenlose
+Code-Signatur für Open-Source-Projekte über die SignPath Foundation wird
+vorbereitet; der Stand steht in [CHANGELOG.de.md](CHANGELOG.de.md). Bis zur ersten
+signierten Veröffentlichung sind alle Release-Archive und Programmdateien
+**unsigniert**. Dieser Abschnitt wird um die Herkunft der Signatur, die
+Rollen im Team und die Datenschutzerklärung ergänzt, sobald die Signatur aktiv ist.
 
 ## Mitmachen und Lizenz
 

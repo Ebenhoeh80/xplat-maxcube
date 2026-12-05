@@ -79,7 +79,7 @@ publish/linux-x64/MaxCube.UI.Desktop --selfcheck
 publish/linux-x64/MaxCube.UI.Desktop
 ```
 
-On Windows use `-r win-x64` and `MaxCube.UI.Desktop.exe` accordingly. CI produces exactly these artifacts for `linux-x64` and `win-x64` and checks both with `--selfcheck` (`.github/workflows/ci.yml:39-65`).
+On Windows use `-r win-x64` and `MaxCube.UI.Desktop.exe` accordingly. CI produces exactly these artifacts for `linux-x64` and `win-x64` and checks both with `--selfcheck` (`.github/workflows/ci.yml:39-65`). For Smart App Control (SAC) and checking downloads (SHA-256, `gh attestation verify`), see the README section "Windows: Smart App Control and verifying downloads". Current packages are unsigned; SAC can block them.
 
 **FACT:** `PublishSingleFile=false`; the package is a folder with DLLs and native libraries (`SkiaSharp`, `HarfBuzzSharp`, `libe_sqlite3`). No installer, no service, no registry dependency.
 

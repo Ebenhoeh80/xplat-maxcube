@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Release workflow: optional code signing of the Windows executable through SignPath. It runs only when the repository variables `SIGNPATH_ORGANIZATION_ID`, `SIGNPATH_PROJECT_SLUG`, `SIGNPATH_POLICY_SLUG` and the secret `SIGNPATH_API_TOKEN` are set. Without them, the packages stay unsigned as before. The workflow checks the executable's signature after signing and fails if it is not valid.
+- Release archives get a GitHub build provenance attestation; verify with `gh attestation verify`.
+- README (EN/DE) and operations docs: Smart App Control (SAC) and how to check downloads (SHA-256, attestation), plus a "Code signing policy" section. Code signing is **planned, not active**: current releases are unsigned, and SAC can block them.
+
 ## [1.0.0] - 2026-12-05
 
 ### Added

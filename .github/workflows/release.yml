@@ -11,6 +11,11 @@ permissions:
 jobs:
   build:
     name: Build ${{ matrix.rid }}
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+      attestations: write
     strategy:
       fail-fast: false
       matrix:
@@ -34,6 +39,24 @@ jobs:
           VERSION="${GITHUB_REF_NAME#v}"
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
 
+      - name: Code-Signierung konfiguriert?
+        id: signing
+        env:
+          SIGNPATH_API_TOKEN: ${{ secrets.SIGNPATH_API_TOKEN }}
+          SIGNPATH_ORGANIZATION_ID: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          SIGNPATH_PROJECT_SLUG: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          SIGNPATH_POLICY_SLUG: ${{ vars.SIGNPATH_POLICY_SLUG }}
+        shell: bash
+        run: |
+          if [ -n "$SIGNPATH_API_TOKEN" ] && [ -n "$SIGNPATH_ORGANIZATION_ID" ] \
+            && [ -n "$SIGNPATH_PROJECT_SLUG" ] && [ -n "$SIGNPATH_POLICY_SLUG" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+            echo "Code-Signierung über SignPath ist aktiv." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "Code-Signierung nicht konfiguriert; die Pakete bleiben unsigniert." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Publish ${{ matrix.rid }}
         shell: bash
         run: |
@@ -55,6 +78,41 @@ jobs:
         run: |
           & "publish/${{ matrix.rid }}/${{ matrix.exe }}" --selfcheck
 
+      - name: Unsigniertes Paket hochladen (Windows, nur mit Signierung)
+        if: steps.signing.outputs.enabled == 'true' && runner.os == 'Windows'
+        id: unsigned
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: unsigned-${{ matrix.rid }}
+          path: publish/${{ matrix.rid }}
+          if-no-files-found: error
+
+      - name: Signierung bei SignPath anfordern (Windows, nur mit Signierung)
+        if: steps.signing.outputs.enabled == 'true' && runner.os == 'Windows'
+        uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3.2
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG }}
+          github-artifact-id: ${{ steps.unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: publish/signed-${{ matrix.rid }}
+
+      - name: Signiertes Paket übernehmen und Signatur prüfen (Windows, nur mit Signierung)
+        if: steps.signing.outputs.enabled == 'true' && runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Copy-Item -Path "publish/signed-${{ matrix.rid }}/*" -Destination "publish/${{ matrix.rid }}" -Recurse -Force
+          $exe = "publish/${{ matrix.rid }}/${{ matrix.exe }}"
+          $signature = Get-AuthenticodeSignature -FilePath $exe
+          Write-Host "Signaturstatus der exe: $($signature.Status)"
+          if ($signature.Status -ne 'Valid') {
+            throw "Signierung war aktiv, aber die exe hat keine gültige Signatur ($($signature.Status))."
+          }
+          & $exe --selfcheck
+          if ($LASTEXITCODE -ne 0) { throw "Selbsttest der signierten exe fehlgeschlagen." }
+
       - name: Archiv erstellen (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
@@ -67,6 +125,11 @@ jobs:
         shell: bash
         run: |
           (cd publish && zip -r "../xplat-maxcube-${VERSION}-${{ matrix.rid }}.zip" "${{ matrix.rid }}")
+
+      - name: Build-Attestation erzeugen
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2.4.0
+        with:
+          subject-path: xplat-maxcube-${{ env.VERSION }}-${{ matrix.rid }}.zip
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:

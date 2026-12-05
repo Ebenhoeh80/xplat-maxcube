@@ -8,6 +8,12 @@ Das Format orientiert sich am [Keep a Changelog](https://keepachangelog.com/de/1
 
 ## [Unreleased]
 
+### Hinzugefügt
+
+- Release-Workflow: optionale Code-Signierung der Windows-exe über SignPath. Sie läuft nur, wenn die Repository-Variablen `SIGNPATH_ORGANIZATION_ID`, `SIGNPATH_PROJECT_SLUG`, `SIGNPATH_POLICY_SLUG` und das Secret `SIGNPATH_API_TOKEN` gesetzt sind. Ohne sie bleiben die Pakete wie bisher unsigniert. Der Workflow prüft die Signatur der exe nach dem Signieren und schlägt fehl, wenn sie nicht gültig ist.
+- Release-Archive erhalten eine Build-Attestation (Build Provenance) in GitHub; Prüfung mit `gh attestation verify`.
+- README (EN/DE) und Betriebsdoku: Smart App Control (SAC) und Prüfung der Downloads (SHA-256, Attestation) sowie ein Abschnitt „Richtlinie zur Code-Signatur“. Die Code-Signatur ist **geplant, noch nicht aktiv**: Aktuelle Releases sind unsigniert, und SAC kann sie blockieren.
+
 ## [1.0.0] - 2026-12-05
 
 ### Hinzugefügt

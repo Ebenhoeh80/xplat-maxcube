@@ -49,6 +49,7 @@ Version **1.0.0** (`Directory.Build.props:3`), published on 2026-12-05 as
 - [Documentation](#documentation)
 - [Development](#development)
 - [Support this project](#support-this-project)
+- [Code signing policy](#code-signing-policy)
 - [Contributing and license](#contributing-and-license)
 
 ## How it works
@@ -134,6 +135,39 @@ checked with the headless self-test and attached to the release together with
   session is required. Missing system libraries produce a concrete hint instead
   of a stack trace. For a source checkout, `./start.sh --install-deps` installs
   them with your sudo password.
+
+### Windows: Smart App Control and verifying downloads
+
+**Smart App Control (SAC)** is a Windows 11 protection that blocks unknown or
+unsigned programs. Unlike SmartScreen, it has **no "Run anyway" option**. The
+current release packages are **not code-signed yet**, so on a PC where SAC is
+on, the app may be blocked from starting. This is not a bug in the app.
+
+To check whether SAC is on, open *Windows Security → App & browser control →
+Smart App Control settings*, or read the registry value
+`HKLM\SYSTEM\CurrentControlSet\Control\CI\Policy`, `VerifiedAndReputablePolicyState`
+(`0` = off, `1` = on, `2` = evaluation mode).
+
+**Recommendation:** do not turn SAC off just because this app is blocked. According
+to Microsoft, SAC can only be turned on again after being turned off by reinstalling
+Windows. Waiting for a signed release is the better option. Code signing is
+planned (see [Code signing policy](#code-signing-policy)); until a signed release
+is published, all releases are unsigned.
+
+**Verify the download:**
+
+- Compare the SHA-256 checksum with `SHA256SUMS.txt` from the same release:
+
+  ```powershell
+  Get-FileHash .\xplat-maxcube-<version>-win-x64.zip -Algorithm SHA256
+  ```
+
+- Verify the build provenance attestation created by GitHub Actions (needs the
+  [GitHub CLI](https://cli.github.com/); from the first release with attestations on):
+
+  ```bash
+  gh attestation verify xplat-maxcube-<version>-win-x64.zip --repo Ebenhoeh80/xplat-maxcube
+  ```
 
 ### Build from source
 
@@ -369,6 +403,15 @@ Sponsoring is voluntary and does not buy support, features or response times. Ev
 </a>
 
 </div>
+
+## Code signing policy
+
+Code signing is **planned, not active**. An application for free code signing
+for open-source projects through the SignPath Foundation is being prepared; the
+status is tracked in [CHANGELOG.md](CHANGELOG.md). Until a signed release is
+published, all release archives and executables are **unsigned**. This section
+will be completed with the signing origin, team roles and privacy policy once
+signing is active.
 
 ## Contributing and license
 
