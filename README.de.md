@@ -87,11 +87,27 @@ Einstellungen für Smart App Control* oder der Registry-Wert
 `HKLM\SYSTEM\CurrentControlSet\Control\CI\Policy`, `VerifiedAndReputablePolicyState`
 (`0` = aus, `1` = an, `2` = Auswertungsmodus).
 
-**Empfehlung:** SAC nicht abschalten, nur weil diese App blockiert wird. Laut
-Microsoft lässt sich SAC nach dem Ausschalten nur durch eine Neuinstallation von
-Windows wieder aktivieren. Besser ist es, auf eine signierte Version zu warten.
-Die Code-Signatur ist geplant (siehe [Richtlinie zur Code-Signatur](#richtlinie-zur-code-signatur));
-bis zur ersten signierten Veröffentlichung sind alle Releases unsigniert.
+**SAC wieder einschalten:** Laut Microsoft-FAQ lässt sich SAC auf unterstützten Geräten
+seit aktuellen Windows-Updates ohne Neuinstallation aus- und wieder einschalten:
+*Windows-Sicherheit → App- und Browsersteuerung → Einstellungen für Smart App Control*.
+Microsoft nennt für KB5127648 (Oktober 2026) ein bekanntes Problem: Danach kann der
+Schalter auf Geräten, auf denen SAC bereits aus war, ausgegraut sein. Der Fix steckt
+in KB5127936 (Windows 11 25H2 und 26H2, Updates ab 28. Oktober 2026) und KB5132061
+(24H2, Updates ab 10. November 2026). Zuerst das aktuelle Update installieren.
+
+**Warum SAC aus bleiben kann:** Die FAQ nennt verwaltete Geräte (Organisation oder
+Entwicklermodus), den S-Modus (ausschalten, dann PC zurücksetzen) und ausgeschaltete
+optionale Diagnosedaten (zurücksetzen oder neu installieren, mit aktivierten Diagnosedaten).
+
+**Empfehlung:** SAC nicht abschalten, nur weil diese App blockiert wird. Besser ist es,
+auf eine signierte Version zu warten. Die Code-Signatur ist geplant (siehe
+[Richtlinie zur Code-Signatur](#richtlinie-zur-code-signatur)); bis zur ersten signierten
+Veröffentlichung sind alle Releases unsigniert.
+
+Das Windows-Verhalten ändert sich mit Updates. Deshalb den aktuellen Windows-Stand gegen
+diese Quellen prüfen: Microsoft Support, *Smart App Control Frequently Asked Questions*
+(Englisch); Microsoft Support, *13. Oktober 2026 – KB5127648 (OS-Builds 26300.9711,
+26200.9711 und 26100.9711)*, bekanntes Problem *You might be unable to turn on Smart App Control*.
 
 **Download prüfen:**
 

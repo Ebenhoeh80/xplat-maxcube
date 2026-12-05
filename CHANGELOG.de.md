@@ -14,6 +14,10 @@ Das Format orientiert sich am [Keep a Changelog](https://keepachangelog.com/de/1
 - Release-Archive erhalten eine Build-Attestation (Build Provenance) in GitHub; Prüfung mit `gh attestation verify`.
 - README (EN/DE) und Betriebsdoku: Smart App Control (SAC) und Prüfung der Downloads (SHA-256, Attestation) sowie ein Abschnitt „Richtlinie zur Code-Signatur“. Die Code-Signatur ist **geplant, noch nicht aktiv**: Aktuelle Releases sind unsigniert, und SAC kann sie blockieren.
 
+### Dokumentation
+
+- Dokumentation: Smart App Control. Die README behauptet nicht mehr, dass SAC nur mit einer Neuinstallation wieder eingeschaltet werden kann. Laut Microsoft-FAQ und dem Known-Issue-Hinweis zu KB5127648 lässt es sich auf unterstützten Geräten mit aktuellen Updates ohne Neuinstallation wieder einschalten. Ausschlussgründe (verwaltete Geräte, S-Modus, Diagnosedaten) und Quellen stehen in README.md und README.de.md.
+
 ## [1.0.0] - 2026-12-05
 
 ### Hinzugefügt
