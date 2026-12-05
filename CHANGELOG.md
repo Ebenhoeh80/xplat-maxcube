@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Release archives get a GitHub build provenance attestation; verify with `gh attestation verify`.
 - README (EN/DE) and operations docs: Smart App Control (SAC) and how to check downloads (SHA-256, attestation), plus a "Code signing policy" section. Code signing is **planned, not active**: current releases are unsigned, and SAC can block them.
 
+### Documentation
+
+- Documentation: Smart App Control. The README no longer claims that SAC can only be turned on again with a reinstall. Per Microsoft's FAQ and the KB5127648 known-issue note, supported devices with current updates can turn it on again without one. Exclusions (managed devices, S mode, diagnostic data) and sources are in README.md and README.de.md.
+
 ## [1.0.0] - 2026-12-05
 
 ### Added

@@ -148,11 +148,27 @@ Smart App Control settings*, or read the registry value
 `HKLM\SYSTEM\CurrentControlSet\Control\CI\Policy`, `VerifiedAndReputablePolicyState`
 (`0` = off, `1` = on, `2` = evaluation mode).
 
-**Recommendation:** do not turn SAC off just because this app is blocked. According
-to Microsoft, SAC can only be turned on again after being turned off by reinstalling
-Windows. Waiting for a signed release is the better option. Code signing is
-planned (see [Code signing policy](#code-signing-policy)); until a signed release
-is published, all releases are unsigned.
+**Turning SAC back on:** Microsoft's FAQ states that recent Windows updates allow
+SAC to be turned off and on again in *Windows Security → App & browser control →
+Smart App Control settings*, without a reinstall. Microsoft's known-issue note for
+KB5127648 says that after the October 2026 update, the switch could be greyed out on
+devices where SAC was already off. The fix is in KB5127936 (Windows 11 25H2 and 26H2,
+updates from 28 October 2026) and KB5132061 (24H2, updates from 10 November 2026).
+Install the current update first.
+
+**Why SAC may stay off:** the FAQ lists managed devices (organisation or developer
+mode), S mode (turn it off, then reset the PC), and optional diagnostic data turned
+off (reset or reinstall with diagnostic data enabled).
+
+**Recommendation:** do not turn SAC off just because this app is blocked. Waiting for
+a signed release is the better option. Code signing is planned (see
+[Code signing policy](#code-signing-policy)); until a signed release is published,
+all releases are unsigned.
+
+Windows behaviour changes with updates, so check the current Windows state against
+the sources: Microsoft Support, *Smart App Control Frequently Asked Questions*; Microsoft
+Support, *October 13, 2026—KB5127648 (OS Builds 26300.9711, 26200.9711 and 26100.9711)*,
+known issue *You might be unable to turn on Smart App Control*.
 
 **Verify the download:**
 
