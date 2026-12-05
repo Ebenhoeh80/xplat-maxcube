@@ -9,6 +9,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-05
+
+### Added
+
+- Single-device setpoint: `SetDeviceTemperatureAsync` sends one heating thermostat a frame with flag 00 (no room flag), the manual mode bit and the temperature in byte 10. Room commands are unchanged. Evidence: `BEOBACHTUNG` from a live test on 2026-12-04/05 (sample of 2, no neighbour change observed); confidence medium, not repeated on hardware.
+- App icon: thermostat dial with a flame, used for the window, the tray, the taskbar and the Windows executable. The SVG source lives in `assets/icon/`; the Windows build embeds a multi-size `.ico`.
+
+### Changed
+
+- The cube session is opened only when needed. It closes after 60 s without a command or connect (`CubeConnectionOptions.IdleDisconnectTimeout`, configurable). A command on a closed session connects on demand to the same endpoint. The cube allows only one TCP session, so a permanently open session can block other clients. Decision and rationale: `docs/en/ARCHITECTURE.md`, ADR-13. No hardware test was performed.
+- A device whose `L:` block lacks the Initialized bit is shown as "Connection lost" (new `DeviceStateInfo.LinkLost`). Its block no longer sets setpoint, mode or temperature of its room.
+- Three or more devices losing their connection in the same `l:` refresh raise one warning. The app does not reset the cube automatically.
+- The tray icon uses the app icon, simplified for 16 px.
+
+### Fixed
+
+- Windows window and tray icon showed the default .NET icon. The embedded multi-size `app-icon.ico` is now used.
+- `start.cmd` starts the app's own exe `MaxCube.UI.Desktop.exe` instead of the DLL through the dotnet host, so the process shows the app icon.
+- The version is set once in `Directory.Build.props` (1.0.0); a test checks that the window title and assembly version match it.
+
+### Verification
+
+- Hardware-free tests cover the frame bytes of the single-device command, the link-loss state and room values, the device-only write path, the mass-event threshold, the icon loading and the version check. No hardware write test was performed for this release.
+- Build with 0 warnings / 0 errors and 596/596 hardware-free tests green (Domain 67, Application 104, Protocol 205, Infrastructure 77, UI 143) on the SDK 10.0.404. The desktop build was checked as a fresh self-contained publish.
+
 ## [0.9.0-a] - 2026-12-05
 
 ### Added
@@ -546,7 +571,8 @@ Gleichzeitig werden die gefährlichsten Erstnutzer-Fallen geschlossen.
   Seriennummern und Raumwerte enthalten und ist vor der Weitergabe zu prüfen;
   ein Hinweis steht direkt im Viewer. Keine Cloud, kein HTTP, keine Telemetrie.
 
-[Unreleased]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v0.9.0-a...HEAD
+[Unreleased]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/Ebenhoeh80/xplat-maxcube/releases/tag/v1.0.0
 [0.9.0-a]: https://github.com/Ebenhoeh80/xplat-maxcube/releases/tag/v0.9.0-a
 [0.9.0]: https://github.com/Ebenhoeh80/xplat-maxcube/releases/tag/v0.9.0
 [0.8.3]: https://github.com/Ebenhoeh80/xplat-maxcube/releases/tag/v0.8.3
