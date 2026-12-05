@@ -506,7 +506,13 @@ public class AdminServiceTests
     [InlineData("1.2.3.4.5", false)]
     [InlineData("", false)]
     [InlineData("1.2.3.-4", false)]
-    public void Network_addresses_need_four_decimal_octets(string value, bool expected)
+    [InlineData("001.2.3.4", false)]
+    [InlineData("010.0.0.1", false)]
+    [InlineData("1.2.3.00", false)]
+    [InlineData("0.0.0.0", true)]
+    [InlineData("255.255.255.255", true)]
+    [InlineData("0.10.100.0", true)]
+    public void Network_addresses_need_four_decimal_octets_without_leading_zeros(string value, bool expected)
     {
         CubeApplicationService.IsStrictIPv4(value).Should().Be(expected);
     }

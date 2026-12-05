@@ -23,6 +23,9 @@ public sealed class FileAppLog : ILogStore
         RegexOptions.Compiled);
     private static readonly Regex SerialNumber = new(@"\bJEQ[A-Za-z0-9]+\b",
         RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+    // 24-Bit-Funkadresse als sechs Großbuchstaben-Hex-Ziffern (RadioAddress.ToString, Format "X6").
+    private static readonly Regex RadioAddress = new(@"(?<![0-9A-Za-z])[0-9A-F]{6}(?![0-9A-Za-z])",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
     private readonly string _directory;
     private readonly TimeProvider _time;
@@ -139,7 +142,7 @@ public sealed class FileAppLog : ILogStore
         }
     }
 
-    /// <summary>Default-Export: alle bekannten Stufen, keine Redaktion – wie bisher.</summary>
+    /// <summary>Default-Export: alle bekannten Stufen, mit Redaktion personenbezogener Angaben.</summary>
     public string Export(string targetDirectory) => Export(targetDirectory, new LogExportOptions());
 
     public string Export(string targetDirectory, LogExportOptions options)
@@ -226,6 +229,7 @@ public sealed class FileAppLog : ILogStore
     {
         var redacted = IPv4Address.Replace(line, "[IP]");
         redacted = SerialNumber.Replace(redacted, "[SERIAL]");
+        redacted = RadioAddress.Replace(redacted, "[RF]");
 
         foreach (var name in (knownNames ?? Array.Empty<string>())
                      .Where(name => !string.IsNullOrWhiteSpace(name))

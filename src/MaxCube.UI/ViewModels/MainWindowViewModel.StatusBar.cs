@@ -151,7 +151,7 @@ public partial class MainWindowViewModel
                 return;
             }
 
-            var path = _logStore!.Export(directory);
+            var path = _logStore!.Export(directory, new LogExportOptions { RedactPersonalData = true });
             SetSuccess(L("LogExportDone", path));
             _log.Write("INFO", $"Protokoll exportiert: {path}");
         }

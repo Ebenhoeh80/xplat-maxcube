@@ -7,7 +7,9 @@
 >
 > **Note on the public repo:** The RE inputs (`decompiled/`, `extracted/`, `evidence/`) are not part of `xplat-maxcube` for licensing reasons. The `file:line` references below point to these local inputs; only our own analyses under `docs/` are published.
 
-**German original:** The authoritative source is [`docs/INDEX.md`](../INDEX.md). All 25 documents under `docs/` have an English translation here in `docs/en/`; the translations are machine-created; DE/EN were reviewed and approved by the user on 27.11.2026, FR/IT/NL/PL await feedback via issues/PRs.
+**Language rule (English primary, per the global policy):** Public documentation is English primary. The German version is a complete, consistent counterpart. Every change updates both versions.
+
+**Which file is which version:** The English version lives here in `docs/en/`, with the same file name as its German counterpart [`docs/INDEX.md`](../INDEX.md) and the other German files directly under `docs/`. So `docs/X.md` pairs with `docs/en/X.md`. Renaming to the `<name>.de.md` convention is still open. The file names of all 24 documents under `docs/` (including `INDEX.md`) have an English counterpart here; the content currency of the translations has not been checked. The translations are machine-created; DE/EN were reviewed and approved by the user on 27.11.2026, FR/IT/NL/PL await feedback via issues/PRs.
 
 ---
 

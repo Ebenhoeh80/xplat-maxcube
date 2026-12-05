@@ -5,7 +5,16 @@
 >
 > **Hinweis zum öffentlichen Repo:** Die RE-Eingaben (`decompiled/`, `extracted/`, `evidence/`) sind aus Lizenzgründen nicht Bestandteil von `xplat-maxcube`. Die nachfolgenden `Datei:Zeile`-Belege verweisen auf diese lokalen Eingaben; veröffentlicht sind ausschließlich unsere eigenen Auswertungen unter `docs/`.
 
-**Englische Fassung:** Alle 25 Dokumente unter `docs/` haben eine englische Übersetzung unter [`docs/en/`](en/INDEX.md). Die Übersetzungen sind maschinell erstellt; DE/EN wurden am 27.11.2026 vom Nutzer geprüft und freigegeben, FR/IT/NL/PL erwarten Rückmeldung über Issues/PRs. Maßgeblich ist die deutsche Quelle.
+**Sprachregel (Englisch primär, gemäß globaler Vorgabe):** Öffentliche Dokumentation ist englisch primär. Die deutsche Fassung ist ein vollständiges, inhaltlich konsistentes Gegenstück. Jede Änderung aktualisiert beide Fassungen.
+
+**Zuordnung der Fassungen:**
+
+| Fassung | Speicherort | Rolle |
+|---|---|---|
+| Englisch (primär) | [`docs/en/`](en/INDEX.md), gleicher Dateiname wie das Gegenstück | Primäre, öffentlich sichtbare Fassung |
+| Deutsch (Gegenstück) | `docs/<dateiname>.md` (diese Dateien) | Vollständiges deutsches Gegenstück, Analysequelle |
+
+Die Namen beider Fassungen sind identisch, also bildet `docs/X.md` mit `docs/en/X.md` ein Paar. Die Umbenennung in die Konvention `<dateiname>.de.md` ist offen und noch nicht umgesetzt. Die Dateinamen aller 24 Dokumente unter `docs/` (einschließlich `INDEX.md`) haben ein englisches Gegenstück unter `docs/en/`; die inhaltliche Aktualität der Übersetzungen ist damit nicht geprüft. Die Übersetzungen sind maschinell erstellt; DE/EN wurden am 27.11.2026 vom Nutzer geprüft und freigegeben, FR/IT/NL/PL erwarten Rückmeldung über Issues/PRs.
 
 ---
 
