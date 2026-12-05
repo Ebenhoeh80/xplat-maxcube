@@ -173,7 +173,7 @@ words of 2 bytes each; bit layout: 7 bits temperature (×2) + 9 bits time in
 
 `EVIDENCED` (Q1):
 
-- `H:<cube-serial>,097f2c,0113,00000000,477719c0,00,32,0d0c09,1404,03,0000\r\n`
+- `H:<cube-serial>,<rf-address>,0113,00000000,477719c0,00,32,0d0c09,1404,03,0000\r\n`
   = serial, RF address, firmware, unknown, HTTP connection ID, duty cycle,
   free slots, date `YYMMDD`, time `HHMM`, state, NTP counter.
 - `v:<Base64 timezone>,<UTC seconds since 2000-01-01 as HEX>\r\n`; cube replies `A:`.

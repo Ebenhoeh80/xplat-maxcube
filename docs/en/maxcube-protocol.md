@@ -105,7 +105,7 @@ If indices 7/8 are missing, `cubeDate = null` is set (`MaxCubeStateFactory.java:
 **Authentic example (INFERENCE regarding concrete values, format source-evidenced); corrected 24.11.2026: field 7 is hexadecimal `1a0b18` = 26.11.24, not decimal `261124`:**
 
 ```text
-H:<cube-serial>,1d2a3c,111,00,00,05,1f,1a0b18,0c1e,3,0002
+H:<cube-serial>,<rf-address>,111,00,00,05,1f,1a0b18,0c1e,3,0002
 ```
 
 ### 3.3 State / lifecycle
@@ -204,9 +204,9 @@ All examples show the exact wire string without representable `\r\n` (CRLF is pr
 
 | No. | Command | Syntax | Meaning | Example | Response | Source location |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Identify/hello | `H:` line from cube | Serial number, RF address, firmware, optionally duty/date | `H:<cube-serial>,1d2a3c,111` | – (initial frame) | `CubeConnection.java:53-62` |
+| 1 | Identify/hello | `H:` line from cube | Serial number, RF address, firmware, optionally duty/date | `H:<cube-serial>,<rf-address>,111` | – (initial frame) | `CubeConnection.java:53-62` |
 | 2 | Query device list | `l:\r\n` | Delivers complete device list | `l:` | `L:<base64>` | `ListDevicesCubeCommand.java:16-24` |
-| 3 | Query configuration | `c:<adrHex24>\r\n` | Configuration of a device/cube | `c:1d2a3c` | `C:1d2a3c,<base64>` | `GetConfigurationCubeCommand.java:26-35` |
+| 3 | Query configuration | `c:<adrHex24>\r\n` | Configuration of a device/cube | `c:<rf-address>` | `C:<rf-address>,<base64>` | `GetConfigurationCubeCommand.java:26-35` |
 | 4 | Send metadata | `m:<index2>,<utf8Bytes>\r\n` | Metadata in blocks (1900 bytes/block) | `m:00,{"rooms":[...]}` | `A:` (per block) | `SendMetadataCubeCommand.java:42-51` |
 | 5 | Start inclusion | `n:<timeoutHex16>\r\n` | Inclusion for 60 s | `n:003c` | `N:<base64>` | `FetchNewDevicesCubeCommand.java:44-49` |
 | 6 | Abort inclusion | `x:\r\n` | Ends inclusion mode | `x:` | `N:` (last line with empty body) or `A:`-independent | `CancelInclusionModeCubeCommand.java:35-48` |
@@ -214,17 +214,17 @@ All examples show the exact wire string without representable `\r\n` (CRLF is pr
 | 8 | Set URL | `u:<url>\r\n` | App URL of the cube | `u:http://www.eq3.de` | `A:` | `SetUrlCommand.java:9-20` |
 | 9 | Set interval | `i:<intervalHex32>,<00000000>\r\n` | Update interval; 2nd argument hard-coded `0` | `i:000003e8,00000000` | `A:` | `IntervalCubeCommand.java:23-26` |
 | 10 | Send radiogram | `s:<base64(payload)>\r\n` | Device command (control/config/assign/remove) | `s:/wDcAA...` | `S:<dutyHex>,<discarded>,<freeHex>` | `DeviceSendCommand.java:30-38`, `ClientCommand.java:53` |
-| 11 | Reset radiogram | `r:01,<base64(adrHigh,adrMid,adrLow)>\r\n` | Resets a device | `r:01,HSo8` (address `1d2a3c`) | `S:...` | `ResetDeviceRadiogram.java:20-38` |
+| 11 | Reset radiogram | `r:01,<base64(adrHigh,adrMid,adrLow)>\r\n` | Resets a device | `r:01,<base64>` (address `<rf-address>`) | `S:...` | `ResetDeviceRadiogram.java:20-38` |
 | 12 | Encrypt | `e:<plaintext>\r\n` | Cube performs AES | `e:something` | `E:<base64-cipher>` | `AESEncryptCubeCommand.java:23-28` |
 | 13 | Decrypt | `d:<base64-cipher>\r\n` | Cube performs AES | `d:4b9m...` | `D:<base64-plain>` | `AESDecryptCubeCommand.java:23-28` |
 | 14–20 | Remote proxy (**not** cube TCP commands) | `B:/G:/J:/P:/O:/V:/W:` | HTTP request to the device app URL, not port 62910 ("POST" only inferred) | – | `b:/g:/j:/p:/o:/v:/w:` | Section 6.1; `MaxRemoteProxy.java:67-175` |
 | 21 | Reset gateway | `a:\r\n` | Hardware reset; client reads **no** ACK | `a:` | – | `ResetGatewayCubeCommand.java:11-12` |
-| 22 | Delete devices | `t:<countHex8>,<force>,<base64(3N address bytes)>\r\n` | Deletes devices, optionally factory reset | `t:01,1,HSo8` | `A:` | `DeleteDevicesCubeCommand.java:33-39,52-66` |
+| 22 | Delete devices | `t:<countHex8>,<force>,<base64(3N address bytes)>\r\n` | Deletes devices, optionally factory reset | `t:01,1,<base64>` | `A:` | `DeleteDevicesCubeCommand.java:33-39,52-66` |
 | 23 | Push-button config | `w:<base64(66 bytes)>\r\n` | Two 33-byte templates | `w:...` | `A:` | `PushButtonConfigurationCubeCommand.java:18,25-29` |
 | 24 | Time/timezone config | `v:<base64(24 bytes)>[,<ntpHex>]\r\n` | Winter + summer + optional NTP offset | `v:...`,`v:...,1c` | `A:` | `AdjustTimezoneConfigurationCommand.java:24-31` |
 | 25 | Set NTP server | `f:[server1][,server2]\r\n` | Up to two servers | `f:pool.ntp.org,time.eq-3.de` | `F:...` | `SetNTPServerCommand.java:22-31,36-41` |
 | 26 | Query NTP server | `f:\r\n` | Reads current servers | `f:` | `F:<raw>` | `QueryNTPServerCommand.java:20-34` |
-| 27 | Wakeup | `z:<minHex8>,<A\|D\|G>[,<target>]\r\n` | Wake device/group/all | `z:1e,D,1d2a3c` | `A:` | `WakeupCommand.java:23-32` |
+| 27 | Wakeup | `z:<minHex8>,<A\|D\|G>[,<target>]\r\n` | Wake device/group/all | `z:1e,D,<rf-address>` | `A:` | `WakeupCommand.java:23-32` |
 | 28 | Query state (local) | *(no wire command)* | `FetchGatewayStateCubeCommand` only copies `RawCubeState` into `MaxCubeState` | – | – | `FetchGatewayStateCubeCommand.java:19-20` |
 
 ### 6.1 Remote proxy protocol (CODE-VERIFIED, not implemented)
@@ -439,7 +439,7 @@ header(0x40, masterThermostatAddress)
 
 **Weekly profile example** (`SetRoomWeekTemperatureProfile.java:89-100`): one telegram per day with `FrameType 0x10`, `weekDay` at byte 10 bits 0..2, `telegram==1` at byte 10 bit 4, switching points from byte 11/12 (pairs of 6-bit temperature starting at byte 11 bit 1 and **9-bit time**: 8 bits in byte 12, 9th bit as overflow into byte 11 bit 0, cf. `:404`); with >7 switching points a second telegram with 6 points (`:81-84`). The byte comparison against the Python encoding is evidenced in `byte-abgleich-python-java.md`.
 
-**Reset radiogram `r:`** (`ResetDeviceRadiogram.java:20-38`, `DeleteDevicesCubeCommand.java:52-66`): opcode is literally `r:01,`, payload = three address bytes big-endian, Base64-encoded. For `0x1d2a3c` → `r:01,HSo8\r\n` (bytes `1d 2a 3c`; **correction 24.11.2026:** an older version of this table named `Ha0/PA==`, which encodes four bytes and thus does not match the specification). Afterwards response `S:...` (same path as `s:`).
+**Reset radiogram `r:`** (`ResetDeviceRadiogram.java:20-38`, `DeleteDevicesCubeCommand.java:52-66`): opcode is literally `r:01,`, payload = three address bytes big-endian, Base64-encoded. For `<rf-address>` → `r:01,<base64>\r\n` (bytes `<3 address bytes>`; **correction 24.11.2026:** an older version of this table named `Ha0/PA==`, which encodes four bytes and thus does not match the specification). Afterwards response `S:...` (same path as `s:`).
 
 **Mapping of client commands to radiograms:** `TransmissionRadiogramBuilder.createDeviceRadiograms()` validates the command and creates the list (`TransmissionRadiogramBuilder.java:12-16`); `ResetRadiogramBuilder` prepends `r:01,…` reset telegrams where needed (`ResetRadiogramBuilder.java:26-33,43-63`). Each client command is assigned to a category via `@ClientCommandInfo(scope=...)` (HouseConfiguration, RoomControl, RoomConfiguration, DeviceConfiguration, DeviceAssociation, DeviceRemoval; `ResetRadiogramBuilder.java:142-167`).
 
@@ -621,10 +621,10 @@ The following sequence is reconstructed from the receive and send paths. Concret
 
 ```text
 [App]  TCP connect <cube-ip>:62910
-[Cube] H:<cube-serial>,1d2a3c,111,00,00,05,1f,1a0b18,0c1e,3,0002
+[Cube] H:<cube-serial>,<rf-address>,111,00,00,05,1f,1a0b18,0c1e,3,0002
 [App]  socket.setSoTimeout(70000)
-[Cube] C:1d2a3c,AQABHQoD...          (Cube-Konfiguration; in RawCubeState gemerkt)
-[Cube] C:1d2a01,AQABHQoD...          (Geräte-Konfiguration)
+[Cube] C:<rf-address>,AQABHQoD...          (Cube-Konfiguration; in RawCubeState gemerkt)
+[Cube] C:<rf-address>,AQABHQoD...          (Geräte-Konfiguration)
 [Cube] M:00,05,eyJyb29tcyI6W119      (Metadata-Block 0 von 5)
 [Cube] M:01,05,...
 [Cube] M:02,05,...
@@ -632,12 +632,12 @@ The following sequence is reconstructed from the receive and send paths. Concret
 [Cube] M:04,05,...
 [Cube] L:CgEdKgEcATU...              (Device-Liste; beendet receiveDeviceAndMetaData)
 
-[App]  s:<base64 Radiogramm frameType=0x40, receiver=1d2a3c, mode=Temporary, temp=21.0>
+[App]  s:<base64 Radiogramm frameType=0x40, receiver=<rf-address>, mode=Temporary, temp=21.0>
 [Cube] S:05,0,1f
        -> dutyCycle=5, discarded=false, freeMemorySlots=31
 
-[App]  c:1d2a01
-[Cube] C:1d2a01,AQABHQoD...
+[App]  c:<rf-address>
+[Cube] C:<rf-address>,AQABHQoD...
 
 [App]  f:pool.ntp.org
 [Cube] F:pool.ntp.org
