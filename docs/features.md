@@ -21,7 +21,7 @@ Priorisierte Funktionsliste als Grundlage für eine Neuimplementierung. Quellen 
 
 ## 2. Feature-Matrix
 
-Status (Stand 24.11.2026, Gremium Runde 5): `umgesetzt` = lokal nutzbar, `teilweise` = Kernfunktion mit Einschränkung, `ersetzt` = durch eine lokale Alternative abgebildet, `verworfen` = nicht abbildbar oder bewusst ausgeschlossen (Cloud abgeschaltet, Browser/Jetty, Firmware-Schreiben), `fehlt` = nicht verdrahtet (derzeit keine Zeile). Die Matrix beschreibt weiterhin das Original; der Status bewertet die C#-App.
+Status (Stand 24.11.2026, Gremium Runde 5): `umgesetzt` = lokal nutzbar, `teilweise` = Kernfunktion mit Einschränkung, `ersetzt` = durch eine lokale Alternative abgebildet, `verworfen` = nicht abbildbar oder bewusst ausgeschlossen (Cloud-Abschaltung angekündigt, Browser/Jetty, Firmware-Schreiben), `fehlt` = nicht verdrahtet (derzeit keine Zeile). Die Matrix beschreibt weiterhin das Original; der Status bewertet die C#-App.
 
 **Belegtiefe der umgesetzten Zeilen (ehrliche Einordnung, kein Hardwarebeweis):**
 
@@ -33,7 +33,7 @@ Status (Stand 24.11.2026, Gremium Runde 5): `umgesetzt` = lokal nutzbar, `teilwe
 
 **Nicht abbildbar / bewusst nicht enthalten (`verworfen`):** Internetsteuerung, Produktkonto, Kontoinformationen, Remote-Ablaufwarnung, Passwortstärke (Cloud-Abschaltung zum 01.07.2023 angekündigt, Remote-Proxy ist Cloud-HTTP); Proxy-Konfiguration (nur für Cloud/Update nötig); App-Software-Update und Update-Splash (kein Update-Server, kein HTTP-Check); Cube-Firmware aktualisieren (Firmware-Schreiben bleibt aus Sicherheitsgründen deaktiviert: Gerätedefekt-Risiko, keine Firmwaredatei verfügbar); Browserwarnung (kein Browser). `Fehlerbericht senden` ist `ersetzt` durch den lokalen Diagnosebericht ohne Versand. `Wochenprogramm` bleibt `teilweise`: Tagesleiste und Schnellbearbeitung (±5 min, ±0,5 °C) sind da, ein Drag-and-drop-Editor nicht.
 
-**FAKT (Nutzerhinweis 25.11.2026, in dieser Sitzung nicht extern verifiziert):** eQ-3 hat die MAX!-Cloud-Steuerung abgeschaltet und nach Angabe des Nutzers auch die zugehörige Cloud-App aus dem Android- und iOS-App-Store entfernt. Die Abschaltung zum 01.07.2023 ist nur als Ankündigung belegt (eQ-3-Pressemitteilung 2020); der tatsächliche Zustand nach diesem Datum ist `(unbelegt)`. Fernzugriff, Produktkonto, Proxy und App-Update bleiben damit dauerhaft `verworfen`; die C#-App bleibt lokal.
+**BELEGT (eQ-3-Pressemitteilung vom 01.07.2020; Wikipedia DE, Artikel „EQ-3“, Abschnitt „Max“):** eQ-3 hat 2020 die Einstellung der MAX!-Cloud zum 01.07.2023 angekündigt. Ein lokaler Betrieb bleibt möglich. Ob die Abschaltung vollzogen wurde und ob die Cloud-App aus den App-Stores entfernt wurde, ist nicht unabhängig bestätigt (`(unbelegt)`); ein Nutzerhinweis vom 25.11.2026 ist dafür keine Quelle. Die C#-App arbeitet nur lokal über den Cube und ist davon nicht abhängig. Fernzugriff, Produktkonto, Proxy und App-Update bleiben `verworfen`; das ist eine eigene Designentscheidung.
 
 | Feature | Beschreibung | Priorität | Status | Aufwand | Begründung | Komplexität | Abhängigkeiten | Quelle |
 |---|---|---|---|---|---|---|---|---|
@@ -75,7 +75,7 @@ Status (Stand 24.11.2026, Gremium Runde 5): `umgesetzt` = lokal nutzbar, `teilwe
 | Firmware-Version prüfen | Aktuelle und empfohlene Cube-Firmware vergleichen | P1 | umgesetzt | M | Updateentscheidung | mittel | Update-Service | `indexStructureController.js:313-400`; `max.local.properties:17-18` |
 | Cube-Firmware aktualisieren | Firmware-Update mit Fortschritt und Abschlussstatus | P1 | verworfen | XL | Hardwarenah, risikobehaftet | sehr hoch | Firmware-Prüfung, Download | `indexStructureController.js:401-551`; `APICalls.js:1157-1225` |
 | App-Software-Update | Neue Client-/Serverversion erkennen und herunterladen | P1 | verworfen | L | Betriebssicherheit und Aktualität | hoch | Update-URL, Shell | `InteractiveSplash.java:297-320`; `VersionChecker.java:1-160`; `max.local.properties:13-14` |
-| Internetsteuerung / Fernzugriff | ~~Remote-Zugriff aktivieren und Zugangsdaten setzen~~ **verworfen 24.11.2026** (Cloud abgeschaltet, keine Zugangsdaten in der App) | ~~P1~~ | verworfen | M | Fernbedienung über MAX! Portal | mittel | Produktkonto, Validierung | `settingsInternetController.js:74-330`; `MaxLocalApi.java:120-124` |
+| Internetsteuerung / Fernzugriff | ~~Remote-Zugriff aktivieren und Zugangsdaten setzen~~ **verworfen 24.11.2026** (Cloud-Abschaltung angekündigt, keine Zugangsdaten in der App) | ~~P1~~ | verworfen | M | Fernbedienung über MAX! Portal | mittel | Produktkonto, Validierung | `settingsInternetController.js:74-330`; `MaxLocalApi.java:120-124` |
 | Produktkonto-Aktivierung | ~~Cube über Product Key mit dem Konto verknüpfen~~ **verworfen 24.11.2026** (Remote-Proxy ist Cloud-HTTP, bewusst ausgeschlossen) | ~~P1~~ | verworfen | M | Voraussetzung für Fernzugriff | mittel | Internetsteuerung | `indexController.js:157-163`, `:658-745`; `MaxLocalApi.java:221-225` |
 | Kontoinformationen anzeigen | Aktivierungs- und Ablaufinformationen anzeigen | P2 | verworfen | S | Informationsfunktion | niedrig | Produktkonto | `indexController.js:705-720`; `showProductAccountInfoView.js:1-73` |
 | Remote-Ablaufwarnung | Hinweis vor Ablauf der Fernzugriffsberechtigung | P2 | verworfen | S | Präventive Information | niedrig | Produktkonto | `indexController.js:688-704`; `remoteSoonInvalidView.js:1-137` |

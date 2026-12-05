@@ -14,7 +14,7 @@
 | DNS | **not required** | cube addressed via IP/host:port; `CubeConnectionOptions.cs:10-13` |
 | Certificates / TLS | **not present** | no HTTPS endpoints; local TCP/UDP protocol |
 | Secrets management | **not present** | no credentials, no tokens, no product account (`docs/features.md:78-82`) |
-| Proxy | **discarded** | only needed for cloud/update; cloud shut down (`docs/features.md:83`) |
+| Proxy | **discarded** | only needed for cloud/update; cloud shutdown announced (`docs/features.md:83`) |
 | Cloud / remote access | **discarded** | user notice 25.11.2026, `FACT`, not externally verified (`docs/features.md:36`) |
 
 **Open question:** Whether an internal distribution or MDM system exists outside this repository is `UNKNOWN`. This documentation describes only this repository.

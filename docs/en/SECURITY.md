@@ -28,7 +28,7 @@ flowchart TB
   C -- "unkommentierte Wire-Protokolle" --> S
 ```
 
-**User notice (25 Nov 2026, not externally verified):** according to the user, the cloud control is shut down and the app was removed from the Android/iOS stores; the shutdown on 01.07.2023 is only announced (`docs/features.md:34-36`). Therefore there is no remote access, product account, or proxy function that would need to store credentials.
+**Cloud (announced, execution not confirmed):** eQ-3 announced in 2020 that the MAX! cloud would be shut down on 1 July 2023; whether the shutdown was carried out is not independently confirmed (`docs/features.md:34-36`). Therefore there is no remote access, product account, or proxy function that would need to store credentials.
 
 ## 2. Authentication
 

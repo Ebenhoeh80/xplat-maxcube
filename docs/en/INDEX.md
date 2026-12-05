@@ -54,7 +54,7 @@ This [INDEX.md](INDEX.md) remains the directory of **analysis sources**; the ten
 
 **Strategy decision (24.11.2026): Own C# protocol layer; Bouni (MIT) as spec, Python `maxcube-api` 0.4.3 as behavior oracle, Java REA and `ha-maxcube` as cross-check. No NuGet package available; `MAXSharp` is AGPL v3 and frozen. Details in `protokoll-referenzen.md` section 9 and `ha-maxcube-erkenntnisse.md` section 10.
 
-**Cloud status (user notice 25.11.2026, `FACT`, not externally verified):** eQ-3 has shut down MAX! cloud control and removed the cloud app from the Android and iOS app stores. The `discarded` rows in [features.md](features.md) are therefore permanently excluded.
+**Cloud status (`EVIDENCED`):** eQ-3 announced in 2020 that the MAX! cloud would be shut down on 1 July 2023; local operation remains possible (eQ-3 press release of 1 July 2020; German Wikipedia "EQ-3", section "Max"). Whether the shutdown was carried out is not independently confirmed (`UNKNOWN`). The `discarded` rows in [features.md](features.md) remain excluded as a deliberate design decision.
 
 **Important cross-references:**
 - Default value conflict (properties vs. `Room` constructor): `docs/domain-model.md` section 3.2 → `docs/target-architecture.md` section 6.

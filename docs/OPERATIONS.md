@@ -12,7 +12,7 @@
 | DNS | **nicht erforderlich** | Cube wird per IP/host:port adressiert; `CubeConnectionOptions.cs:10-13` |
 | Zertifikate / TLS | **nicht vorhanden** | keine HTTPS-Endpunkte; lokales TCP/UDP-Protokoll |
 | Secrets-Management | **nicht vorhanden** | keine Zugangsdaten, keine Tokens, kein Produktkonto (`docs/features.md:78-82`) |
-| Proxy | **verworfen** | nur für Cloud/Update nötig; Cloud abgeschaltet (`docs/features.md:83`) |
+| Proxy | **verworfen** | nur für Cloud/Update nötig; Cloud-Abschaltung angekündigt (`docs/features.md:83`) |
 | Cloud / Fernzugriff | **verworfen** | Nutzerhinweis 25.11.2026, `FAKT`, nicht extern verifiziert (`docs/features.md:36`) |
 
 **Offene Frage:** Ob außerhalb dieses Repositorys ein internes Verteilungs- oder MDM-System existiert, ist `UNBEKANNT`. Diese Doku beschreibt nur dieses Repository.
