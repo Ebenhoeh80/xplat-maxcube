@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Hinzugefügt
 
+- App-Icon: Thermostat-Skala mit Flamme. Die SVG-Quelle liegt in `assets/icon/`, dazu PNG-Exporte von 16 bis 256 px und ein Windows-`.ico` mit mehreren Größen. Das Icon erscheint im Fenster, in der Taskleiste und in der Windows-exe. Keine funktionale Änderung.
 - Einzelgerät-Sollwert: `SetDeviceTemperatureAsync` sendet einem Heizkörperthermostat ein Telegramm mit Flag 00 (ohne Raum-Flag), Modusbit Manuell und Temperatur in Byte 10. Raumbefehle bleiben unverändert. Beleg: `BEOBACHTUNG` aus dem Livetest am 04./05.12.2026 (Stichprobe 2, keine Nachbaränderung beobachtet); Konfidenz mittel, auf der Hardware nicht wiederholt.
 
 ### Geändert
