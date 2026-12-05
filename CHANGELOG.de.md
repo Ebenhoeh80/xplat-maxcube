@@ -8,6 +8,31 @@ Das Format orientiert sich am [Keep a Changelog](https://keepachangelog.com/de/1
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-05
+
+### Hinzugefügt
+
+- Einzelgerät-Sollwert: `SetDeviceTemperatureAsync` sendet einem Heizkörperthermostat ein Telegramm mit Flag 00 (ohne Raum-Flag), Modusbit Manuell und Temperatur in Byte 10. Raumbefehle bleiben unverändert. Beleg: `BEOBACHTUNG` aus dem Livetest am 04./05.12.2026 (Stichprobe 2, keine Nachbaränderung beobachtet); Konfidenz mittel, auf der Hardware nicht wiederholt.
+- App-Icon: Thermostat-Skala mit Flamme, verwendet für Fenster, Tray, Taskleiste und die Windows-exe. Die SVG-Quelle liegt in `assets/icon/`; der Windows-Build bettet ein `.ico` mit mehreren Größen ein.
+
+### Geändert
+
+- Die Cube-Sitzung wird nur bei Bedarf geöffnet. Sie schließt nach 60 s ohne Befehl oder Verbindungsaufbau (`CubeConnectionOptions.IdleDisconnectTimeout`, konfigurierbar). Ein Befehl auf geschlossener Sitzung verbindet auf demselben Endpoint neu. Der Cube erlaubt nur eine TCP-Session, eine dauerhaft offene Sitzung kann daher andere Clients blockieren. Entscheidung und Begründung: `docs/ARCHITECTURE.md`, ADR-13. Kein Hardware-Test durchgeführt.
+- Ein Gerät, dessen `L:`-Block das Initialized-Bit nicht trägt, wird als „Verbindung verloren“ angezeigt (neu: `DeviceStateInfo.LinkLost`). Sein Block setzt keinen Sollwert, Modus oder keine Temperatur mehr im Raum.
+- Verlieren drei oder mehr Geräte im selben `l:`-Abruf die Verbindung, erscheint eine Meldung. Die App setzt den Cube nicht automatisch zurück.
+- Das Tray-Symbol nutzt das App-Icon, für 16 px vereinfacht.
+
+### Behoben
+
+- Fenster- und Tray-Symbol zeigten unter Windows das Standard-.NET-Symbol. Jetzt wird das eingebettete Multi-Size-`app-icon.ico` verwendet.
+- `start.cmd` startet die eigene exe `MaxCube.UI.Desktop.exe` statt die DLL über den dotnet-Host, daher zeigt der Prozess das App-Icon.
+- Die Version steht einmal in `Directory.Build.props` (1.0.0); ein Test prüft, dass Fenstertitel und Assembly-Version übereinstimmen.
+
+### Verifikation
+
+- Hardwarefreie Tests decken die Frame-Bytes des Einzelgerätebefehls, Verbindungsverlust mit Raumwerten, den reinen Gerätesendepfad, die Schwelle des Massenereignisses, das Laden der Icons und die Versionsprüfung ab. Für dieses Release wurde kein Hardware-Schreibtest durchgeführt.
+- Build mit 0 Warnungen / 0 Fehlern und 596/596 hardwarefreie Tests grün (Domain 67, Application 104, Protocol 205, Infrastructure 77, UI 143) mit dem SDK 10.0.404. Das Desktop-Paket wurde als frisches, selbstständiges Publish geprüft.
+
 ## [0.9.0-a] - 2026-12-05
 
 ### Hinzugefügt
@@ -578,7 +603,8 @@ Gleichzeitig werden die gefährlichsten Erstnutzer-Fallen geschlossen.
   Seriennummern und Raumwerte enthalten und ist vor der Weitergabe zu prüfen;
   ein Hinweis steht direkt im Viewer. Keine Cloud, kein HTTP, keine Telemetrie.
 
-[Unreleased]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v0.9.0-a...HEAD
+[Unreleased]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/Ebenhoeh80/xplat-maxcube/releases/tag/v1.0.0
 [0.9.0-a]: https://github.com/Ebenhoeh80/xplat-maxcube/releases/tag/v0.9.0-a
 [0.9.0]: https://github.com/Ebenhoeh80/xplat-maxcube/releases/tag/v0.9.0
 [0.8.3]: https://github.com/Ebenhoeh80/xplat-maxcube/releases/tag/v0.8.3
