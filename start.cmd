@@ -32,15 +32,18 @@ if not defined DOTNET (
 )
 
 echo Verwende SDK: !DOTNET!
-set "APP=src\MaxCube.UI.Desktop\bin\Debug\net10.0\MaxCube.UI.Desktop.dll"
+rem Die eigene exe (Apphost) traegt das App-Icon. Sie findet die Laufzeit ohne dotnet-Host
+rem nur ueber DOTNET_ROOT, wenn das SDK nicht im Standardpfad liegt.
+if /i not "!DOTNET!"=="dotnet" for %%D in ("!DOTNET!") do set "DOTNET_ROOT=%%~dpD"
+set "APP=src\MaxCube.UI.Desktop\bin\Debug\net10.0\MaxCube.UI.Desktop.exe"
 
-rem Immer inkrementell bauen: eine vorhandene DLL kann veraltet sein.
+rem Immer inkrementell bauen: eine vorhandene exe oder DLL kann veraltet sein.
 echo Baue Solution ...
 "!DOTNET!" build MaxCube.slnx --nologo -v:minimal
 if errorlevel 1 goto :failed
 
 echo Starte MAX! Cube Local App ...
-"!DOTNET!" "!APP!" %*
+"!APP!" %*
 if errorlevel 1 goto :failed
 exit /b 0
 

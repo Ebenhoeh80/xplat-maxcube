@@ -13,7 +13,7 @@
 | Desktop | Win32 | X11 oder Wayland | `start.sh:3-4`, `Program.cs:23-24` |
 | Cube für Hardwaretests | optional | optional | Alle Tests laufen hardwarefrei (`LoopbackFakeCube.cs:10-12`) |
 
-`start.cmd` und `start.sh` suchen ein SDK, bauen inkrementell und starten die Debug-DLL mit übergebenen Argumenten (`start.cmd:8-43`, `start.sh:8-35`). Für reine Codearbeit genügen:
+`start.cmd` und `start.sh` suchen ein SDK, bauen inkrementell und starten die eigene Debug-exe `MaxCube.UI.Desktop.exe` mit übergebenen Argumenten (`start.cmd:8-47`, `start.sh:8-35`). Die exe trägt das App-Icon; unter Windows startet kein dotnet-Host mit der DLL mehr. Für reine Codearbeit genügen:
 
 ```powershell
 dotnet restore MaxCube.slnx

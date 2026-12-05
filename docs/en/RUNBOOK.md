@@ -30,7 +30,7 @@ cd /pfad/zu/app-maxcube
 bash start.sh
 ```
 
-Both scripts look for a .NET 10 SDK, build incrementally, and start the desktop DLL (`start.cmd:8-43`, `start.sh:8-35`). Without an SDK: start the published self-contained package from `publish/win-x64` or `publish/linux-x64` (`ci.yml:39-69`).
+Both scripts look for a .NET 10 SDK, build incrementally, and `start.cmd` starts the app's own exe while `start.sh` starts the DLL (`start.cmd:8-47`, `start.sh:8-35`). Without an SDK: start the published self-contained package from `publish/win-x64` or `publish/linux-x64` (`ci.yml:39-69`).
 
 **Expected:** window with nine tabs; title/status show version `0.8.3` (`Directory.Build.props:3-5`, `AppVersionProvider.cs:13-24`).
 
