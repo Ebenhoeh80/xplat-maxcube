@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - App icon: thermostat dial with a flame. The SVG source lives in `assets/icon/`, with PNG exports from 16 to 256 px and a multi-size Windows `.ico`. The icon is used for the window, the tray, the taskbar and the Windows executable. No functional change.
 - Single-device setpoint: `SetDeviceTemperatureAsync` sends one heating thermostat a frame with flag 00 (no room flag), the manual mode bit and the temperature in byte 10. Room commands are unchanged. Evidence: `BEOBACHTUNG` from a live test on 2026-12-04/05 (sample of 2, no neighbour change observed); confidence medium, not repeated on hardware.
 
+### Fixed
+
+- Window and tray icon on Windows showed the default .NET icon instead of the app icon. Cause: the PNG was converted to an icon through a bitmap fallback without size selection. Windows now uses the embedded multi-size `app-icon.ico`. The desktop self-check loads both app icons through the real loader.
+
 ### Changed
 
 - Tray icon uses the app icon instead of a generated orange dot. The icon is simplified for 16 px: thicker ring, no dot, simpler flame.

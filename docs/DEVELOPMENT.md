@@ -117,7 +117,7 @@ Es gibt **62 `[RelayCommand]`-Attribute** (statische Inventur 27.11.2026), u. a.
 
 Kontext-Hilfe: sechs Themen `Connect/Rooms/Week/Config/Devices/Cube`, Sprung auf Reiter 7 (`Settings.cs:27,151-169`, `Strings.cs:265-276`, `MainWindow.axaml:40,198,310,375,451-457`).
 
-Tray: Icon aus dem eingebetteten Export `app-icon-32.png` (`AppIcon.cs`, `App.axaml.cs`), `TrayShow`/`TrayExit` und Sprachwechsel (`App.axaml.cs:51,80-115`). Fehlt Desktop-Tray-Unterstützung, startet die App trotzdem (`App.axaml.cs:116-121`). „Schließen versteckt Fenster“ ist Standard **aus** (`Settings.cs:48-53`, `App.axaml.cs:53-60`). Instanzschutz per exklusiver Lockdatei (`InstanceLock.cs:5-10,19-49`, `App.axaml.cs:31-41`, `AlreadyRunningWindow.cs:7-30`).
+Tray und Fenster: Icon aus `AppIcon.cs` (Windows: eingebettetes `app-icon.ico`, sonst `app-icon-<Größe>.png`; `App.axaml.cs`), `TrayShow`/`TrayExit` und Sprachwechsel (`App.axaml.cs:51,80-115`). Fehlt Desktop-Tray-Unterstützung, startet die App trotzdem (`App.axaml.cs:116-121`). „Schließen versteckt Fenster“ ist Standard **aus** (`Settings.cs:48-53`, `App.axaml.cs:53-60`). Instanzschutz per exklusiver Lockdatei (`InstanceLock.cs:5-10,19-49`, `App.axaml.cs:31-41`, `AlreadyRunningWindow.cs:7-30`).
 
 ## 3. Tests
 

@@ -4,6 +4,7 @@
     <ApplicationIcon>..\..\assets\icon\app-icon.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="..\..\assets\icon\app-icon.ico" LogicalName="app-icon.ico" />
     <EmbeddedResource Include="..\..\assets\icon\png\app-icon-32.png" LogicalName="app-icon-32.png" />
     <EmbeddedResource Include="..\..\assets\icon\png\app-icon-256.png" LogicalName="app-icon-256.png" />
   </ItemGroup>
