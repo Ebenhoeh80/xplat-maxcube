@@ -23,7 +23,7 @@ Prioritized feature list as a basis for a reimplementation. Sources are exclusiv
 
 ## 2. Feature matrix
 
-Status (as of 24.11.2026, committee round 5): `implemented` = locally usable, `partial` = core function with limitation, `replaced` = mapped by a local alternative, `discarded` = cannot be mapped or deliberately excluded (cloud shut down, browser/Jetty, firmware writing), `missing` = not wired (currently no row). The matrix still describes the original; the status evaluates the C# app.
+Status (as of 24.11.2026, committee round 5): `implemented` = locally usable, `partial` = core function with limitation, `replaced` = mapped by a local alternative, `discarded` = cannot be mapped or deliberately excluded (cloud shutdown announced, browser/Jetty, firmware writing), `missing` = not wired (currently no row). The matrix still describes the original; the status evaluates the C# app.
 
 **Evidence depth of implemented rows (honest classification, no hardware proof):**
 
@@ -35,7 +35,7 @@ Status (as of 24.11.2026, committee round 5): `implemented` = locally usable, `p
 
 **Not mappable / deliberately omitted (`discarded`):** Internet control, product account, account information, remote expiry warning, password strength (cloud shutdown announced for 01.07.2023, remote proxy is cloud HTTP); proxy configuration (only needed for cloud/update); app software update and update splash (no update server, no HTTP check); cube firmware update (firmware writing remains disabled for safety: risk of device damage, no firmware file available); browser warning (no browser). `Send error report` is `replaced` by the local diagnostic report without transmission. `Weekly program` remains `partial`: day bar and quick editing (±5 min, ±0.5 °C) are present, but no drag-and-drop editor.
 
-**FACT (user notice 25.11.2026, not externally verified in this session):** eQ-3 has shut down MAX! cloud control and, according to the user, also removed the associated cloud app from the Android and iOS app stores. The shutdown on 01.07.2023 is evidenced only as an announcement (eQ-3 press release 2020); the actual state after that date is `UNKNOWN`. Remote access, product account, proxy, and app update therefore remain permanently `discarded`; the C# app stays local.
+**EVIDENCED (eQ-3 press release of 1 July 2020; German Wikipedia, article "EQ-3", section "Max"):** eQ-3 announced in 2020 that the MAX! cloud would be shut down on 1 July 2023. Local operation remains possible. Whether the shutdown was carried out, and whether the cloud app was removed from the app stores, is not independently confirmed (`UNKNOWN`); a user notice of 25.11.2026 is not a source for it. The C# app works only locally through the Cube and does not depend on the cloud. Remote access, product account, proxy, and app update remain `discarded`; this is a deliberate design decision.
 
 | Feature | Description | Priority | Status | Effort | Rationale | Complexity | Dependencies | Source |
 |---|---|---|---|---|---|---|---|---|
@@ -77,7 +77,7 @@ Status (as of 24.11.2026, committee round 5): `implemented` = locally usable, `p
 | Check firmware version | Compare current and recommended cube firmware | P1 | implemented | M | Update decision | medium | Update service | `indexStructureController.js:313-400`; `max.local.properties:17-18` |
 | Update cube firmware | Firmware update with progress and completion status | P1 | discarded | XL | Close to hardware, risky | very high | Firmware check, download | `indexStructureController.js:401-551`; `APICalls.js:1157-1225` |
 | App software update | Detect and download new client/server version | P1 | discarded | L | Operational security and currency | high | Update URL, shell | `InteractiveSplash.java:297-320`; `VersionChecker.java:1-160`; `max.local.properties:13-14` |
-| Internet control / remote access | ~~Enable remote access and set credentials~~ **discarded 24.11.2026** (cloud shut down, no credentials in the app) | ~~P1~~ | discarded | M | Remote control via MAX! portal | medium | Product account, validation | `settingsInternetController.js:74-330`; `MaxLocalApi.java:120-124` |
+| Internet control / remote access | ~~Enable remote access and set credentials~~ **discarded 24.11.2026** (cloud shutdown announced, no credentials in the app) | ~~P1~~ | discarded | M | Remote control via MAX! portal | medium | Product account, validation | `settingsInternetController.js:74-330`; `MaxLocalApi.java:120-124` |
 | Product account activation | ~~Link cube to account via product key~~ **discarded 24.11.2026** (remote proxy is cloud HTTP, deliberately excluded) | ~~P1~~ | discarded | M | Prerequisite for remote access | medium | Internet control | `indexController.js:157-163`, `:658-745`; `MaxLocalApi.java:221-225` |
 | Show account information | Display activation and expiry information | P2 | discarded | S | Informational function | low | Product account | `indexController.js:705-720`; `showProductAccountInfoView.js:1-73` |
 | Remote expiry warning | Notice before remote access authorization expires | P2 | discarded | S | Preventive information | low | Product account | `indexController.js:688-704`; `remoteSoonInvalidView.js:1-137` |

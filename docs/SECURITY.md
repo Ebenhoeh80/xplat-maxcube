@@ -26,7 +26,7 @@ flowchart TB
   C -- "unkommentierte Wire-Protokolle" --> S
 ```
 
-**Nutzerhinweis (25.11.2026, nicht extern verifiziert):** Die Cloud-Steuerung ist laut Nutzer abgeschaltet und die App aus Android-/iOS-Stores entfernt; die Abschaltung zum 01.07.2023 ist nur angekündigt (`docs/features.md:34-36`). Deshalb gibt es keine Fernzugriffs-, Produktkonto- oder Proxy-Funktion, die Zugangsdaten speichern müsste.
+**Cloud (Ankündigung, Vollzug nicht bestätigt):** eQ-3 hat 2020 die Einstellung der MAX!-Cloud zum 01.07.2023 angekündigt; ob sie vollzogen wurde, ist nicht unabhängig bestätigt (`docs/features.md:34-36`). Deshalb gibt es keine Fernzugriffs-, Produktkonto- oder Proxy-Funktion, die Zugangsdaten speichern müsste.
 
 ## 2. Authentifizierung
 

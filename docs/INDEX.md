@@ -59,7 +59,7 @@ Dieses [INDEX.md](INDEX.md) bleibt das Verzeichnis der **Analysequellen**; die z
 
 **Strategie-Entscheidung (24.11.2026): Eigene C#-Protokollschicht; Bouni (MIT) als Spec, Python `maxcube-api` 0.4.3 als Verhaltensoracle, Java-REA und `ha-maxcube` als Quervergleich. Kein NuGet-Paket vorhanden; `MAXSharp` ist AGPL v3 und eingefroren. Details in `protokoll-referenzen.md` Abschnitt 9 und `ha-maxcube-erkenntnisse.md` Abschnitt 10.
 
-**Cloud-Status (Nutzerhinweis 25.11.2026, `FAKT`, nicht extern verifiziert):** eQ-3 hat die MAX!-Cloud-Steuerung abgeschaltet und die Cloud-App aus dem Android- und iOS-App-Store entfernt. Die `verworfen`-Zeilen in [features.md](features.md) bleiben damit dauerhaft ausgeschlossen.
+**Cloud-Status (`BELEGT`):** eQ-3 hat 2020 die Einstellung der MAX!-Cloud zum 01.07.2023 angekündigt; ein lokaler Betrieb bleibt möglich (eQ-3-Pressemitteilung vom 01.07.2020, Wikipedia DE „EQ-3“, Abschnitt „Max“). Ob die Abschaltung vollzogen wurde, ist nicht unabhängig bestätigt (`UNBEKANNT`). Die `verworfen`-Zeilen in [features.md](features.md) bleiben als eigene Designentscheidung ausgeschlossen.
 
 **Wichtige Querverweise:**
 - Default-Wert-Konflikt (Properties vs. `Room`-Konstruktor): `docs/domain-model.md` Abschnitt 3.2 → `docs/target-architecture.md` Abschnitt 6.

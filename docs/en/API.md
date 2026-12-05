@@ -317,7 +317,7 @@ sequenceDiagram
 | Area | Status | Reason |
 |---|---|---|
 | HTTP/REST, Jetty, DWR, browser UI | discarded | no server in C# project; original web layer not ported |
-| Cloud, remote access, product account, proxy | discarded | cloud shut down; user notice 25.11.2026 (not externally verified) |
+| Cloud, remote access, product account, proxy | discarded | cloud shutdown announced in 2020 (eQ-3); design decision |
 | App update/Getdown/HTTP check | discarded | no update dependency |
 | Cube firmware write | disabled | no golden capture, risk of device damage |
 | Opcodes `u:`, `e:`, `d:`, `a:` in app path | classes present, not wired | cloud/update related; no local action |

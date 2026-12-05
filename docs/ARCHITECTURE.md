@@ -11,7 +11,7 @@ Die App stellt die lokal nutzbaren Funktionen der ehemaligen eQ-3 MAX! Local App
 
 ### 1.2 Geschäftlicher Nutzen
 
-Die MAX!-Hardware bleibt ohne Herstellercloud und ohne Browser/Java-Shell bedienbar. Wärmekomfort, Heizperioden und Gerätestruktur können lokal konfiguriert werden; der Betrieb ist ohne Internet, ohne Produktkonto und ohne App-Update-Server möglich. Der Nutzerhinweis vom 25.11.2026 bestätigt, dass die Cloud-App aus Android-/iOS-Stores entfernt wurde; damit ist der lokale Weg der einzig verbleibende (`docs/features.md:34-36`).
+Die MAX!-Hardware bleibt ohne Herstellercloud und ohne Browser/Java-Shell bedienbar. Wärmekomfort, Heizperioden und Gerätestruktur können lokal konfiguriert werden; der Betrieb ist ohne Internet, ohne Produktkonto und ohne App-Update-Server möglich. eQ-3 hat 2020 die Einstellung der MAX!-Cloud zum 01.07.2023 angekündigt; die App ist davon unabhängig und arbeitet nur lokal (`docs/features.md:34-36`).
 
 ### 1.3 Hauptfunktionen
 
@@ -43,7 +43,7 @@ C4Context
   System(App, "MAX! Cube Local App 1.0.0", "Avalonia-Desktop-App, Windows/Linux")
   System(Cube, "eQ-3 MAX! Cube", "Firmware 273–275, TCP 62910, UDP 23272")
   SystemDb(Cache, "maxcube.db", "SQLite-Cache, Einstellungen, Audit")
-  SystemExt(Cloud, "MAX! Cloud", "Abschaltung zum 01.07.2023 angekündigt; laut Nutzerhinweis abgeschaltet, App aus Stores entfernt")
+  SystemExt(Cloud, "MAX! Cloud", "Einstellung zum 01.07.2023 angekündigt (2020); Vollzug nicht unabhängig bestätigt")
   Rel(Betreiber, App, "Bedient Räume, Profile, Struktur")
   Rel(App, Cube, "TCP-Kommandos, L/C/M/S-Telegramme; UDP nur benutzerinitiiert")
   Rel(App, Cache, "Offline-Anzeige, Einstellungen, Audit")
@@ -247,7 +247,7 @@ Der Cache wird bei jedem Connect vollständig überschrieben (`SqliteStateStore.
 | ADR-01 | Eigene C#-Protokollschicht statt NuGet-Bibliothek | Kein passendes C#-Paket; `MAXSharp` AGPL und eingefroren | `docs/INDEX.md:28` |
 | ADR-02 | Clean Architecture mit Ports/Adapter | Protokoll und SQLite dürfen die Fachlogik/UI nicht verunreinigen | `Composition.cs:18-47` |
 | ADR-03 | Cube Source of Truth, SQLite nur Cache | Original hat keine DB; veraltete Cache-Daten dürfen nicht zurückfließen | `SqliteStateStore.cs:8-13`, `docs/INDEX.md:113` |
-| ADR-04 | Kein Cloud/Fernzugriff/Produktkonto/Proxy/Update | Cloud abgeschaltet; Store-Hinweis 25.11.2026; keine Zugangsdaten in der App | `docs/features.md:34-36` |
+| ADR-04 | Kein Cloud/Fernzugriff/Produktkonto/Proxy/Update | Cloud-Abschaltung angekündigt (2020); Designentscheidung; keine Zugangsdaten in der App | `docs/features.md:34-36` |
 | ADR-05 | Firmware-Schreiben deaktiviert | Kein Golden-Capture, Gerätedefekt-Risiko, keine Firmwaredatei | `README.md` alt:76, `docs/gremium.md:11` |
 | ADR-06 | UDP nur benutzerinitiiert | Kein Broadcast beim Start; Netzwerkkonfiguration nur mit Bestätigung | `docs/features.md:41`, `UdpNetworkConfigurator.cs:10-13` |
 | ADR-07 | InvariantGlobalization + eigene Spracherkennung | Start auf schlanken Linux-Systemen ohne libicu | `Directory.Build.props:12`, `SystemLanguage.cs:6-14` |

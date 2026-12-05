@@ -315,7 +315,7 @@ sequenceDiagram
 | Fläche | Status | Grund |
 |---|---|---|
 | HTTP/REST, Jetty, DWR, Browser-UI | verworfen | kein Server im C#-Projekt; Original-Webschicht nicht portiert |
-| Cloud, Fernzugriff, Produktkonto, Proxy | verworfen | Cloud abgeschaltet; Nutzerhinweis 25.11.2026 (nicht extern verifiziert) |
+| Cloud, Fernzugriff, Produktkonto, Proxy | verworfen | Cloud-Abschaltung 2020 angekündigt (eQ-3); Designentscheidung |
 | App-Update/Getdown/HTTP-Check | verworfen | keine Update-Abhängigkeit |
 | Cube-Firmware schreiben | deaktiviert | kein Golden-Capture, Gerätedefekt-Risiko |
 | Opcodes `u:`, `e:`, `d:`, `a:` im App-Pfad | Klassen vorhanden, nicht verdrahtet | cloud-/updatebezogen; keine lokale Aktion |
