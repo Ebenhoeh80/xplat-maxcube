@@ -13,7 +13,7 @@ The app provides the locally usable functions of the former eQ-3 MAX! Local Appl
 
 ### 1.2 Business benefit
 
-MAX! hardware remains operable without manufacturer cloud and without a browser/Java shell. Heating comfort, heating periods, and device structure can be configured locally; operation is possible without internet, without a product account, and without an app update server. eQ-3 announced in 2020 that the MAX! cloud would be shut down on 1 July 2023; the app does not depend on it and works only locally (`docs/features.md:34-36`).
+MAX! hardware remains operable without manufacturer cloud and without a browser/Java shell. Heating comfort, heating periods, and device structure can be configured locally; operation is possible without internet, without a product account, and without an app update server. eQ-3 announced in 2020 that the MAX! cloud would be discontinued on 01.07.2023. Local operation via the Cube is not affected. The shutdown and the removal of the official app from the stores are not independently confirmed (`docs/features.md:34-36`).
 
 ### 1.3 Main functions
 
@@ -249,7 +249,7 @@ The cache is completely overwritten on every connect (`SqliteStateStore.cs:236-2
 | ADR-01 | Own C# protocol layer instead of NuGet library | No suitable C# package; `MAXSharp` AGPL and frozen | `docs/INDEX.md:28` |
 | ADR-02 | Clean Architecture with ports/adapters | Protocol and SQLite must not contaminate business logic/UI | `Composition.cs:18-47` |
 | ADR-03 | Cube source of truth, SQLite cache only | Original has no DB; stale cache data must not flow back | `SqliteStateStore.cs:8-13`, `docs/INDEX.md:113` |
-| ADR-04 | No cloud/remote access/product account/proxy/update | Cloud shutdown announced (2020); design decision; no credentials in the app | `docs/features.md:34-36` |
+| ADR-04 | No cloud/remote access/product account/proxy/update | Cloud discontinuation announced (2020); design decision; no credentials in the app | `docs/features.md:34-36` |
 | ADR-05 | Firmware writing disabled | No golden capture, risk of device damage, no firmware file | `README.md` old:76, `docs/gremium.md:11` |
 | ADR-06 | UDP only user-initiated | No broadcast at startup; network configuration only with confirmation | `docs/features.md:41`, `UdpNetworkConfigurator.cs:10-13` |
 | ADR-07 | InvariantGlobalization + own language detection | Startup on slim Linux systems without libicu | `Directory.Build.props:12`, `SystemLanguage.cs:6-14` |

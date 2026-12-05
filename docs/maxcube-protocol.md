@@ -192,7 +192,7 @@ Quelle: `decompiled/essentials/sources/de/eq3/max/al/core/IOperationCodes.java:5
 | `e:/E:`, `d:/D:` | klein = Request, groß = Response | – | Wie bei `f:/F:`. |
 | `l:/L:`, `c:/C:`, `m:/M:` | klein = Request, groß = Response | – | Wie oben; `M:` ist zusätzlich unaufgeforderter State-Stream. |
 
-**Aufgelöst 24.11.2026:** Die Familie `B/G/J/P/O/V/W` samt Kleinschreibung gehört zum **Remote-Proxy** über HTTP, nicht zum Cube-TCP. Vollständig CODE-BELEGT durch `decompiled/*/sources/de/eq3/max/al/local/remoteproxy/` (sieben Request-Klassen, `MaxRemoteProxy.java:67-175,303-315`, `RemoteProxyRequest.java:27-56`, `RemoteProxyResponse.java:29-58`). Der Request wird als `H:` + Kommando Base64-kodiert, über die Cube-Krypto (`e:`) verschlüsselt und per HTTP-Request an die Device-App-URL gesendet („POST" aus `setDoOutput(true)` ohne `setRequestMethod` gefolgert, nicht wörtlich im Code); die Antwort läuft über `d:` zurück. `b:OK`, `g:<user>,<enabled>`, `o:<value>`, `v:<…>`, `w:<…>` sind die aus dem Bytecode belegten Antwortformate, keine Live-Messung. Nur `OUTGOING_MORE_DATA` (`g:`, `:38`) bleibt eine tote Konstante (`UNBEKANNT`). Die Cloud-Abschaltung war zum 01.07.2023 angekündigt; die Familie wird bewusst **nicht** in die lokale Integration übernommen.
+**Aufgelöst 24.11.2026:** Die Familie `B/G/J/P/O/V/W` samt Kleinschreibung gehört zum **Remote-Proxy** über HTTP, nicht zum Cube-TCP. Vollständig CODE-BELEGT durch `decompiled/*/sources/de/eq3/max/al/local/remoteproxy/` (sieben Request-Klassen, `MaxRemoteProxy.java:67-175,303-315`, `RemoteProxyRequest.java:27-56`, `RemoteProxyResponse.java:29-58`). Der Request wird als `H:` + Kommando Base64-kodiert, über die Cube-Krypto (`e:`) verschlüsselt und per HTTP-Request an die Device-App-URL gesendet („POST" aus `setDoOutput(true)` ohne `setRequestMethod` gefolgert, nicht wörtlich im Code); die Antwort läuft über `d:` zurück. `b:OK`, `g:<user>,<enabled>`, `o:<value>`, `v:<…>`, `w:<…>` sind die aus dem Bytecode belegten Antwortformate, keine Live-Messung. Nur `OUTGOING_MORE_DATA` (`g:`, `:38`) bleibt eine tote Konstante (`UNBEKANNT`). Die Einstellung der Cloud war zum 01.07.2023 angekündigt; die Familie wird bewusst **nicht** in die lokale Integration übernommen.
 
 ---
 
@@ -227,7 +227,7 @@ Alle Beispiele zeigen den exakten Wire-String ohne darstellbares `\r\n` (am Ende
 
 ### 6.1 Remote-Proxy-Protokoll (CODE-BELEGT, nicht implementiert)
 
-Die sieben Großbuchstaben-Opcodes und `g:` gehören zu einem **zweiten Protokoll**: HTTP-Request an die Device-App-URL der (abgeschalteten) MAX!-Cloud („POST" aus `setDoOutput(true)` gefolgert). Die Großbuchstabenzeile wird nie direkt an Port 62910 gesendet; ihre Base64-Nutzload läuft aber als `e:`-Argument über TCP.
+Die sieben Großbuchstaben-Opcodes und `g:` gehören zu einem **zweiten Protokoll**: HTTP-Request an die Device-App-URL der MAX!-Cloud (Einstellung angekündigt) („POST" aus `setDoOutput(true)` gefolgert). Die Großbuchstabenzeile wird nie direkt an Port 62910 gesendet; ihre Base64-Nutzload läuft aber als `e:`-Argument über TCP.
 
 **Transport:** `H:<serial>,<rfHex>,<fwHex>\r\n` + Kommandozeile → Base64 → Cube-Krypto `e:` → Base64-dekodiert als HTTP-Body; Header `Opt` (Hersteller-Namensraum, Wert hier nicht wiederholt) und `MAX-Serial`. Antwort: Base64 → Cube-Krypto `d:` → Base64 → Zeilenparser `line[0]` / `line.substring(2).split(",")` (`RemoteProxyRequest.java:27-56`, `RemoteProxyResponse.java:29-58`, `MaxRemoteProxy.java:182-190`). **Präzisierung:** `e:`/`d:` sind echte TCP-Befehle an den Cube; die Base64-Nutzlast läuft als `e:`-Argument über Port 62910, die Großbuchstabenzeile selbst tut es nicht. „POST" ist aus `setDoOutput(true)` ohne `setRequestMethod` gefolgert.
 
@@ -242,7 +242,7 @@ Die sieben Großbuchstaben-Opcodes und `g:` gehören zu einem **zweiten Protokol
 | `W:` | `<productKey>`, `[A-Z0-9-]*` ≤ 40 | `w:<activated>,<expiry>,<days>,<criteriaKeyViolation>` | `ActivateProductRequest.java:7-17`, `MaxRemoteProxy.java:167-173` |
 | `g:` | operative `G:`-Antwort (siehe oben); `OUTGOING_MORE_DATA` (`:38`) ist **tot** | – | `IOperationCodes.java:25,38` |
 
-**Entscheidung für die Integration:** bewusst **nicht** übernehmen – Cloud-Abschaltung zum 01.07.2023 angekündigt, keine Zugangsdaten/Produktkeys in der App, keine Remote-Schnittstelle. Ein unerwartetes `b:/g:/j:/p:/o:/v:/w:` **als Antwortzeile** auf Port 62910 ist ein unbekanntes Opcode und führt zu `UnknownCubeOpcodeException` (`CubeCommands.cs:58-60`), nicht zu einem Erfolg. `v:` und `w:` bleiben gültige Requests (`CubeCommands.cs:309,338`).
+**Entscheidung für die Integration:** bewusst **nicht** übernehmen – Einstellung der Cloud zum 01.07.2023 angekündigt, keine Zugangsdaten/Produktkeys in der App, keine Remote-Schnittstelle. Ein unerwartetes `b:/g:/j:/p:/o:/v:/w:` **als Antwortzeile** auf Port 62910 ist ein unbekanntes Opcode und führt zu `UnknownCubeOpcodeException` (`CubeCommands.cs:58-60`), nicht zu einem Erfolg. `v:` und `w:` bleiben gültige Requests (`CubeCommands.cs:309,338`).
 
 **Reihenfolgengarantie:** Es gibt genau einen Worker (`CubeGateway`-Thread) und eine Queue; Befehle werden in FIFO-Reihenfolge abgearbeitet (`CubeConnection.java:215-222`, `CubeGateway.java:52-59`). `execute()` ist synchron (Semaphore, `CubeConnectionCommand.java:30-49`).
 
@@ -686,7 +686,7 @@ Die folgende Sequenz ist aus den Empfangs- und Sende-Pfaden rekonstruiert. Konkr
 | `F:`-Antwortformat | UNBEKANNT | Nur `startsWith("F:")` geprüft; Parsing nicht in gelesenen Dateien |
 | `OUTGOING_MORE_DATA` (`g:`) | UNBEKANNT | Tote Konstante (`IOperationCodes.java:38`); kein Produzent im Java-Baum. Die operative `g:`-Antwort ist geklärt (Abschnitt 6.1) |
 | AES-Verfahren/Schlüssel | UNBEKANNT | Delegation an Cube; kein Schlüssel im lokalen Code gefunden |
-| Remote-Proxy `B/G/J/P/O/V/W` samt Antworten | CODE-BELEGT, bewusst unübernommen | Vollständig implementiert in `decompiled/*/remoteproxy/`; aber HTTP-Cloud-Protokoll, nicht Cube-TCP. Cloud-Abschaltung zum 01.07.2023 angekündigt (Abschnitt 6.1) |
+| Remote-Proxy `B/G/J/P/O/V/W` samt Antworten | CODE-BELEGT, bewusst unübernommen | Vollständig implementiert in `decompiled/*/remoteproxy/`; aber HTTP-Cloud-Protokoll, nicht Cube-TCP. Einstellung der Cloud zum 01.07.2023 angekündigt (Abschnitt 6.1) |
 | 5000-ms-Scheduler für Watchdog/idleCall | INFERENZ | Vom Auftraggeber verifiziert; Scheduler-Bean nicht in analysierten Dateien |
 | `CubeGateway.run()`-Schleife | INFERENZ | JADX-Dekompilierung inkonsistent (`CubeGateway.java:63-106`); Ablauf aus Byte-Code-Kommentar abgeleitet |
 | `SetUrlCommand`-Default | quellbelegt | `http://www.eq3.de` (`SetUrlCommand.java:9`) |

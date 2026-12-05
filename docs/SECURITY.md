@@ -26,7 +26,7 @@ flowchart TB
   C -- "unkommentierte Wire-Protokolle" --> S
 ```
 
-**Cloud (Ankündigung, Vollzug nicht bestätigt):** eQ-3 hat 2020 die Einstellung der MAX!-Cloud zum 01.07.2023 angekündigt; ob sie vollzogen wurde, ist nicht unabhängig bestätigt (`docs/features.md:34-36`). Deshalb gibt es keine Fernzugriffs-, Produktkonto- oder Proxy-Funktion, die Zugangsdaten speichern müsste.
+**Cloud:** eQ-3 hat 2020 die Einstellung der MAX!-Cloud zum 01.07.2023 angekündigt. Der lokale Betrieb über den Cube bleibt davon unberührt. Die Abschaltung und die Entfernung der offiziellen App aus den Stores sind nicht unabhängig bestätigt (`docs/features.md:34-36`). Deshalb gibt es keine Fernzugriffs-, Produktkonto- oder Proxy-Funktion, die Zugangsdaten speichern müsste.
 
 ## 2. Authentifizierung
 

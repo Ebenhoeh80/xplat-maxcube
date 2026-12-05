@@ -37,7 +37,7 @@
 **Explizit nicht enthalten (bewusst weggelassen):**
 - Eingebetteter HTTP-Server, DWR, Browser-Autostart, Session-Handling.
 - Getdown/basierter Selbstupdater und `~/.MAX_UPDATE`, `~/.MAX_BACKUP` (Bootstrapper-Logik, `evidence/javap-starter.txt:15-25`).
-- ~~Remote-Portal-Proxy (`IMaxRemoteProxy`, `UrlRetriever`) – nur als optionales Future Feature (siehe `docs/features.md`).~~ **Verworfen 24.11.2026:** Der Remote-Proxy ist HTTP-Cloud-Protokoll der abgeschalteten Cloud; die Opcodes sind vollständig `CODE-BELEGT` (`docs/maxcube-protocol.md` Abschnitt 6.1) und werden bewusst nicht implementiert (AP-4.4 gestrichen).
+- ~~Remote-Portal-Proxy (`IMaxRemoteProxy`, `UrlRetriever`) – nur als optionales Future Feature (siehe `docs/features.md`).~~ **Verworfen 24.11.2026:** Der Remote-Proxy ist HTTP-Cloud-Protokoll der MAX!-Cloud (Einstellung angekündigt); die Opcodes sind vollständig `CODE-BELEGT` (`docs/maxcube-protocol.md` Abschnitt 6.1) und werden bewusst nicht implementiert (AP-4.4 gestrichen).
 
 ---
 

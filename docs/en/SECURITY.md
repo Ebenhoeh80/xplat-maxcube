@@ -28,7 +28,7 @@ flowchart TB
   C -- "unkommentierte Wire-Protokolle" --> S
 ```
 
-**Cloud (announced, execution not confirmed):** eQ-3 announced in 2020 that the MAX! cloud would be shut down on 1 July 2023; whether the shutdown was carried out is not independently confirmed (`docs/features.md:34-36`). Therefore there is no remote access, product account, or proxy function that would need to store credentials.
+**Cloud:** eQ-3 announced in 2020 that the MAX! cloud would be discontinued on 01.07.2023. Local operation via the Cube is not affected. The shutdown and the removal of the official app from the stores are not independently confirmed (`docs/features.md:34-36`). Therefore there is no remote access, product account, or proxy function that would need to store credentials.
 
 ## 2. Authentication
 
