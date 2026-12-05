@@ -67,7 +67,24 @@ public class AppIconTests
     {
         var project = File.ReadAllText(Path.Combine(RepositoryRoot(), "src", "MaxCube.UI.Desktop", "MaxCube.UI.Desktop.csproj"));
         project.Should().Contain(@"..\..\assets\icon\app-icon.ico");
+        project.Should().Contain(@"..\..\assets\icon\png\app-icon-32.png");
         project.Should().Contain(@"..\..\assets\icon\png\app-icon-256.png");
-        project.Should().Contain("app-icon.png");
+        project.Should().Contain("app-icon-32.png");
+        project.Should().Contain("app-icon-256.png");
+    }
+
+    [Fact]
+    public void Tray_and_window_load_the_same_icon_source()
+    {
+        var source = Path.Combine(RepositoryRoot(), "src", "MaxCube.UI.Desktop");
+        var app = File.ReadAllText(Path.Combine(source, "App.axaml.cs"));
+        var loader = File.ReadAllText(Path.Combine(source, "AppIcon.cs"));
+
+        File.Exists(Path.Combine(source, "TrayIconFactory.cs")).Should().BeFalse("das Tray-Symbol wird nicht mehr gezeichnet");
+        loader.Should().Contain("$\"app-icon-{size}.png\"");
+        app.Should().Contain("Icon = AppIcon.Load(TrayIconSize),");
+        app.Should().Contain("TrayIconSize = 32;");
+        app.Should().Contain("main.Icon = AppIcon.Load(256);");
+        app.Should().NotContain("TrayIconFactory");
     }
 }

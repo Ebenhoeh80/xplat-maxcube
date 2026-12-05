@@ -5,17 +5,17 @@
 Alle bemerkenswerten Änderungen dieses Projekts werden in dieser Datei dokumentiert.
 
 Das Format orientiert sich am [Keep a Changelog](https://keepachangelog.com/de/1.1.0/)-Standard und folgt [Semantic Versioning](https://semver.org/lang/de/).
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
 ### Hinzugefügt
 
-- App-Icon: Thermostat-Skala mit Flamme. Die SVG-Quelle liegt in `assets/icon/`, dazu PNG-Exporte von 16 bis 256 px und ein Windows-`.ico` mit mehreren Größen. Das Icon erscheint im Fenster, in der Taskleiste und in der Windows-exe. Keine funktionale Änderung.
+- App-Icon: Thermostat-Skala mit Flamme. Die SVG-Quelle liegt in `assets/icon/`, dazu PNG-Exporte von 16 bis 256 px und ein Windows-`.ico` mit mehreren Größen. Das Icon erscheint im Fenster, im Tray, in der Taskleiste und in der Windows-exe. Keine funktionale Änderung.
 - Einzelgerät-Sollwert: `SetDeviceTemperatureAsync` sendet einem Heizkörperthermostat ein Telegramm mit Flag 00 (ohne Raum-Flag), Modusbit Manuell und Temperatur in Byte 10. Raumbefehle bleiben unverändert. Beleg: `BEOBACHTUNG` aus dem Livetest am 04./05.12.2026 (Stichprobe 2, keine Nachbaränderung beobachtet); Konfidenz mittel, auf der Hardware nicht wiederholt.
 
 ### Geändert
 
+- Das Tray-Symbol nutzt das App-Icon statt eines gezeichneten orangefarbenen Punkts. Das Icon ist für 16 px vereinfacht: dickerer Ring, ohne Punkt, einfachere Flamme.
 - Die Cube-Sitzung wird nur bei Bedarf geöffnet. Sie schließt nach 60 s ohne Befehl oder Verbindungsaufbau (`CubeConnectionOptions.IdleDisconnectTimeout`, konfigurierbar). Der Watchdog (`l:`-Abfrage, Keepalive) läuft nur bei offener Sitzung. Ein Befehl auf geschlossener Sitzung verbindet auf demselben Endpoint neu; Verbindungsfehler werden wie bisher gemeldet. Der Cube erlaubt nur eine TCP-Session, eine dauerhaft offene Sitzung kann daher andere Clients blockieren. Entscheidung und Begründung: `docs/ARCHITECTURE.md`, ADR-13. Kein Hardware-Test durchgeführt.
 - Ein Gerät, dessen `L:`-Block das Initialized-Bit nicht trägt, wird als „Verbindung verloren“ angezeigt (neu: `DeviceStateInfo.LinkLost`). Sein Block setzt keinen Sollwert, Modus oder keine Temperatur mehr im Raum; zuvor konnte ein solcher Block als Automatik mit 0 °C erscheinen.
 - Verlieren drei oder mehr Geräte im selben `l:`-Abruf die Verbindung, erscheint eine Meldung. Die App setzt den Cube nicht automatisch zurück.

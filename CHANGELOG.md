@@ -11,11 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- App icon: thermostat dial with a flame. The SVG source lives in `assets/icon/`, with PNG exports from 16 to 256 px and a multi-size Windows `.ico`. The icon is used for the window, the taskbar and the Windows executable. No functional change.
+- App icon: thermostat dial with a flame. The SVG source lives in `assets/icon/`, with PNG exports from 16 to 256 px and a multi-size Windows `.ico`. The icon is used for the window, the tray, the taskbar and the Windows executable. No functional change.
 - Single-device setpoint: `SetDeviceTemperatureAsync` sends one heating thermostat a frame with flag 00 (no room flag), the manual mode bit and the temperature in byte 10. Room commands are unchanged. Evidence: `BEOBACHTUNG` from a live test on 2026-12-04/05 (sample of 2, no neighbour change observed); confidence medium, not repeated on hardware.
 
 ### Changed
 
+- Tray icon uses the app icon instead of a generated orange dot. The icon is simplified for 16 px: thicker ring, no dot, simpler flame.
 - The cube session is opened only when needed. It closes after 60 s without a command or connect (`CubeConnectionOptions.IdleDisconnectTimeout`, configurable). The watchdog (`l:` polling, keepalive) runs only while the session is open. A command on a closed session connects on demand to the same endpoint; connection errors are reported as before. The cube allows only one TCP session, so a permanently open session can block other clients. Decision and rationale: `docs/en/ARCHITECTURE.md`, ADR-13. No hardware test was performed.
 - A device whose `L:` block lacks the Initialized bit is shown as "Connection lost" (new `DeviceStateInfo.LinkLost`). Its block no longer sets setpoint, mode or temperature of its room; before, such a block could appear as automatic at 0 °C.
 - Three or more devices losing their connection in the same `l:` refresh raise one warning. The app does not reset the cube automatically.

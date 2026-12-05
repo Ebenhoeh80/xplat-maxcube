@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
   <title>MaxCube app icon: thermostat dial with flame</title>
   <rect x="0" y="0" width="256" height="256" rx="48" ry="48" fill="#2B2F36"/>
-  <path d="M65.8 190.2 A88 88 0 1 1 190.2 190.2" fill="none" stroke="#E07B1F" stroke-width="20" stroke-linecap="round"/>
-  <circle cx="190.2" cy="65.8" r="13" fill="#F4F1EC"/>
-  <path d="M128 80 C150 104 172 122 172 150 C172 172 153 184 128 184 C103 184 84 172 84 150 C84 132 96 120 106 106 C110 122 116 130 123 133 C121 116 123 96 128 80 Z" fill="#E07B1F"/>
+  <path d="M68.6 187.4 A84 84 0 1 1 187.4 187.4" fill="none" stroke="#E07B1F" stroke-width="24" stroke-linecap="round"/>
+  <path d="M128 80 C146 102 172 122 172 150 C172 172 153 184 128 184 C103 184 84 172 84 150 C84 122 110 102 128 80 Z" fill="#E07B1F"/>
 </svg>
