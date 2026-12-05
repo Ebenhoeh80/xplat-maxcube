@@ -17,6 +17,10 @@ public sealed class DesignTimeGateway : ICubeGateway
     public Task<Cube> ConnectAsync(CubeEndpoint endpoint, CancellationToken cancellationToken = default)
         => Task.FromResult(CreateCube());
 
+    public Task SetDeviceTemperatureAsync(
+        RadioAddress device, Temperature setPoint, CancellationToken cancellationToken = default)
+        => Task.CompletedTask;
+
     public Task SetRoomTemperatureAsync(
         int roomId, RadioAddress master, Temperature setPoint, CancellationToken cancellationToken = default)
         => Task.CompletedTask;

@@ -7,6 +7,21 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Single-device setpoint: `SetDeviceTemperatureAsync` sends one heating thermostat a frame with flag 00 (no room flag), the manual mode bit and the temperature in byte 10. Room commands are unchanged. Evidence: `BEOBACHTUNG` from a live test on 2026-12-04/05 (sample of 2, no neighbour change observed); confidence medium, not repeated on hardware.
+
+### Changed
+
+- A device whose `L:` block lacks the Initialized bit is shown as "Connection lost" (new `DeviceStateInfo.LinkLost`). Its block no longer sets setpoint, mode or temperature of its room; before, such a block could appear as automatic at 0 °C.
+- Three or more devices losing their connection in the same `l:` refresh raise one warning. The app does not reset the cube automatically.
+
+### Verification
+
+- Hardware-free tests cover the frame bytes of the single-device command, the link-loss state and room values, the device-only write path, and the mass-event threshold. No hardware write test was performed for this change.
+
 ### Verification
 
 - Release build with 0 warnings / 0 errors and 577/577 hardware-free tests green (Domain 67, Application 100, Protocol 201, Infrastructure 73, UI 136). `dotnet format --verify-no-changes` clean. Run under WSL2 (Debian 13, .NET 10). No hardware write test was performed.

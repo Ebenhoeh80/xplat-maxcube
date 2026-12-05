@@ -7,6 +7,21 @@ Alle bemerkenswerten Änderungen dieses Projekts werden in dieser Datei dokument
 Das Format orientiert sich am [Keep a Changelog](https://keepachangelog.com/de/1.1.0/)-Standard und folgt [Semantic Versioning](https://semver.org/lang/de/).
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Hinzugefügt
+
+- Einzelgerät-Sollwert: `SetDeviceTemperatureAsync` sendet einem Heizkörperthermostat ein Telegramm mit Flag 00 (ohne Raum-Flag), Modusbit Manuell und Temperatur in Byte 10. Raumbefehle bleiben unverändert. Beleg: `BEOBACHTUNG` aus dem Livetest am 04./05.12.2026 (Stichprobe 2, keine Nachbaränderung beobachtet); Konfidenz mittel, auf der Hardware nicht wiederholt.
+
+### Geändert
+
+- Ein Gerät, dessen `L:`-Block das Initialized-Bit nicht trägt, wird als „Verbindung verloren“ angezeigt (neu: `DeviceStateInfo.LinkLost`). Sein Block setzt keinen Sollwert, Modus oder keine Temperatur mehr im Raum; zuvor konnte ein solcher Block als Automatik mit 0 °C erscheinen.
+- Verlieren drei oder mehr Geräte im selben `l:`-Abruf die Verbindung, erscheint eine Meldung. Die App setzt den Cube nicht automatisch zurück.
+
+### Verifikation
+
+- Hardwarefreie Tests decken die Frame-Bytes des Einzelgerätebefehls, Verbindungsverlust mit Raumwerten, den reinen Gerätesendepfad und die Schwelle des Massenereignisses ab. Für diese Änderung wurde kein Hardware-Schreibtest durchgeführt.
+
 ### Verifikation
 
 - Release-Build mit 0 Warnungen / 0 Fehlern und 577/577 hardwarefreie Tests grün (Domain 67, Application 100, Protocol 201, Infrastructure 73, UI 136). `dotnet format --verify-no-changes` ohne Befund. Ausgeführt unter WSL2 (Debian 13, .NET 10). Kein Hardware-Schreibtest.

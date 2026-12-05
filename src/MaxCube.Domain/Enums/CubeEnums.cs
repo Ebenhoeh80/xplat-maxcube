@@ -45,12 +45,16 @@ public enum RoomTemperatureMode
     NotAvailable,
 }
 
-/// <summary>DeviceStateInfo.java:4-8.</summary>
+/// <summary>
+/// DeviceStateInfo.java:4-8. <see cref="LinkLost"/> ist nicht im Java-Original: Ein L:-Block ohne
+/// Initialized-Bit (Bit 1) gilt als verlorene Cube-Verbindung (BEOBACHTUNG, Live 04./05.12.2026).
+/// </summary>
 public enum DeviceStateInfo
 {
     Valid,
     NotInitialized,
     OutOfDate,
+    LinkLost,
 }
 
 /// <summary>RadioState.java:4-11.</summary>

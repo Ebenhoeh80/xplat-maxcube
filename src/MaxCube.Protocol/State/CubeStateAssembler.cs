@@ -201,8 +201,10 @@ public static class CubeStateAssembler
             var batteryLow = isValid && state.Length > 0 && (state[0] & 0x80) != 0;
             var isInitialized = (information & (1 << 1)) != 0;
             var isRfError = (information & (1 << 3)) != 0;
-            var stateInfo = isValid && isInitialized ? DeviceStateInfo.Valid
-                : !isInitialized ? DeviceStateInfo.NotInitialized : DeviceStateInfo.OutOfDate;
+            // Ohne Initialized-Bit ist die Verbindung zum Cube verloren. Die Parameter dieses
+            // Blocks sind dann keine Automatik mit 0 °C, sondern unbekannt (BEOBACHTUNG).
+            var stateInfo = !isInitialized ? DeviceStateInfo.LinkLost
+                : isValid ? DeviceStateInfo.Valid : DeviceStateInfo.OutOfDate;
             var radioState = isRfError ? RadioStateForFrame(erroneousFrameType) : RadioState.Ok;
 
             var device = cube.GetDevice(address);
@@ -223,7 +225,7 @@ public static class CubeStateAssembler
                 continue;
             }
 
-            if (!isValid || state.Length == 0)
+            if (!isValid || !isInitialized || state.Length == 0)
             {
                 continue;
             }

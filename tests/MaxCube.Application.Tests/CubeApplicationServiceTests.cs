@@ -4,6 +4,7 @@ using MaxCube.Application.Models;
 using MaxCube.Application.Services;
 using MaxCube.Domain.Aggregates;
 using MaxCube.Domain.Enums;
+using MaxCube.Domain.Exceptions;
 using MaxCube.Domain.Schedules;
 using MaxCube.Domain.ValueObjects;
 using Xunit;
@@ -542,6 +543,88 @@ public class CubeApplicationServiceTests
             text.StartsWith("[reconnect] ") && text.Contains("cube:62910"));
     }
 
+    [Fact]
+    public async Task A_single_device_setpoint_reaches_only_that_device_and_not_the_room()
+    {
+        var gateway = new FakeGateway { CubeToReturn = BuildCube() };
+        var service = new CubeApplicationService(gateway, new FakeStore(), new FakeClock());
+        await service.ConnectAsync(new CubeEndpoint("cube", 62910));
+
+        await service.SetDeviceTemperatureAsync(new RadioAddress(0x0A0B0C), new Temperature(22.5));
+
+        gateway.Calls.Should().ContainSingle(call => call.StartsWith("device:", StringComparison.Ordinal));
+        gateway.Calls.Should().NotContain(call => call.StartsWith("temperature:", StringComparison.Ordinal));
+        gateway.LastTemperature.Should().Be(new Temperature(22.5));
+        service.Current!.Rooms[0].SetPointTemperature.Value.Should().Be(21.0);
+    }
+
+    [Fact]
+    public async Task A_single_device_setpoint_is_rejected_for_wall_thermostats_and_unknown_devices()
+    {
+        var cube = BuildCube();
+        cube.AddDevice(new Device(
+            new RadioAddress(0x0A0B0D), DeviceType.WallMountedThermostat, 3,
+            new SerialNumber("JEQTEST001"), "Wand", 1));
+        var gateway = new FakeGateway { CubeToReturn = cube };
+        var service = new CubeApplicationService(gateway, new FakeStore(), new FakeClock());
+        await service.ConnectAsync(new CubeEndpoint("cube", 62910));
+
+        var wall = () => service.SetDeviceTemperatureAsync(new RadioAddress(0x0A0B0D), new Temperature(20.0));
+        var unknown = () => service.SetDeviceTemperatureAsync(new RadioAddress(0x0F0F0F), new Temperature(20.0));
+
+        await wall.Should().ThrowAsync<DomainValidationException>();
+        await unknown.Should().ThrowAsync<DomainValidationException>();
+        gateway.Calls.Should().NotContain(call => call.StartsWith("device:", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public async Task Three_devices_losing_their_link_in_one_refresh_raise_one_event()
+    {
+        var cube = BuildCube();
+        for (var index = 1; index <= 3; index++)
+        {
+            cube.AddDevice(new Device(
+                new RadioAddress(0x0A0B00 + index), DeviceType.HeatingThermostat, 1,
+                new SerialNumber("JEQTEST001"), $"Thermostat {index}", 1));
+        }
+
+        var gateway = new FakeGateway { CubeToReturn = cube };
+        var service = new CubeApplicationService(gateway, new FakeStore(), new FakeClock());
+        var codes = new List<string>();
+        service.WarningCode += (_, warning) => codes.Add(warning.Code);
+        await service.ConnectAsync(new CubeEndpoint("cube", 62910));
+
+        for (var index = 1; index <= 3; index++)
+        {
+            cube.UpdateDeviceState(new RadioAddress(0x0A0B00 + index), DeviceStateInfo.LinkLost, RadioState.Ok);
+        }
+
+        gateway.RaiseCubeRefreshed(cube);
+        gateway.RaiseCubeRefreshed(cube);
+
+        codes.Should().ContainSingle().Which.Should().Be("WarnLinkLossEvent");
+    }
+
+    [Fact]
+    public async Task Two_devices_losing_their_link_raise_no_event()
+    {
+        var cube = BuildCube();
+        cube.AddDevice(new Device(
+            new RadioAddress(0x0A0B0D), DeviceType.HeatingThermostat, 1,
+            new SerialNumber("JEQTEST001"), "Zwei", 1));
+        var gateway = new FakeGateway { CubeToReturn = cube };
+        var service = new CubeApplicationService(gateway, new FakeStore(), new FakeClock());
+        var codes = new List<string>();
+        service.WarningCode += (_, warning) => codes.Add(warning.Code);
+        await service.ConnectAsync(new CubeEndpoint("cube", 62910));
+
+        cube.UpdateDeviceState(new RadioAddress(0x0A0B0C), DeviceStateInfo.LinkLost, RadioState.Ok);
+        cube.UpdateDeviceState(new RadioAddress(0x0A0B0D), DeviceStateInfo.LinkLost, RadioState.Ok);
+        gateway.RaiseCubeRefreshed(cube);
+
+        codes.Should().BeEmpty();
+    }
+
     private sealed class FakeClock : IClock
     {
         public DateTimeOffset Now { get; set; } = new(2026, 11, 24, 12, 0, 0, TimeSpan.Zero);
@@ -579,6 +662,14 @@ public class CubeApplicationServiceTests
             State = CubeConnectionState.Connected;
             StateChanged?.Invoke(this, State);
             return CubeToReturn ?? throw new InvalidOperationException("No cube configured.");
+        }
+
+        public Task SetDeviceTemperatureAsync(
+            RadioAddress device, Temperature setPoint, CancellationToken cancellationToken = default)
+        {
+            Calls.Add($"device:{device}");
+            LastTemperature = setPoint;
+            return Task.CompletedTask;
         }
 
         public Task SetRoomTemperatureAsync(

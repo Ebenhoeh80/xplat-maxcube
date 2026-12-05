@@ -1116,6 +1116,10 @@ public class AdminViewModelTests : IDisposable
             return CubeToReturn!;
         }
 
+        public Task SetDeviceTemperatureAsync(
+            RadioAddress device, Temperature setPoint, CancellationToken cancellationToken = default)
+            => Task.CompletedTask;
+
         public Task SetRoomTemperatureAsync(
             int roomId, RadioAddress master, Temperature setPoint, CancellationToken cancellationToken = default)
         {
