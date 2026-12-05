@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0-a] - 2026-12-05
+
 ### Added
 
 - App icon: thermostat dial with a flame. The SVG source lives in `assets/icon/`, with PNG exports from 16 to 256 px and a multi-size Windows `.ico`. The icon is used for the window, the tray, the taskbar and the Windows executable. No functional change.
@@ -21,21 +23,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A device whose `L:` block lacks the Initialized bit is shown as "Connection lost" (new `DeviceStateInfo.LinkLost`). Its block no longer sets setpoint, mode or temperature of its room; before, such a block could appear as automatic at 0 °C.
 - Three or more devices losing their connection in the same `l:` refresh raise one warning. The app does not reset the cube automatically.
 
-### Verification
-
-- Hardware-free tests cover the frame bytes of the single-device command, the link-loss state and room values, the device-only write path, and the mass-event threshold. No hardware write test was performed for this change.
-
-### Verification
-
-- Release build with 0 warnings / 0 errors and 577/577 hardware-free tests green (Domain 67, Application 100, Protocol 201, Infrastructure 73, UI 136). `dotnet format --verify-no-changes` clean. Run under WSL2 (Debian 13, .NET 10). No hardware write test was performed.
-
-## [0.9.0-a] - 2026-12-05
-
 ### Fixed
 
 - Window and tray icon on Windows showed the default .NET icon instead of the app icon. Cause: the PNG was converted to an icon through a bitmap fallback without size selection. Windows now uses the embedded multi-size `app-icon.ico`. The desktop self-check loads both app icons through the real loader.
 - `start.cmd` started the DLL through the dotnet host, so the process showed the .NET icon. It now starts the app's own exe `MaxCube.UI.Desktop.exe` (with app icon); a test checks this.
 - Version bumped to `0.9.0-a` so that a build can be told apart from 0.9.0. The version is set once in `Directory.Build.props`; a test checks that the window title and assembly version match it.
+
+### Verification
+
+- Hardware-free tests cover the frame bytes of the single-device command, the link-loss state and room values, the device-only write path, and the mass-event threshold. No hardware write test was performed for this change.
+- Release build with 0 warnings / 0 errors and 577/577 hardware-free tests green (Domain 67, Application 100, Protocol 201, Infrastructure 73, UI 136). `dotnet format --verify-no-changes` clean. Run under WSL2 (Debian 13, .NET 10). No hardware write test was performed.
 
 ## [0.8.3] - 2026-11-27
 
@@ -549,7 +546,8 @@ Gleichzeitig werden die gefährlichsten Erstnutzer-Fallen geschlossen.
   Seriennummern und Raumwerte enthalten und ist vor der Weitergabe zu prüfen;
   ein Hinweis steht direkt im Viewer. Keine Cloud, kein HTTP, keine Telemetrie.
 
-[Unreleased]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v0.9.0-a...HEAD
+[0.9.0-a]: https://github.com/Ebenhoeh80/xplat-maxcube/releases/tag/v0.9.0-a
 [0.9.0]: https://github.com/Ebenhoeh80/xplat-maxcube/releases/tag/v0.9.0
 [0.8.3]: https://github.com/Ebenhoeh80/xplat-maxcube/releases/tag/v0.8.3
 [0.8.2]: https://github.com/Ebenhoeh80/xplat-maxcube/releases/tag/v0.8.2
