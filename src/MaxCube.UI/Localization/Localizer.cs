@@ -5,7 +5,7 @@ namespace MaxCube.UI.Localization;
 
 /// <summary>
 /// Sprachumschaltung für die Oberfläche (Deutsch, Englisch, Französisch, Italienisch, Niederländisch,
-/// Polnisch wie im Original: jquery.translate.lang_{de,en,fr,it,nl,pl}.js, indexController.js:125-134).
+/// Polnisch wie im Original: jquery.translate.lang_{de,en,fr,it,nl,pl}.js, indexController.js:125-134; Spanisch ab 1.1.0).
 /// XAML bindet über den Indexer (<c>{Binding Loc[Schlüssel]}</c>); beim Sprachwechsel meldet das
 /// Objekt <c>Item[]</c> als geändert, sodass sich alle Texte ohne Neustart aktualisieren.
 /// Ein unbekannter Schlüssel erscheint als <c>!Schlüssel!</c> statt eine Ausnahme zu werfen.
@@ -20,6 +20,7 @@ public sealed class Localizer : INotifyPropertyChanged
         new("it", "Italiano"),
         new("nl", "Nederlands"),
         new("pl", "Polski"),
+        new("es", "Español"),
     ];
 
     private int _index;
@@ -38,7 +39,7 @@ public sealed class Localizer : INotifyPropertyChanged
     /// <summary>Alle bekannten Schlüssel (für Vollständigkeitstests).</summary>
     public static IEnumerable<string> Keys => Strings.Table.Keys;
 
-    /// <summary>Die sechs Texte eines Schlüssels in der Reihenfolge von <see cref="Languages"/>.</summary>
+    /// <summary>Die Texte eines Schlüssels in der Reihenfolge von <see cref="Languages"/>.</summary>
     public static IReadOnlyList<string> TextsFor(string key) => Strings.Table[key];
 
     public string this[string key] => Get(key);
@@ -66,7 +67,8 @@ public sealed class Localizer : INotifyPropertyChanged
         }
 
         var text = texts[_index];
-        return string.IsNullOrEmpty(text) ? texts[0] : text;
+        // Fehlt eine Übersetzung, erscheint der englische Text (Primärsprache der Dokumentation).
+        return string.IsNullOrEmpty(text) ? texts[1] : text;
     }
 
     public string Format(string key, params object[] arguments)
@@ -127,6 +129,11 @@ public sealed class Localizer : INotifyPropertyChanged
                 number.NumberDecimalSeparator = ",";
                 number.NumberGroupSeparator = "\u00A0";
                 date.ShortDatePattern = "dd.MM.yyyy";
+                break;
+            case "es":
+                number.NumberDecimalSeparator = ",";
+                number.NumberGroupSeparator = ".";
+                date.ShortDatePattern = "dd/MM/yyyy";
                 break;
             default:
                 number.NumberDecimalSeparator = ",";

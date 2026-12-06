@@ -32,7 +32,7 @@ Elle s'adresse aux personnes disposant chez elles d'un système de chauffage MAX
 - 🏠 **Administration :** pièces, appareils, boost, détartrage, vannes, fuseau horaire, NTP et réglages réseau
 - Recherche votre Cube uniquement lorsque vous cliquez sur **Rechercher le Cube**
 - Journal d'application facultatif, désactivé par défaut ; export uniquement sur clic
-- Interface en allemand, anglais, français, italien, néerlandais et polonais
+- Interface en allemand, anglais, français, italien, néerlandais, polonais et espagnol (choix dans Paramètres → Langue)
 
 ## Démarrage rapide
 

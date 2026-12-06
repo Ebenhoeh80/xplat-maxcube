@@ -522,7 +522,7 @@ public class ViewModelTests
     }
 
     [Fact]
-    public void Data_status_text_is_localized_without_raw_keys_in_all_six_languages()
+    public void Data_status_text_is_localized_without_raw_keys_in_all_languages()
     {
         foreach (var language in Localizer.Languages.Select(item => item.Code))
         {

@@ -32,18 +32,51 @@ public class LocalizationTests
     }
 
     [Fact]
-    public void Every_key_has_six_non_empty_texts_with_identical_placeholders()
+    public void Every_key_has_seven_non_empty_texts_with_identical_placeholders()
     {
-        Localizer.Languages.Select(language => language.Code).Should().Equal("de", "en", "fr", "it", "nl", "pl");
+        Localizer.Languages.Select(language => language.Code).Should().Equal("de", "en", "fr", "it", "nl", "pl", "es");
         foreach (var key in Localizer.Keys)
         {
             var texts = Localizer.TextsFor(key);
-            texts.Should().HaveCount(6, key);
-            texts.Should().OnlyContain(text => !string.IsNullOrWhiteSpace(text), $"{key} braucht alle sechs Sprachen");
+            texts.Should().HaveCount(7, key);
+            texts.Should().OnlyContain(text => !string.IsNullOrWhiteSpace(text), $"{key} braucht alle sieben Sprachen");
             var placeholders = texts.Select(text =>
                 string.Join(',', Regex.Matches(text, @"\{(\d+)(?::[^}]*)?\}").Select(match => match.Groups[1].Value).Distinct().Order()));
             placeholders.Distinct().Should().HaveCount(1, $"{key}: Platzhalter müssen in allen Sprachen gleich sein");
         }
+    }
+
+    [Fact]
+    public void Spanish_is_offered_and_chosen_by_stored_setting_or_system_language()
+    {
+        Localizer.Languages.Should().ContainSingle(language => language.Code == "es" && language.Name == "Español");
+        Localizer.Detect(null, "es").Should().Be("es");
+        Localizer.Detect("es", "de").Should().Be("es");
+        Localizer.Detect("de", "es").Should().Be("de");
+        Localizer.Detect(null, "xx").Should().Be("de");
+        new Localizer("es").Language.Should().Be("es");
+    }
+
+    [Fact]
+    public void Spanish_texts_are_shown_and_a_missing_translation_falls_back_to_english()
+    {
+        var localizer = new Localizer("es");
+        localizer["Connect"].Should().Be("Conectar");
+        localizer.Format("OkMode", "ECO").Should().Be("Modo ECO enviado.");
+
+        var texts = (IList<string>)Localizer.TextsFor("Cancel");
+        var spanish = texts[6];
+        try
+        {
+            texts[6] = string.Empty;
+            localizer["Cancel"].Should().Be("Cancel");
+        }
+        finally
+        {
+            texts[6] = spanish;
+        }
+
+        localizer["Cancel"].Should().Be("Cancelar");
     }
 
     [Fact]

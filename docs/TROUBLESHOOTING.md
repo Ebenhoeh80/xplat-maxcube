@@ -50,7 +50,7 @@ publish/linux-x64/MaxCube.UI.Desktop --selfcheck
 | „Anderer Start bereits aktiv“ / `AlreadyRunningWindow` | Lockdatei `maxcube.lock` oder zweite Instanz | `InstanceLock` nutzt `FileShare.None`; zweiter Erwerb scheitert (`InstanceLock.cs:19-49`, `App.axaml.cs:31-41`) | andere Instanz ordnungsgemäß beenden; bei verwaistem Lock nach Prozessende Datei löschen |
 | Fenster bleibt leer | `DataContext`/`CanExecuteChanged` fehlt (historische Funde K1/H-A) | Reiter und Buttons prüfen; ViewModel-Tests laufen lassen | `DataContext` und `NotifyCanExecuteChanged()` nach Zustandswechsel prüfen |
 | Sprachwechsel ändert alte Texte nicht | `PropertyChanged("Item[]")` fehlt | `Localizer.SetLanguage` prüfen (`Localizer.cs:43-54`) | Indexer-Binding `{Binding Loc[Schlüssel]}` verwenden |
-| Text erscheint als `!Schlüssel!` | unbekannter Key | `--selfcheck` Exit 3 | Key in `Strings.Table` für alle sechs Sprachen ergänzen |
+| Text erscheint als `!Schlüssel!` | unbekannter Key | `--selfcheck` Exit 3 | Key in `Strings.Table` für alle sieben Sprachen ergänzen |
 | Tray-Symbol fehlt (Linux) | Desktop keine Tray-Unterstützung | `App.axaml.cs:116-121` fängt Fehler und startet weiter | Fenster weiterverwenden oder `ui.closeToTray` deaktivieren; `UNBEKANNT` auf echten Desktops |
 | „Schließen“ beendet nicht | `ui.closeToTray = 1` | Einstellungen-Reiter prüfen (`Settings.cs:48-53`, `App.axaml.cs:53-60`) | Haken entfernen oder Tray „Beenden“ nutzen |
 | Linux startet ohne Oberfläche | kein X11/Wayland, `libSkiaSharp`/HarfBuzz fehlt | `start.sh:3-4`, `Program.cs:23-24` | Desktop-Session und self-contained Paketverzeichnis prüfen; `--selfcheck` trennt Verdrahtung von GUI |
