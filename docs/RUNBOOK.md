@@ -30,7 +30,7 @@ bash start.sh
 
 Beide Skripte suchen ein .NET-10-SDK, bauen inkrementell und starten `start.cmd` die eigene exe, `start.sh` die DLL (`start.cmd:8-47`, `start.sh:8-35`). Ohne SDK: veröffentlichtes self-contained Paket aus `publish/win-x64` oder `publish/linux-x64` starten (`ci.yml:39-69`).
 
-**Erwartung:** Fenster mit neun Reitern; Titel/Status zeigen Version `1.1.0` (`Directory.Build.props:3-5`, `AppVersionProvider.cs:13-24`).
+**Erwartung:** Fenster mit neun Reitern; Titel/Status zeigen Version `1.1.1` (`Directory.Build.props:3-5`, `AppVersionProvider.cs:13-24`).
 
 ### 1.2 Stopp
 
@@ -58,7 +58,7 @@ sequenceDiagram
   UI-->>B: Status „verbunden“, Räume/Geräte
 ```
 
-Wenn IP unbekannt: Reiter „Verbinden“ → **„Cube suchen“**. Erst dort werden drei UDP-Requests (19 Byte `eQ3Max*\0**********I`, 50 ms Abstand) an Broadcast `255.255.255.255` und Multicast `224.0.0.1`, TTL 5, Port 23272 gesendet (`CubeDiscoveryService.cs:15-28`, `UdpDiscoveryTransport.cs:16-60`). Treffer auswählen → „Übernehmen“ setzt Port 62910.
+Wenn IP unbekannt: Reiter „Verbinden“ → **„Cube suchen“**. Erst dort werden drei UDP-Requests (19 Byte `eQ3Max*\0**********I`, 50 ms Abstand) an Broadcast `255.255.255.255` und Multicast `224.0.0.1`, TTL 5, Port 23272 gesendet (`CubeDiscoveryService.cs:15-28`, `UdpDiscoveryTransport.cs:16-60`). Treffer auswählen → „Übernehmen“ setzt Host und Port 62910. Das Port-Feld akzeptiert 1 bis 65535; ein ungültiger Wert zeigt einen Hinweis und sperrt „Verbinden“. „Letzter Endpoint“ setzt nur Host und Port und verbindet nicht. Enter im Host- oder Port-Feld löst „Verbinden“ aus.
 
 **FAKT:** Beim App-Start gibt es keinen Broadcast (`Program.cs:26-29`).
 

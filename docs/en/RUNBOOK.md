@@ -32,7 +32,7 @@ bash start.sh
 
 Both scripts look for a .NET 10 SDK, build incrementally, and `start.cmd` starts the app's own exe while `start.sh` starts the DLL (`start.cmd:8-47`, `start.sh:8-35`). Without an SDK: start the published self-contained package from `publish/win-x64` or `publish/linux-x64` (`ci.yml:39-69`).
 
-**Expected:** window with nine tabs; title/status show version `1.1.0` (`Directory.Build.props:3-5`, `AppVersionProvider.cs:13-24`).
+**Expected:** window with nine tabs; title/status show version `1.1.1` (`Directory.Build.props:3-5`, `AppVersionProvider.cs:13-24`).
 
 ### 1.2 Stop
 
@@ -60,7 +60,7 @@ sequenceDiagram
   UI-->>B: Status „verbunden“, Räume/Geräte
 ```
 
-If the IP is unknown: "Connect" tab → **"Search for cube"**. Only there are three UDP requests (19 bytes `eQ3Max*\0**********I`, 50 ms apart) sent to broadcast `255.255.255.255` and multicast `224.0.0.1`, TTL 5, port 23272 (`CubeDiscoveryService.cs:15-28`, `UdpDiscoveryTransport.cs:16-60`). Select a hit → "Apply" sets port 62910.
+If the IP is unknown: "Connect" tab → **"Search for cube"**. Only there are three UDP requests (19 bytes `eQ3Max*\0**********I`, 50 ms apart) sent to broadcast `255.255.255.255` and multicast `224.0.0.1`, TTL 5, port 23272 (`CubeDiscoveryService.cs:15-28`, `UdpDiscoveryTransport.cs:16-60`). Select a hit → "Apply" sets host and port 62910. The port field accepts 1 to 65535; an invalid value shows a hint and blocks "Connect". "Last endpoint" only sets host and port and does not connect. Enter in the host or port field runs "Connect".
 
 **FACT:** There is no broadcast at app startup (`Program.cs:26-29`).
 
