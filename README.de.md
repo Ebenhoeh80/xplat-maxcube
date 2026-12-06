@@ -1,3 +1,5 @@
+<p align="center"><a href="README.md">English</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a></p>
+
 <p align="center">
   <img src="assets/branding/png/banner.png" alt="xplat-maxcube-Banner: ein Thermostat-Zifferblatt mit Flamme" width="1280">
 </p>
@@ -5,18 +7,14 @@
 <h1 align="center">xplat-maxcube</h1>
 
 <p align="center">
-  <a href="https://github.com/Ebenhoeh80/xplat-maxcube/releases"><img src="https://img.shields.io/github/v/release/Ebenhoeh80/xplat-maxcube" alt="Neueste Version"></a>
-  <a href="https://github.com/Ebenhoeh80/xplat-maxcube/actions/workflows/ci.yml"><img src="https://github.com/Ebenhoeh80/xplat-maxcube/actions/workflows/ci.yml/badge.svg" alt="CI-Status"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="Lizenz: MIT"></a>
+  <a href="https://github.com/Ebenhoeh80/xplat-maxcube/releases"><img src="https://img.shields.io/github/v/release/Ebenhoeh80/xplat-maxcube" alt="Latest release"></a>
+  <a href="https://github.com/Ebenhoeh80/xplat-maxcube/actions/workflows/ci.yml"><img src="https://github.com/Ebenhoeh80/xplat-maxcube/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
 </p>
 
 <p align="center"><strong>Steuern Sie Ihre eQ-3-MAX!-Heizung vom eigenen Windows- oder Linux-Rechner aus, über das Heimnetz und ohne Cloud-Konto.</strong></p>
 
-<p align="center"><a href="README.md">English</a> · <a href="README.de.md">Deutsch</a></p>
-
 ---
-
-> Deutsche Fassung der englischen [README.md](README.md). Bei Abweichungen gilt die englische Fassung.
 
 ## Was ist das?
 
@@ -123,7 +121,7 @@ Unter Windows 11 blockiert Smart App Control (SAC) unbekannte Programme. Anders 
 
 **Warum SAC aus bleiben kann:** Die FAQ nennt verwaltete Geräte (Organisation oder Entwicklermodus), den S-Modus (ausschalten, dann PC zurücksetzen) und ausgeschaltete optionale Diagnosedaten (zurücksetzen oder neu installieren, mit aktivierten Diagnosedaten).
 
-Das Windows-Verhalten ändert sich mit Updates. Prüfen Sie deshalb den aktuellen Stand anhand der Quellen: Microsoft Support, *Smart App Control Frequently Asked Questions* (Englisch); Microsoft Support, *13. Oktober 2026 – KB5127648 (OS-Builds 26300.9711, 26200.9711 und 26100.9711)*, bekanntes Problem *You might be unable to turn on Smart App Control* (Englisch).
+Das Windows-Verhalten ändert sich mit Updates. Prüfen Sie deshalb den aktuellen Stand anhand der Quellen: Microsoft Support, *Smart App Control Frequently Asked Questions*; Microsoft Support, *13. Oktober 2026—KB5127648 (OS-Builds 26300.9711, 26200.9711 und 26100.9711)*, bekanntes Problem *You might be unable to turn on Smart App Control*.
 
 ## Dokumentation
 

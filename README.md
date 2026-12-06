@@ -1,3 +1,5 @@
+<p align="center"><a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a></p>
+
 <p align="center">
   <img src="assets/branding/png/banner.png" alt="xplat-maxcube banner: a thermostat dial with a flame" width="1280">
 </p>
@@ -11,8 +13,6 @@
 </p>
 
 <p align="center"><strong>Control your eQ-3 MAX! heating from your own Windows or Linux computer, over your home network, without a cloud account.</strong></p>
-
-<p align="center"><a href="README.md">English</a> · <a href="README.de.md">Deutsch</a></p>
 
 ---
 
