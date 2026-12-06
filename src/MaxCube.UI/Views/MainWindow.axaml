@@ -8,6 +8,23 @@
         Height="760"
         MinWidth="560"
         MinHeight="460">
+  <!-- Kontrast nach WCAG (mind. 4,5:1 für Text): hell auf #FFFFFF, dunkel auf #202020. -->
+  <Window.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="MutedTextBrush">#5F5F5F</SolidColorBrush>
+          <SolidColorBrush x:Key="WarningTextBrush">#8A5A14</SolidColorBrush>
+          <SolidColorBrush x:Key="ErrorTextBrush">#B00020</SolidColorBrush>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="MutedTextBrush">#B0B0B0</SolidColorBrush>
+          <SolidColorBrush x:Key="WarningTextBrush">#E8A65C</SolidColorBrush>
+          <SolidColorBrush x:Key="ErrorTextBrush">#FF8A80</SolidColorBrush>
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Window.Resources>
   <Grid>
     <Grid RowDefinitions="Auto,*,Auto">
 
@@ -15,15 +32,23 @@
       <Border Grid.Row="0" Padding="12" BorderThickness="0,0,0,1">
         <StackPanel Spacing="8">
           <WrapPanel ItemSpacing="8" LineSpacing="8">
-            <TextBlock Text="{Binding Labels[Host]}" VerticalAlignment="Center" />
-            <TextBox Width="150" Text="{Binding Host}" />
-            <TextBlock Text="{Binding Labels[Port]}" VerticalAlignment="Center" />
-            <NumericUpDown Width="110" Minimum="1" Maximum="65535" Increment="1" Value="{Binding Port}" />
-            <Button Content="{Binding Labels[Connect]}" Command="{Binding ConnectCommand}" />
+            <TextBlock x:Name="HostLabel" Text="{Binding Labels[Host]}" VerticalAlignment="Center" />
+            <TextBox Width="150" Text="{Binding Host}"
+                     automation:AutomationProperties.LabeledBy="{Binding #HostLabel}" />
+            <TextBlock x:Name="PortLabel" Text="{Binding Labels[Port]}" VerticalAlignment="Center" />
+            <!-- Bereich 0–65536: Eingaben außerhalb von 1–65535 bleiben sichtbar und zeigen den Hinweis. -->
+            <NumericUpDown x:Name="PortInput" MinWidth="130" Minimum="0" Maximum="65536" Increment="1" ShowButtonSpinner="False"
+                           FormatString="0" Value="{Binding Port}"
+                           automation:AutomationProperties.LabeledBy="{Binding #PortLabel}" />
+            <Button Content="{Binding Labels[Connect]}" Command="{Binding ConnectCommand}" IsDefault="True" />
             <Button Content="{Binding Labels[Disconnect]}" Command="{Binding DisconnectCommand}" />
-            <Button Content="{Binding Labels[LoadCache]}" Command="{Binding LoadCachedCommand}" />
-            <Button Content="{Binding Labels[LastEndpoint]}" Command="{Binding LoadLastEndpointCommand}" />
+            <Button Content="{Binding Labels[LoadCache]}" Command="{Binding LoadCachedCommand}"
+                    ToolTip.Tip="{Binding Labels[LoadCacheTip]}" />
+            <Button Content="{Binding Labels[LastEndpoint]}" Command="{Binding LoadLastEndpointCommand}"
+                    ToolTip.Tip="{Binding Labels[LastEndpointTip]}" />
           </WrapPanel>
+          <TextBlock Text="{Binding PortHint}" Foreground="{DynamicResource ErrorTextBrush}" TextWrapping="Wrap"
+                     IsVisible="{Binding HasPortHint}" />
           <WrapPanel ItemSpacing="8" LineSpacing="8">
             <Button Content="{Binding Labels[SearchCube]}" Command="{Binding DiscoverCubesCommand}" />
             <ComboBox Width="340"
@@ -35,10 +60,13 @@
                 </DataTemplate>
               </ComboBox.ItemTemplate>
             </ComboBox>
-            <Button Content="{Binding Labels[UseCube]}" Command="{Binding UseDiscoveredCubeCommand}" />
-            <TextBlock Text="{Binding DiscoveryText}" VerticalAlignment="Center" Foreground="Gray" />
+            <Button Content="{Binding Labels[UseCube]}" Command="{Binding UseDiscoveredCubeCommand}"
+                    ToolTip.Tip="{Binding Labels[UseCubeTip]}" />
+            <TextBlock Text="{Binding DiscoveryText}" VerticalAlignment="Center" TextWrapping="Wrap"
+                       Foreground="{DynamicResource MutedTextBrush}" />
             <Button Content="?" Command="{Binding ShowHelpCommand}" CommandParameter="Connect"
-                    ToolTip.Tip="{Binding Labels[HelpButton]}" />
+                    ToolTip.Tip="{Binding Labels[HelpButton]}"
+                    automation:AutomationProperties.Name="{Binding Labels[HelpButton]}" />
           </WrapPanel>
         </StackPanel>
       </Border>
@@ -56,7 +84,7 @@
                   <StackPanel Spacing="2" Margin="4">
                     <TextBlock Text="{Binding Name}" FontWeight="Bold" />
                     <TextBlock Text="{Binding SetPoint, StringFormat='{}{0:F1} °C'}" FontSize="12" />
-                    <TextBlock Text="{Binding ActualText}" FontSize="12" Foreground="Gray" />
+                    <TextBlock Text="{Binding ActualText}" FontSize="12" Foreground="{DynamicResource MutedTextBrush}" />
                   </StackPanel>
                 </DataTemplate>
               </ListBox.ItemTemplate>
@@ -64,7 +92,7 @@
 
             <ScrollViewer Grid.Column="1" Margin="16,0,0,0">
               <StackPanel Spacing="14">
-                <TextBlock Text="{Binding RoomsStatus.Text}" Foreground="Gray" TextWrapping="Wrap" />
+                <TextBlock Text="{Binding RoomsStatus.Text}" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" />
                 <TextBlock Text="{Binding SelectedRoom.Name}" FontSize="22" FontWeight="Bold" />
                 <WrapPanel ItemSpacing="8" LineSpacing="8">
                   <TextBlock Text="{Binding Labels[SetPoint]}" VerticalAlignment="Center" />
@@ -104,7 +132,7 @@
                           <TextBlock Text="{Binding Type}" />
                           <TextBlock Text="{Binding Address}" />
                           <TextBlock Text="{Binding State}" />
-                          <TextBlock Text="{Binding BatteryText}" Foreground="OrangeRed" />
+                          <TextBlock Text="{Binding BatteryText}" Foreground="{DynamicResource WarningTextBrush}" />
                         </WrapPanel>
                       </Border>
                     </DataTemplate>
@@ -153,23 +181,30 @@
                         <Border x:Name="SwitchPointDragHandle" Width="24" Height="26" Background="Transparent" Cursor="SizeAll"
                                 HorizontalAlignment="Center" VerticalAlignment="Center"
                                 PointerPressed="OnSwitchPointPointerPressed"
-                                ToolTip.Tip="{Binding $parent[Window].DataContext.Labels[DragPoint]}">
+                                ToolTip.Tip="{Binding $parent[Window].DataContext.Labels[DragPoint]}"
+                                automation:AutomationProperties.Name="{Binding $parent[Window].DataContext.Labels[DragPoint]}">
                           <TextBlock Text="↔" HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
                         <Button Content="−5" Command="{Binding EarlierCommand}"
-                                ToolTip.Tip="{Binding $parent[Window].DataContext.Labels[QuickEarlier]}" />
+                                ToolTip.Tip="{Binding $parent[Window].DataContext.Labels[QuickEarlier]}"
+                                automation:AutomationProperties.Name="{Binding $parent[Window].DataContext.Labels[QuickEarlier]}" />
                         <TextBox Width="90" Text="{Binding UntilText}" />
                         <Button Content="+5" Command="{Binding LaterCommand}"
-                                ToolTip.Tip="{Binding $parent[Window].DataContext.Labels[QuickLater]}" />
+                                ToolTip.Tip="{Binding $parent[Window].DataContext.Labels[QuickLater]}"
+                                automation:AutomationProperties.Name="{Binding $parent[Window].DataContext.Labels[QuickLater]}" />
                         <Button Content="−" Command="{Binding ColderCommand}"
-                                ToolTip.Tip="{Binding $parent[Window].DataContext.Labels[QuickColder]}" />
+                                ToolTip.Tip="{Binding $parent[Window].DataContext.Labels[QuickColder]}"
+                                automation:AutomationProperties.Name="{Binding $parent[Window].DataContext.Labels[QuickColder]}" />
                         <NumericUpDown Width="140" Minimum="4.5" Maximum="30.5" Increment="0.5"
                                        Value="{Binding Temperature}" />
                         <Button Content="+" Command="{Binding WarmerCommand}"
-                                ToolTip.Tip="{Binding $parent[Window].DataContext.Labels[QuickWarmer]}" />
+                                ToolTip.Tip="{Binding $parent[Window].DataContext.Labels[QuickWarmer]}"
+                                automation:AutomationProperties.Name="{Binding $parent[Window].DataContext.Labels[QuickWarmer]}" />
                         <Button Content="✕"
                                 Command="{Binding $parent[ItemsControl].DataContext.RemoveSwitchPointCommand}"
-                                CommandParameter="{Binding}" />
+                                CommandParameter="{Binding}"
+                                ToolTip.Tip="{Binding $parent[Window].DataContext.Labels[RemoveSwitchPoint]}"
+                                automation:AutomationProperties.Name="{Binding $parent[Window].DataContext.Labels[RemoveSwitchPoint]}" />
                       </WrapPanel>
                     </DataTemplate>
                   </ItemsControl.ItemTemplate>
@@ -178,13 +213,13 @@
             </ScrollViewer>
 
             <StackPanel Grid.Column="2" Spacing="8" VerticalAlignment="Top">
-              <TextBlock Text="{Binding WeekStatus.Text}" Foreground="Gray" TextWrapping="Wrap" />
-              <TextBlock Text="{Binding Labels[WeekPlaceholder]}" Foreground="#B0712A" TextWrapping="Wrap"
+              <TextBlock Text="{Binding WeekStatus.Text}" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding Labels[WeekPlaceholder]}" Foreground="{DynamicResource WarningTextBrush}" TextWrapping="Wrap"
                          IsVisible="{Binding WeekStatus.IsNotRead}" />
               <TextBlock Text="{Binding ProfileRoomName}" FontWeight="Bold" TextWrapping="Wrap" />
               <TextBlock Text="{Binding Labels[WeekHint1]}" TextWrapping="Wrap" />
-              <TextBlock Text="{Binding Labels[WeekHint2]}" TextWrapping="Wrap" Foreground="#B0712A" />
-              <TextBlock Text="{Binding WeekWriteHint}" Foreground="Gray" TextWrapping="Wrap"
+              <TextBlock Text="{Binding Labels[WeekHint2]}" TextWrapping="Wrap" Foreground="{DynamicResource WarningTextBrush}" />
+              <TextBlock Text="{Binding WeekWriteHint}" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap"
                         automation:AutomationProperties.Name="{Binding WeekWriteHint}" />
               <Button Content="{Binding Labels[SendProfile]}" Command="{Binding SaveWeekProfileCommand}"
                       automation:AutomationProperties.Name="{Binding Labels[SendProfile]}" />
@@ -200,7 +235,7 @@
         <TabItem Header="{Binding Labels[TabHouse]}">
           <ScrollViewer>
             <StackPanel Margin="16" Spacing="12">
-              <TextBlock Text="{Binding RoomsStatus.Text}" Foreground="Gray" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding RoomsStatus.Text}" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" />
               <TextBlock Text="{Binding Labels[HouseTitle]}" FontSize="18" FontWeight="Bold" TextWrapping="Wrap" />
               <ItemsControl ItemsSource="{Binding Rooms}">
                 <ItemsControl.ItemTemplate>
@@ -222,8 +257,8 @@
                 <DatePicker SelectedDate="{Binding TemporaryEndDate, Mode=TwoWay}" />
                 <TimePicker SelectedTime="{Binding TemporaryEndTime, Mode=TwoWay}" />
               </WrapPanel>
-              <TextBlock Text="{Binding Labels[HouseHint]}" Foreground="Gray" TextWrapping="Wrap" />
-              <TextBlock Text="{Binding HouseWriteHint}" Foreground="Gray" TextWrapping="Wrap"
+              <TextBlock Text="{Binding Labels[HouseHint]}" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding HouseWriteHint}" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap"
                         automation:AutomationProperties.Name="{Binding HouseWriteHint}" />
             </StackPanel>
           </ScrollViewer>
@@ -243,12 +278,13 @@
                   </ComboBox.ItemTemplate>
                 </ComboBox>
                 <Button Content="?" Command="{Binding ShowHelpCommand}" CommandParameter="Config"
-                        ToolTip.Tip="{Binding Labels[HelpButton]}" />
+                        ToolTip.Tip="{Binding Labels[HelpButton]}"
+                        automation:AutomationProperties.Name="{Binding Labels[HelpButton]}" />
               </WrapPanel>
-              <TextBlock Text="{Binding ConfigStatus.Text}" Foreground="Gray" TextWrapping="Wrap" />
-              <TextBlock Text="{Binding ConfigWriteHint}" Foreground="Gray" TextWrapping="Wrap"
+              <TextBlock Text="{Binding ConfigStatus.Text}" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding ConfigWriteHint}" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap"
                         automation:AutomationProperties.Name="{Binding ConfigWriteHint}" />
-              <TextBlock Text="{Binding Labels[ConfigNote]}" Foreground="#B0712A" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding Labels[ConfigNote]}" Foreground="{DynamicResource WarningTextBrush}" TextWrapping="Wrap" />
 
               <TextBlock Text="{Binding Labels[ConfigTemperatures]}" FontSize="16" FontWeight="Bold" />
               <WrapPanel ItemSpacing="10" LineSpacing="8">
@@ -288,7 +324,7 @@
               </WrapPanel>
 
               <TextBlock Text="{Binding Labels[ConfigBoostDecalc]}" FontSize="16" FontWeight="Bold" Margin="0,8,0,0" />
-              <TextBlock Text="{Binding Labels[ValveNotRead]}" Foreground="#B0712A" TextWrapping="Wrap"
+              <TextBlock Text="{Binding Labels[ValveNotRead]}" Foreground="{DynamicResource WarningTextBrush}" TextWrapping="Wrap"
                          IsVisible="{Binding !HasValveConfiguration}" />
               <WrapPanel ItemSpacing="10" LineSpacing="8">
                 <StackPanel Spacing="2">
@@ -318,7 +354,7 @@
               </WrapPanel>
 
               <TextBlock Text="{Binding Labels[ConfigDisplay]}" FontSize="16" FontWeight="Bold" Margin="0,8,0,0" />
-              <TextBlock Text="{Binding Labels[DisplayHint]}" Foreground="Gray" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding Labels[DisplayHint]}" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" />
               <WrapPanel ItemSpacing="8" LineSpacing="8">
                 <Button Content="{Binding Labels[DisplayActual]}" Command="{Binding SetDisplayActualCommand}" />
                 <Button Content="{Binding Labels[DisplaySetpoint]}" Command="{Binding SetDisplaySetpointCommand}" />
@@ -358,17 +394,18 @@
               <WrapPanel ItemSpacing="12" LineSpacing="4">
                 <TextBlock Text="{Binding Labels[StructureTitle]}" FontSize="20" FontWeight="Bold" />
                 <Button Content="?" Command="{Binding ShowHelpCommand}" CommandParameter="Devices"
-                        ToolTip.Tip="{Binding Labels[HelpButton]}" />
+                        ToolTip.Tip="{Binding Labels[HelpButton]}"
+                        automation:AutomationProperties.Name="{Binding Labels[HelpButton]}" />
               </WrapPanel>
-              <TextBlock Text="{Binding DevicesStatus.Text}" Foreground="Gray" TextWrapping="Wrap" />
-              <TextBlock Text="{Binding Labels[StructureWarning]}" Foreground="#B0712A" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding DevicesStatus.Text}" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding Labels[StructureWarning]}" Foreground="{DynamicResource WarningTextBrush}" TextWrapping="Wrap" />
               <WrapPanel ItemSpacing="14" LineSpacing="6">
                 <CheckBox Content="{Binding Labels[ConfirmChanges]}" IsChecked="{Binding ConfirmChanges}" />
                 <CheckBox Content="{Binding Labels[FactoryReset]}" IsChecked="{Binding FactoryReset}" />
                 <Button Content="{Binding Labels[ReloadState]}" Command="{Binding ReloadStateCommand}"
                         ToolTip.Tip="{Binding Labels[ReloadStateTip]}" />
               </WrapPanel>
-              <TextBlock Text="{Binding StructureHint}" Foreground="#B0712A" TextWrapping="Wrap"
+              <TextBlock Text="{Binding StructureHint}" Foreground="{DynamicResource WarningTextBrush}" TextWrapping="Wrap"
                          IsVisible="{Binding HasStructureHint}" />
 
               <TextBlock Text="{Binding Labels[RoomStructure]}" FontSize="16" FontWeight="Bold" />
@@ -383,8 +420,10 @@
                 </ComboBox>
                 <TextBox Width="220" Text="{Binding RenameRoomText}" />
                 <Button Content="{Binding Labels[Rename]}" Command="{Binding RenameRoomCommand}" />
-                <Button Content="↑" Command="{Binding MoveRoomUpCommand}" ToolTip.Tip="{Binding Labels[MoveUp]}" />
-                <Button Content="↓" Command="{Binding MoveRoomDownCommand}" ToolTip.Tip="{Binding Labels[MoveDown]}" />
+                <Button Content="↑" Command="{Binding MoveRoomUpCommand}" ToolTip.Tip="{Binding Labels[MoveUp]}"
+                        automation:AutomationProperties.Name="{Binding Labels[MoveUp]}" />
+                <Button Content="↓" Command="{Binding MoveRoomDownCommand}" ToolTip.Tip="{Binding Labels[MoveDown]}"
+                        automation:AutomationProperties.Name="{Binding Labels[MoveDown]}" />
                 <Button Content="{Binding Labels[DeleteRoom]}" Command="{Binding DeleteRoomCommand}" />
               </WrapPanel>
 
@@ -409,7 +448,7 @@
               </WrapPanel>
 
               <TextBlock Text="{Binding Labels[Inclusion]}" FontSize="16" FontWeight="Bold" Margin="0,8,0,0" />
-              <TextBlock Text="{Binding Labels[InclusionHint]}" Foreground="Gray" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding Labels[InclusionHint]}" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" />
               <WrapPanel ItemSpacing="8" LineSpacing="8">
                 <Button Content="{Binding Labels[SearchDevices]}" Command="{Binding SearchNewDeviceCommand}" />
                 <TextBlock Text="{Binding FoundDeviceText}" VerticalAlignment="Center" FontWeight="SemiBold" />
@@ -431,13 +470,14 @@
               <WrapPanel ItemSpacing="12" LineSpacing="4">
                 <TextBlock Text="{Binding Labels[CubeTitle]}" FontSize="20" FontWeight="Bold" />
                 <Button Content="?" Command="{Binding ShowHelpCommand}" CommandParameter="Cube"
-                        ToolTip.Tip="{Binding Labels[HelpButton]}" />
+                        ToolTip.Tip="{Binding Labels[HelpButton]}"
+                        automation:AutomationProperties.Name="{Binding Labels[HelpButton]}" />
               </WrapPanel>
-              <TextBlock Text="{Binding CubeInfoStatus.Text}" Foreground="Gray" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding CubeInfoStatus.Text}" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" />
               <TextBlock Text="{Binding FirmwareText}" TextWrapping="Wrap" />
-              <TextBlock Text="{Binding AirtimeText}" Foreground="Gray" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding AirtimeText}" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" />
 
-              <TextBlock Text="{Binding TimeZoneStatus.Text}" Foreground="Gray" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding TimeZoneStatus.Text}" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" />
               <TextBlock Text="{Binding Labels[TimeZone]}" FontSize="16" FontWeight="Bold" />
               <WrapPanel ItemSpacing="8" LineSpacing="8">
                 <ComboBox Width="300" ItemsSource="{Binding ZonePresets}" SelectedItem="{Binding SelectedZonePresetOption}" />
@@ -446,9 +486,9 @@
                 <Button Content="{Binding Labels[SetCubeTime]}" Command="{Binding SetCubeTimeCommand}"
                         ToolTip.Tip="{Binding Labels[SetCubeTimeTip]}" />
               </WrapPanel>
-              <TextBlock Text="{Binding TimeZoneText}" Foreground="Gray" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding TimeZoneText}" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" />
 
-              <TextBlock Text="{Binding NtpStatus.Text}" Foreground="Gray" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding NtpStatus.Text}" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" />
               <TextBlock Text="{Binding Labels[NtpServers]}" FontSize="16" FontWeight="Bold" />
               <WrapPanel ItemSpacing="8" LineSpacing="8">
                 <TextBox Width="220" Text="{Binding NtpServer1}" />
@@ -457,10 +497,10 @@
                 <Button Content="{Binding Labels[SendNtp]}" Command="{Binding SendNtpCommand}" />
               </WrapPanel>
 
-              <TextBlock Text="{Binding NetworkStatus.Text}" Foreground="Gray" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding NetworkStatus.Text}" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" />
               <TextBlock Text="{Binding Labels[Network]}" FontSize="16" FontWeight="Bold" />
-              <TextBlock Text="{Binding Labels[NetworkWarning]}" Foreground="#B0712A" TextWrapping="Wrap" />
-              <TextBlock Text="{Binding Labels[NetDhcpNote]}" Foreground="Gray" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding Labels[NetworkWarning]}" Foreground="{DynamicResource WarningTextBrush}" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding Labels[NetDhcpNote]}" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" />
               <WrapPanel ItemSpacing="10" LineSpacing="8">
                 <StackPanel Spacing="2">
                   <TextBlock Text="{Binding Labels[NetIp]}" />
@@ -495,7 +535,7 @@
               </WrapPanel>
 
               <TextBlock Text="{Binding Labels[Maintenance]}" FontSize="16" FontWeight="Bold" />
-              <TextBlock Text="{Binding Labels[MaintenanceWarning]}" Foreground="#B0712A" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding Labels[MaintenanceWarning]}" Foreground="{DynamicResource WarningTextBrush}" TextWrapping="Wrap" />
               <WrapPanel ItemSpacing="12" LineSpacing="8">
                 <CheckBox Content="{Binding Labels[ConfirmReboot]}" IsChecked="{Binding ConfirmReboot}" />
                 <Button Content="{Binding Labels[RebootCube]}" Command="{Binding RebootCubeCommand}" />
@@ -505,7 +545,7 @@
                 <Button Content="{Binding Labels[FactoryResetCube]}" Command="{Binding FactoryResetCubeCommand}" />
               </WrapPanel>
 
-              <TextBlock Text="{Binding Labels[WakeUpHint]}" Foreground="#B0712A" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding Labels[WakeUpHint]}" Foreground="{DynamicResource WarningTextBrush}" TextWrapping="Wrap" />
               <WrapPanel ItemSpacing="12" LineSpacing="8">
                 <TextBlock Text="{Binding Labels[WakeUpDuration]}" VerticalAlignment="Center" />
                 <NumericUpDown Width="110" Minimum="0" Maximum="255" Increment="1"
@@ -514,9 +554,9 @@
                 <Button Content="{Binding Labels[WakeUp]}" Command="{Binding WakeUpRoomCommand}" />
               </WrapPanel>
 
-              <TextBlock Text="{Binding DiagnosticsStatus.Text}" Foreground="Gray" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding DiagnosticsStatus.Text}" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" />
               <TextBlock Text="{Binding Labels[Diagnostics]}" FontSize="16" FontWeight="Bold" />
-              <TextBlock Text="{Binding Labels[DiagnosticsHint]}" Foreground="Gray" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding Labels[DiagnosticsHint]}" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" />
               <Button Content="{Binding Labels[ExportDiagnostics]}" Command="{Binding ExportDiagnosticsCommand}"
                       HorizontalAlignment="Left" />
               <TextBox Text="{Binding DiagnosticText}" IsReadOnly="True" AcceptsReturn="True"
@@ -529,12 +569,12 @@
         <TabItem Header="{Binding Labels[TabStatus]}">
           <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Margin="8">
             <TextBlock Grid.Row="0" Text="{Binding AppVersionText}"
-                       Foreground="Gray" Margin="0,0,0,4" />
-            <TextBlock Grid.Row="1" Text="{Binding AirtimeText}" Foreground="Gray" Margin="0,0,0,8" />
+                       Foreground="{DynamicResource MutedTextBrush}" Margin="0,0,0,4" />
+            <TextBlock Grid.Row="1" Text="{Binding AirtimeText}" Foreground="{DynamicResource MutedTextBrush}" Margin="0,0,0,8" />
             <StackPanel Grid.Row="2" Spacing="4" Margin="0,0,0,6">
               <TextBlock Text="{Binding Labels[LogTitle]}" FontWeight="SemiBold" />
-              <TextBlock Text="{Binding LogCountText}" Foreground="Gray" />
-              <TextBlock Text="{Binding Labels[LogPrivacy]}" Foreground="Gray" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding LogCountText}" Foreground="{DynamicResource MutedTextBrush}" />
+              <TextBlock Text="{Binding Labels[LogPrivacy]}" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" />
               <StackPanel Orientation="Horizontal" Spacing="8">
                 <Button Content="{Binding Labels[LogRefresh]}" Command="{Binding RefreshLogCommand}" />
                 <Button Content="{Binding Labels[LogExport]}" Command="{Binding ExportLogCommand}" />
@@ -570,27 +610,27 @@
               </StackPanel>
               <StackPanel Spacing="4">
                 <CheckBox Content="{Binding Labels[LogEnabled]}" IsChecked="{Binding LogEnabled}" />
-                <TextBlock Text="{Binding Labels[LogEnabledHint]}" Foreground="Gray" TextWrapping="Wrap" />
+                <TextBlock Text="{Binding Labels[LogEnabledHint]}" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" />
               </StackPanel>
               <StackPanel Spacing="4">
                 <TextBlock Text="{Binding Labels[LogRetention]}" FontWeight="SemiBold" />
                 <NumericUpDown Width="140" Minimum="1" Maximum="365" Increment="1" Value="{Binding LogRetentionDays}" />
-                <TextBlock Text="{Binding Labels[LogRetentionHint]}" Foreground="Gray" TextWrapping="Wrap" />
+                <TextBlock Text="{Binding Labels[LogRetentionHint]}" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" />
               </StackPanel>
               <StackPanel Spacing="4">
                 <TextBlock Text="{Binding Labels[AuditRetention]}" FontWeight="SemiBold" />
                 <NumericUpDown Width="140" Minimum="1" Maximum="365" Increment="1" Value="{Binding AuditRetentionDays}" />
-                <TextBlock Text="{Binding Labels[AuditRetentionHint]}" Foreground="Gray" TextWrapping="Wrap" />
+                <TextBlock Text="{Binding Labels[AuditRetentionHint]}" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" />
               </StackPanel>
               <StackPanel Spacing="4">
                 <CheckBox Content="{Binding Labels[BundleTemperatures]}" IsChecked="{Binding BundleTemperatures}" />
-                <TextBlock Text="{Binding Labels[BundleHint]}" Foreground="Gray" TextWrapping="Wrap" />
+                <TextBlock Text="{Binding Labels[BundleHint]}" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" />
               </StackPanel>
               <StackPanel Spacing="4">
                 <CheckBox Content="{Binding Labels[CloseToTray]}" IsChecked="{Binding CloseToTray}" />
-                <TextBlock Text="{Binding Labels[CloseToTrayHint]}" Foreground="Gray" TextWrapping="Wrap" />
+                <TextBlock Text="{Binding Labels[CloseToTrayHint]}" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" />
               </StackPanel>
-              <TextBlock Text="{Binding Labels[ExcludedFeatures]}" Foreground="Gray" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding Labels[ExcludedFeatures]}" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" />
             </StackPanel>
           </ScrollViewer>
         </TabItem>
@@ -603,8 +643,8 @@
               <TextBlock Text="{Binding AboutVersionText}" />
               <TextBlock Text="{Binding AboutAuthorText}" />
               <TextBlock Text="{Binding AboutLicenseTextLine}" />
-              <TextBlock Text="{Binding AboutDisclaimerText}" Foreground="#B0712A" TextWrapping="Wrap" />
-              <TextBlock Text="{Binding AboutPrivacyText}" Foreground="Gray" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding AboutDisclaimerText}" Foreground="{DynamicResource WarningTextBrush}" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding AboutPrivacyText}" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" />
               <TextBlock Text="{Binding Labels[AboutProject]}" />
               <WrapPanel ItemSpacing="8" LineSpacing="8">
                 <TextBlock Text="{Binding AboutProjectText}" VerticalAlignment="Center" TextWrapping="Wrap" />
@@ -625,15 +665,15 @@
         <Grid ColumnDefinitions="Auto,*,Auto" VerticalAlignment="Center">
           <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8">
             <TextBlock Text="{Binding StatusBarConnectionText}" FontWeight="SemiBold" />
-            <TextBlock Text="{Binding Host}" Foreground="Gray" />
-            <TextBlock Text=":" Foreground="Gray" />
-            <TextBlock Text="{Binding Port}" Foreground="Gray" />
+            <TextBlock Text="{Binding Host}" Foreground="{DynamicResource MutedTextBrush}" />
+            <TextBlock Text=":" Foreground="{DynamicResource MutedTextBrush}" />
+            <TextBlock Text="{Binding Port}" Foreground="{DynamicResource MutedTextBrush}" />
             <TextBlock Text="◌" ToolTip.Tip="{Binding Labels[Busy]}" IsVisible="{Binding IsBusy}" />
           </StackPanel>
           <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12"
                       HorizontalAlignment="Center">
             <TextBlock Text="{Binding StatusBarDataText}" TextTrimming="CharacterEllipsis" />
-            <TextBlock Text="{Binding DirtyText}" Foreground="#B0712A" TextTrimming="CharacterEllipsis"
+            <TextBlock Text="{Binding DirtyText}" Foreground="{DynamicResource WarningTextBrush}" TextTrimming="CharacterEllipsis"
                        IsVisible="{Binding HasDirty}"
                        automation:AutomationProperties.Name="{Binding DirtyText}" />
             <TextBlock Text="{Binding StatusBarActionText}" TextTrimming="CharacterEllipsis" />
@@ -666,10 +706,10 @@
       <Border HorizontalAlignment="Center" VerticalAlignment="Center" Padding="24" CornerRadius="8"
               Background="{DynamicResource SystemControlBackgroundAltHighBrush}" MinWidth="320" MaxWidth="560">
         <StackPanel Spacing="12">
-          <TextBlock Text="{Binding Labels[ErrorTitle]}" FontSize="16" FontWeight="SemiBold" Foreground="Red" />
+          <TextBlock Text="{Binding Labels[ErrorTitle]}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource ErrorTextBrush}" />
           <TextBlock Text="{Binding ErrorMessage}" TextWrapping="Wrap" />
-          <TextBlock Text="{Binding ErrorTimeText}" Foreground="Gray" />
-          <TextBlock Text="{Binding ErrorHint}" TextWrapping="Wrap" Foreground="Gray" />
+          <TextBlock Text="{Binding ErrorTimeText}" Foreground="{DynamicResource MutedTextBrush}" />
+          <TextBlock Text="{Binding ErrorHint}" TextWrapping="Wrap" Foreground="{DynamicResource MutedTextBrush}" />
           <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
             <Button Content="{Binding Labels[ErrorOpenLog]}" Command="{Binding ShowLogCommand}" />
             <Button Content="{Binding Labels[Ok]}" Command="{Binding DismissErrorCommand}" />
@@ -683,7 +723,7 @@
       <Border HorizontalAlignment="Center" VerticalAlignment="Center" Padding="24" CornerRadius="8"
               Background="{DynamicResource SystemControlBackgroundAltHighBrush}" MinWidth="320" MaxWidth="600">
         <StackPanel Spacing="14">
-          <TextBlock Text="{Binding Labels[WritePreview]}" FontSize="16" FontWeight="SemiBold" Foreground="#B0712A" />
+          <TextBlock Text="{Binding Labels[WritePreview]}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource WarningTextBrush}" />
           <TextBlock Text="{Binding WritePreviewText}" TextWrapping="Wrap"
                     automation:AutomationProperties.Name="{Binding WritePreviewText}" />
           <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">

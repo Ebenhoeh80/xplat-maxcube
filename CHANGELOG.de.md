@@ -8,6 +8,29 @@ Das Format orientiert sich am [Keep a Changelog](https://keepachangelog.com/de/1
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-06
+
+### Hinzugefügt
+
+- Tests: `HeaderUxTests` prüft die Breite des Port-Felds (headless, Deutsch, Spanisch und Französisch), die Pfeiltasten, den Standard-Button „Verbinden“, die Beschriftungen von Host und Port, die Namen der Symbolbuttons, die Tooltips, den Port-Hinweis und den Farbkontrast der Theme-Ressourcen.
+
+### Geändert
+
+- Port-Feld in der Kopfzeile: Mindestbreite 130 statt fester 110, keine Spinner-Buttons; Direkteingabe und Pfeiltasten funktionieren weiter. Werte außerhalb von 1 bis 65535 zeigen einen lokalisierten Hinweis; „Verbinden“ bleibt durch die vorhandene Prüfung gesperrt.
+- „Verbinden“ ist der Standard-Button: Enter im Host- oder Port-Feld löst ihn aus.
+- Tooltips für „Cache laden“ (liest den lokalen Cache, verbindet nicht) und „Letzter Endpoint“ (setzt nur Host und Port, verbindet nicht). „Übernehmen“ nennt, dass der Port auf 62910 gesetzt wird. Der Verbindungs-Hilfetext sagt dasselbe.
+- Der Suchtext bricht auf schmalen Fenstern um.
+- Kontrast: graue und orangefarbene Texte erreichen auf hellem und dunklem Hintergrund mindestens 4,5:1 (WCAG). Sie nutzen jetzt Theme-Ressourcen statt fester Farben; der Fehlertitel folgt derselben Regel.
+- Screenreader: Symbolbuttons (?, Pfeile, +/−, ✕, Ziehgriff) haben Namen; Host und Port sind beschriftet.
+
+### Behoben
+
+- Status- und Suchtexte vor der ersten Aktion werden lokalisiert. Bisher blieben sie nach einem Sprachwechsel bis zur ersten Aktion deutsch.
+
+### Dokumentation
+
+- RUNBOOK (EN/DE): Bereich des Port-Felds, der Hinweis, „Letzter Endpoint“ und das Verhalten der Enter-Taste.
+
 ## [1.1.0] - 2026-12-06
 
 ### Hinzugefügt
@@ -635,7 +658,8 @@ Gleichzeitig werden die gefährlichsten Erstnutzer-Fallen geschlossen.
   Seriennummern und Raumwerte enthalten und ist vor der Weitergabe zu prüfen;
   ein Hinweis steht direkt im Viewer. Keine Cloud, kein HTTP, keine Telemetrie.
 
-[Unreleased]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Ebenhoeh80/xplat-maxcube/releases/tag/v1.0.0
 [0.9.0-a]: https://github.com/Ebenhoeh80/xplat-maxcube/releases/tag/v0.9.0-a

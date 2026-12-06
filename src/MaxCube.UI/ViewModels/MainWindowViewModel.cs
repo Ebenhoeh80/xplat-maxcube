@@ -168,6 +168,8 @@ public partial class MainWindowViewModel : ObservableObject, IDisposable
 
     private void SetDiscovery(LocalizedValue? value) => SetLocalized(nameof(DiscoveryText), value, text => DiscoveryText = text);
 
+    private void SetPortHint(LocalizedValue? value) => SetLocalized(nameof(PortHint), value, text => PortHint = text);
+
     private void SetProfileRoom(LocalizedValue? value) => SetLocalized(nameof(ProfileRoomName), value, text => ProfileRoomName = text);
 
     private void SetAirtime(LocalizedValue? value) => SetLocalized(nameof(AirtimeText), value, text => AirtimeText = text);
@@ -238,9 +240,6 @@ public partial class MainWindowViewModel : ObservableObject, IDisposable
         AppVersion = version.Version;
         AppVersionText = L("AppVersion", version.Version);
         WindowTitle = $"{L("AppTitle")} {version.Version}";
-        statusText = L("StatusDisconnected");
-        discoveryText = L("DiscoveryNone");
-        profileRoomName = L("NoRoomSelected");
         RoomsStatus = new DataStatusViewModel(_loc);
         DevicesStatus = new DataStatusViewModel(_loc);
         WeekStatus = new DataStatusViewModel(_loc);
@@ -284,6 +283,9 @@ public partial class MainWindowViewModel : ObservableObject, IDisposable
             day.Points.CollectionChanged += OnWeekPointsChanged;
         }
 
+        SetStatus(L("StatusDisconnected"));
+        SetDiscovery(L("DiscoveryNone"));
+        SetProfileRoom(L("NoRoomSelected"));
         RefreshStatusBar();
         RefreshDirtyState();
     }
@@ -329,10 +331,14 @@ public partial class MainWindowViewModel : ObservableObject, IDisposable
     private int port = 62910;
 
     [ObservableProperty]
-    private string statusText = "Getrennt";
+    private string statusText = string.Empty;
 
     [ObservableProperty]
-    private string discoveryText = "Noch keine Suche durchgeführt";
+    private string discoveryText = string.Empty;
+
+    /// <summary>Hinweis unter der Verbindungszeile, wenn der Port außerhalb von 1 bis 65535 liegt.</summary>
+    [ObservableProperty]
+    private string portHint = string.Empty;
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(UseDiscoveredCubeCommand))]
@@ -357,7 +363,7 @@ public partial class MainWindowViewModel : ObservableObject, IDisposable
     private bool isStale;
 
     [ObservableProperty]
-    private string profileRoomName = "Kein Raum ausgewählt";
+    private string profileRoomName = string.Empty;
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(ConnectCommand))]
@@ -492,7 +498,15 @@ public partial class MainWindowViewModel : ObservableObject, IDisposable
 
     public ObservableCollection<DiscoveredCubeViewModel> DiscoveredCubes { get; } = new();
 
-    private bool CanConnect => !IsBusy && IsValidIPv4(Host) && Port is >= 1 and <= 65535;
+    private bool CanConnect => !IsBusy && IsValidIPv4(Host) && IsValidPort(Port);
+
+    private static bool IsValidPort(int port) => port is >= 1 and <= 65535;
+
+    partial void OnPortChanged(int value) => SetPortHint(IsValidPort(value) ? null : L("PortInvalid"));
+
+    partial void OnPortHintChanged(string value) => OnPropertyChanged(nameof(HasPortHint));
+
+    public bool HasPortHint => PortHint.Length > 0;
 
     private bool CanDiscover => !IsBusy;
 

@@ -1,6 +1,6 @@
 # Entwicklung – MAX! Cube Local App
 
-> Stand 04.12.2026. Version 1.1.0. Diese Datei beschreibt den **Ist-Zustand des Repositories**, nicht eine Wunscharchitektur. Aussagen mit `INFERENZ`/`UNBEKANNT` sind ausdrücklich gekennzeichnet; Belege stehen als `Datei:Zeile`.
+> Stand 06.12.2026. Version 1.1.1. Diese Datei beschreibt den **Ist-Zustand des Repositories**, nicht eine Wunscharchitektur. Aussagen mit `INFERENZ`/`UNBEKANNT` sind ausdrücklich gekennzeichnet; Belege stehen als `Datei:Zeile`.
 
 ## 1. Schnellstart für Entwickler
 
@@ -57,7 +57,7 @@ flowchart LR
 | `MaxCube.UI` | Avalonia-MVVM, Lokalisierung, Tagesleiste | Avalonia 11.3.23, CommunityToolkit.Mvvm 8.4.2 |
 | `MaxCube.UI.Desktop` | Prozess, DI, Tray, Instanzschutz, Selbsttest | Avalonia.Desktop/Themes 11.3.23, DI 10.0.0 |
 
-Zentrale Build-Properties: Version `1.1.0`, `LangVersion latest`, `Nullable enable`, `ImplicitUsings enable`, `InvariantGlobalization true`, `Deterministic true` (`Directory.Build.props:3-13`). C#-Quellen nutzen LF-Zeilenenden (`.gitattributes`, `.editorconfig`), damit `dotnet format --verify-no-changes` auf Windows und Debian identisch ist.
+Zentrale Build-Properties: Version `1.1.1`, `LangVersion latest`, `Nullable enable`, `ImplicitUsings enable`, `InvariantGlobalization true`, `Deterministic true` (`Directory.Build.props:3-13`). C#-Quellen nutzen LF-Zeilenenden (`.gitattributes`, `.editorconfig`), damit `dotnet format --verify-no-changes` auf Windows und Debian identisch ist.
 
 ## 2. Kodierkonventionen
 
@@ -174,7 +174,7 @@ Neue Reiter folgen dem Muster `MainWindowViewModel.<Bereich>.cs` + `Strings`-Key
 
 Version kommt **nur** aus `Directory.Build.props:3-5`; `AppVersionProvider` liest das Assembly-Attribut (`AppVersionProvider.cs:13-24`). Fenstertitel und Status zeigen die Version; der Cache speichert `app.version` und `schema.version` zusätzlich (`SqliteStateStore.cs:31-37,108-115`).
 
-Bei Änderungen: Version automatisch erhöhen. Aktuell `1.1.0`; `schema.version` ist `2` und steigt bei jeder Schemaänderung.
+Bei Änderungen: Version automatisch erhöhen. Aktuell `1.1.1`; `schema.version` ist `2` und steigt bei jeder Schemaänderung.
 
 Das Batterie-Flag kam mit Schema 2 in Version 0.9.0.
 

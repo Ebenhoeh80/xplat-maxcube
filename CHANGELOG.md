@@ -9,6 +9,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-06
+
+### Added
+
+- Tests: `HeaderUxTests` covers the port field width (headless, German, Spanish and French), the arrow keys, the default Connect button, the host and port labels, the symbol button names, the tooltips, the port hint and the colour contrast of the theme resources.
+
+### Changed
+
+- Port field in the header: minimum width 130 instead of a fixed 110, no spinner buttons, typing and arrow keys still work. Values outside 1 to 65535 show a localized hint and keep "Connect" blocked by the existing check.
+- "Connect" is the default button: Enter in the host or port field runs it.
+- Tooltips for "Load cache" (reads the local cache, does not connect) and "Last endpoint" (sets host and port only, does not connect). "Use" says that it sets the port to 62910. The connect help text states the same.
+- The discovery text wraps on narrow windows.
+- Contrast: grey and orange texts reach at least 4.5:1 (WCAG) on light and dark backgrounds. They now use theme resources instead of fixed colours; the error title follows the same rule.
+- Screen readers: symbol buttons (?, arrows, +/−, ✕, drag handle) have names; host and port are labelled.
+
+### Fixed
+
+- Status and discovery texts shown before the first action are localized. Previously they stayed German after a language switch until the first action.
+
+### Documentation
+
+- RUNBOOK (EN/DE): port field range, the hint, "Last endpoint" and the Enter behaviour.
+
 ## [1.1.0] - 2026-12-06
 
 ### Added
@@ -603,7 +626,8 @@ Gleichzeitig werden die gefährlichsten Erstnutzer-Fallen geschlossen.
   Seriennummern und Raumwerte enthalten und ist vor der Weitergabe zu prüfen;
   ein Hinweis steht direkt im Viewer. Keine Cloud, kein HTTP, keine Telemetrie.
 
-[Unreleased]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Ebenhoeh80/xplat-maxcube/releases/tag/v1.0.0
 [0.9.0-a]: https://github.com/Ebenhoeh80/xplat-maxcube/releases/tag/v0.9.0-a
