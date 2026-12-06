@@ -9,16 +9,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-06
+
 ### Added
 
+- Spanish (`es`) user interface. The complete interface, error messages and hints are translated and can be selected under Settings → Language. MAX!, eQ-3, Cube and the device names stay unchanged. Any text that is still missing shows the English version.
 - Release workflow: optional code signing of the Windows executable through SignPath. It runs only when the repository variables `SIGNPATH_ORGANIZATION_ID`, `SIGNPATH_PROJECT_SLUG`, `SIGNPATH_POLICY_SLUG` and the secret `SIGNPATH_API_TOKEN` are set. Without them, the packages stay unsigned as before. The workflow checks the executable's signature after signing and fails if it is not valid.
 - Release archives get a GitHub build provenance attestation; verify with `gh attestation verify`.
 - README (EN/DE) and operations docs: Smart App Control (SAC) and how to check downloads (SHA-256, attestation), plus a "Code signing policy" section. Code signing is **planned, not active**: current releases are unsigned, and SAC can block them.
 - `start.cmd` prints the version from `Directory.Build.props` and the short commit before it builds. If the checkout is behind `origin/main`, it prints a warning and keeps starting.
 - Tests: `VersionConsistencyTests` checks the current version references in README, RUNBOOK and DEVELOPMENT (EN/DE) against `Directory.Build.props`. A negative test proves that a stale reference is reported.
 
+### Changed
+
+- Missing translations now fall back to English (previously German). Existing texts are unchanged.
+
 ### Documentation
 
+- Documentation: language lists in all README versions now include Spanish.
 - Documentation: README brought up to 1.0.0; privacy cleanup of the documentation (RF addresses, serial numbers and room names replaced with placeholders).
 - Documentation: current version references in `docs/en/RUNBOOK.md` and in both DATABASE files corrected (0.8.3 → 1.0.0; the DATABASE value is marked as an example). Release checklist added to both DEVELOPMENT files.
 - Documentation: cloud statement aligned to the sourced facts in all documents and in the in-app "Deliberately not included" text (six languages): eQ-3 announced in 2020 that the MAX! cloud would be discontinued on 01.07.2023; local operation is not affected; the shutdown and the removal of the official app from the stores are not independently confirmed.
@@ -595,7 +603,8 @@ Gleichzeitig werden die gefährlichsten Erstnutzer-Fallen geschlossen.
   Seriennummern und Raumwerte enthalten und ist vor der Weitergabe zu prüfen;
   ein Hinweis steht direkt im Viewer. Keine Cloud, kein HTTP, keine Telemetrie.
 
-[Unreleased]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Ebenhoeh80/xplat-maxcube/releases/tag/v1.0.0
 [0.9.0-a]: https://github.com/Ebenhoeh80/xplat-maxcube/releases/tag/v0.9.0-a
 [0.9.0]: https://github.com/Ebenhoeh80/xplat-maxcube/releases/tag/v0.9.0

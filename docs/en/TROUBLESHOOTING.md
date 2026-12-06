@@ -52,7 +52,7 @@ publish/linux-x64/MaxCube.UI.Desktop --selfcheck
 | "Another start already active" / `AlreadyRunningWindow` | lock file `maxcube.lock` or second instance | `InstanceLock` uses `FileShare.None`; second acquisition fails (`InstanceLock.cs:19-49`, `App.axaml.cs:31-41`) | quit other instance properly; after a crashed process with orphaned lock, delete the file |
 | Window stays empty | `DataContext`/`CanExecuteChanged` missing (historical findings K1/H-A) | check tabs and buttons; run view model tests | check `DataContext` and `NotifyCanExecuteChanged()` after state changes |
 | Language change does not update old texts | `PropertyChanged("Item[]")` missing | check `Localizer.SetLanguage` (`Localizer.cs:43-54`) | use indexer binding `{Binding Loc[Schlüssel]}` |
-| Text appears as `!Schlüssel!` | unknown key | `--selfcheck` exit 3 | add key to `Strings.Table` for all six languages |
+| Text appears as `!Schlüssel!` | unknown key | `--selfcheck` exit 3 | add key to `Strings.Table` for all seven languages |
 | Tray icon missing (Linux) | desktop has no tray support | `App.axaml.cs:116-121` catches the error and continues | keep using the window or disable `ui.closeToTray`; `UNKNOWN` on real desktops |
 | "Close" does not exit | `ui.closeToTray = 1` | check Settings tab (`Settings.cs:48-53`, `App.axaml.cs:53-60`) | remove checkbox or use tray "Exit" |
 | Linux starts without UI | no X11/Wayland, `libSkiaSharp`/HarfBuzz missing | `start.sh:3-4`, `Program.cs:23-24` | check desktop session and self-contained package directory; `--selfcheck` separates wiring from GUI |

@@ -32,7 +32,7 @@ It is for people with a MAX! heating system at home who want to see and change r
 - 🏠 **Administration:** rooms, devices, boost, descaling, valves, time zone, NTP and network settings
 - Finds your Cube only when you click **Find Cube**
 - Optional application log, off by default; export only on click
-- Interface in German, English, French, Italian, Dutch and Polish
+- Interface in German, English, French, Italian, Dutch, Polish and Spanish (chosen under Settings → Language)
 
 ## Quick start
 

@@ -1,6 +1,6 @@
 # Entwicklung – MAX! Cube Local App
 
-> Stand 04.12.2026. Version 1.0.0. Diese Datei beschreibt den **Ist-Zustand des Repositories**, nicht eine Wunscharchitektur. Aussagen mit `INFERENZ`/`UNBEKANNT` sind ausdrücklich gekennzeichnet; Belege stehen als `Datei:Zeile`.
+> Stand 04.12.2026. Version 1.1.0. Diese Datei beschreibt den **Ist-Zustand des Repositories**, nicht eine Wunscharchitektur. Aussagen mit `INFERENZ`/`UNBEKANNT` sind ausdrücklich gekennzeichnet; Belege stehen als `Datei:Zeile`.
 
 ## 1. Schnellstart für Entwickler
 
@@ -57,7 +57,7 @@ flowchart LR
 | `MaxCube.UI` | Avalonia-MVVM, Lokalisierung, Tagesleiste | Avalonia 11.3.23, CommunityToolkit.Mvvm 8.4.2 |
 | `MaxCube.UI.Desktop` | Prozess, DI, Tray, Instanzschutz, Selbsttest | Avalonia.Desktop/Themes 11.3.23, DI 10.0.0 |
 
-Zentrale Build-Properties: Version `1.0.0`, `LangVersion latest`, `Nullable enable`, `ImplicitUsings enable`, `InvariantGlobalization true`, `Deterministic true` (`Directory.Build.props:3-13`). C#-Quellen nutzen LF-Zeilenenden (`.gitattributes`, `.editorconfig`), damit `dotnet format --verify-no-changes` auf Windows und Debian identisch ist.
+Zentrale Build-Properties: Version `1.1.0`, `LangVersion latest`, `Nullable enable`, `ImplicitUsings enable`, `InvariantGlobalization true`, `Deterministic true` (`Directory.Build.props:3-13`). C#-Quellen nutzen LF-Zeilenenden (`.gitattributes`, `.editorconfig`), damit `dotnet format --verify-no-changes` auf Windows und Debian identisch ist.
 
 ## 2. Kodierkonventionen
 
@@ -100,7 +100,7 @@ sequenceDiagram
 
 ### 2.4 Lokalisierung und Hilfe
 
-- Sechs Sprachen: `de`, `en`, `fr`, `it`, `nl`, `pl` (`Localizer.cs:15-23`).
+- Sieben Sprachen: `de`, `en`, `fr`, `it`, `nl`, `pl`, `es` (`Localizer.cs:15-24`; Spanisch ab 1.1.0).
 - XAML bindet über den Indexer `{Binding Loc[Schlüssel]}`; `PropertyChanged("Item[]")` aktualisiert alle Texte ohne Neustart (`Localizer.cs:9-11,51-54`).
 - Unbekannte Schlüssel erscheinen als `!Schlüssel!` – der Selbsttest prüft genau dieses Muster (`Localizer.cs:56-61`, `Program.cs:79-86`).
 - Reihenfolge der Sprachwahl: gespeichertes `ui.language`, dann Systemsprache, dann Deutsch (`Localizer.cs:70-84`, `MainWindowViewModel.Settings.cs:118-119`).
@@ -162,7 +162,7 @@ Tray und Fenster: Icon aus `AppIcon.cs` (Windows: eingebettetes `app-icon.ico`, 
 ### 4.3 Neue Sprache
 
 1. Code in `Localizer.Languages` ergänzen (`Localizer.cs:15-23`).
-2. Für **jeden** Key in `Strings.Table` eine Übersetzung ergänzen; leere Texte fallen auf Deutsch zurück (`Localizer.cs:56-65`). Ein Vollständigkeitstest liegt in `tests/MaxCube.UI.Tests/AdminViewModelTests.cs:34` (`Every_key_has_six_non_empty_texts_with_identical_placeholders`).
+2. Für **jeden** Key in `Strings.Table` eine Übersetzung ergänzen; leere Texte fallen auf Englisch zurück (`Localizer.cs:64-72`). Ein Vollständigkeitstest liegt in `tests/MaxCube.UI.Tests/AdminViewModelTests.cs:34` (`Every_key_has_seven_non_empty_texts_with_identical_placeholders`).
 3. `SystemLanguage.Detect` braucht keinen neuen Fall, solange der Zwei-Buchstaben-Code übereinstimmt (`SystemLanguage.cs:17-35`).
 4. `--selfcheck` mit neuem Code ausführen; er meldet `SELFCHECK FEHLER: Text fehlt in <code>`, wenn ein Key fehlt (`Program.cs:79-86`).
 
@@ -174,7 +174,7 @@ Neue Reiter folgen dem Muster `MainWindowViewModel.<Bereich>.cs` + `Strings`-Key
 
 Version kommt **nur** aus `Directory.Build.props:3-5`; `AppVersionProvider` liest das Assembly-Attribut (`AppVersionProvider.cs:13-24`). Fenstertitel und Status zeigen die Version; der Cache speichert `app.version` und `schema.version` zusätzlich (`SqliteStateStore.cs:31-37,108-115`).
 
-Bei Änderungen: Version automatisch erhöhen. Aktuell `1.0.0`; `schema.version` ist `2` und steigt bei jeder Schemaänderung.
+Bei Änderungen: Version automatisch erhöhen. Aktuell `1.1.0`; `schema.version` ist `2` und steigt bei jeder Schemaänderung.
 
 Das Batterie-Flag kam mit Schema 2 in Version 0.9.0.
 

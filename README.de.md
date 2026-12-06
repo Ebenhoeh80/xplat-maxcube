@@ -32,7 +32,7 @@ Es richtet sich an Menschen mit einer MAX!-Heizung zu Hause, die Raumtemperature
 - 🏠 **Verwaltung:** Räume, Geräte, Boost, Entkalkung, Ventile, Zeitzone, NTP und Netzwerkeinstellungen
 - Sucht den Cube nur, wenn Sie auf **Cube suchen** klicken
 - Optionales Anwendungsprotokoll, standardmäßig aus; der Export erfolgt nur auf Klick
-- Oberfläche auf Deutsch, Englisch, Französisch, Italienisch, Niederländisch und Polnisch
+- Oberfläche auf Deutsch, Englisch, Französisch, Italienisch, Niederländisch, Polnisch und Spanisch (Auswahl unter Einstellungen → Sprache)
 
 ## Schnellstart
 

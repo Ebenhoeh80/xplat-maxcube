@@ -32,7 +32,7 @@ Está pensada para personas con un sistema de calefacción MAX! en casa que quie
 - 🏠 **Administración:** habitaciones, dispositivos, boost, descalcificación, válvulas, zona horaria, NTP y ajustes de red
 - Busca su Cube solo cuando hace clic en **Find Cube**
 - Registro de la aplicación opcional, desactivado por defecto; la exportación solo al hacer clic
-- Interfaz en alemán, inglés, francés, italiano, neerlandés y polaco
+- Interfaz en alemán, inglés, francés, italiano, neerlandés, polaco y español. El idioma se elige en Ajustes → Idioma; los botones, los mensajes de error y las indicaciones están traducidos.
 
 ## Inicio rápido
 

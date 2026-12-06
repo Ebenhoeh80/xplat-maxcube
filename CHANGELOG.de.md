@@ -8,16 +8,24 @@ Das Format orientiert sich am [Keep a Changelog](https://keepachangelog.com/de/1
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-06
+
 ### Hinzugefügt
 
+- Spanische Oberfläche (`es`). Die gesamte Oberfläche, Fehlermeldungen und Hinweise sind übersetzt und unter Einstellungen → Sprache wählbar. MAX!, eQ-3, Cube und die Gerätebezeichnungen bleiben unverändert. Fehlt noch ein Text, erscheint die englische Fassung.
 - Release-Workflow: optionale Code-Signierung der Windows-exe über SignPath. Sie läuft nur, wenn die Repository-Variablen `SIGNPATH_ORGANIZATION_ID`, `SIGNPATH_PROJECT_SLUG`, `SIGNPATH_POLICY_SLUG` und das Secret `SIGNPATH_API_TOKEN` gesetzt sind. Ohne sie bleiben die Pakete wie bisher unsigniert. Der Workflow prüft die Signatur der exe nach dem Signieren und schlägt fehl, wenn sie nicht gültig ist.
 - Release-Archive erhalten eine Build-Attestation (Build Provenance) in GitHub; Prüfung mit `gh attestation verify`.
 - README (EN/DE) und Betriebsdoku: Smart App Control (SAC) und Prüfung der Downloads (SHA-256, Attestation) sowie ein Abschnitt „Richtlinie zur Code-Signatur“. Die Code-Signatur ist **geplant, noch nicht aktiv**: Aktuelle Releases sind unsigniert, und SAC kann sie blockieren.
 - `start.cmd` gibt vor dem Build die Version aus `Directory.Build.props` und die kurze Commit-Kennung aus. Liegt der Checkout hinter `origin/main`, erscheint eine Warnung; der Start läuft weiter.
 - Tests: `VersionConsistencyTests` prüft die aktuellen Versionsangaben in README, RUNBOOK und DEVELOPMENT (EN/DE) gegen `Directory.Build.props`. Ein Negativtest belegt, dass eine veraltete Angabe gemeldet wird.
 
+### Geändert
+
+- Fehlt eine Übersetzung, erscheint jetzt der englische Text (vorher der deutsche). Bestehende Texte bleiben unverändert.
+
 ### Dokumentation
 
+- Dokumentation: Sprachlisten in allen README-Fassungen um Spanisch ergänzt.
 - Dokumentation: README auf 1.0.0 nachgezogen, Datenschutz-Bereinigung der Doku (Funkadressen, Seriennummer und Raumnamen durch Platzhalter ersetzt).
 - Dokumentation: aktuelle Versionsangaben in `docs/en/RUNBOOK.md` und in beiden DATABASE-Dateien korrigiert (0.8.3 → 1.0.0; der DATABASE-Wert ist als Beispiel gekennzeichnet). Release-Checkliste in beiden DEVELOPMENT-Dateien ergänzt.
 - Dokumentation: Cloud-Aussage in allen Dokumenten und im In-App-Hinweis „Bewusst nicht enthalten“ (sechs Sprachen) auf den belegten Stand gebracht: eQ-3 hat 2020 die Einstellung der MAX!-Cloud zum 01.07.2023 angekündigt; der lokale Betrieb bleibt unberührt; die Abschaltung und die Entfernung der offiziellen App aus den Stores sind nicht unabhängig bestätigt.
@@ -627,7 +635,8 @@ Gleichzeitig werden die gefährlichsten Erstnutzer-Fallen geschlossen.
   Seriennummern und Raumwerte enthalten und ist vor der Weitergabe zu prüfen;
   ein Hinweis steht direkt im Viewer. Keine Cloud, kein HTTP, keine Telemetrie.
 
-[Unreleased]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Ebenhoeh80/xplat-maxcube/releases/tag/v1.0.0
 [0.9.0-a]: https://github.com/Ebenhoeh80/xplat-maxcube/releases/tag/v0.9.0-a
 [0.9.0]: https://github.com/Ebenhoeh80/xplat-maxcube/releases/tag/v0.9.0
