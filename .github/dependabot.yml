@@ -5,6 +5,10 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    ignore:
+      # xunit.v3 4.x needs a test runner migration (Microsoft.Testing.Platform, global.json); see the PR that closed #94.
+      - dependency-name: "xunit.v3"
+        update-types: ["version-update:semver-major"]
     groups:
       minor-and-patch:
         patterns:
