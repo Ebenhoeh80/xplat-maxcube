@@ -8,6 +8,19 @@ Das Format orientiert sich am [Keep a Changelog](https://keepachangelog.com/de/1
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-12-18
+
+### Behoben
+
+- **Gemerkte Cube-Metadaten können bei fehlendem live `M:` wiederhergestellt werden.** Ein serialgebundenes Cache-Layout wird nur bei leerem live `M:` zugelassen, per Metadaten-Rundlauf geprüft und einmal als nummerierte Blöcke gesendet. Teilfehler werden gemeldet; kein Reset oder Geräte-Löschen wird ausgeführt.
+- **Der live Sollwert-Fallback folgt einem lesbaren Wochenprogramm.** Fehlt der `L:`-Modus, liefert ein gültiges C-Programm den Sollwert. Ohne Programm bleibt ein unbekannter Sollwert unbekannt, statt erfunden zu werden.
+
+### Tests und Verifikation
+
+- 634/634 Lösungstests bestanden; 84/84 Infrastrukturtests bestanden.
+- Live-Hardware-Verifikation stellte 6 Räume und 9 Geräte wieder her und lieferte danach Live-Schedules und Thermostatwerte, einschließlich Esszimmer und Wandthermostate.
+- Kein Reset, Reboot oder Geräte-Löschen gesendet.
+
 ## [1.1.2] - 2026-12-18
 
 ### Behoben
@@ -673,7 +686,8 @@ Gleichzeitig werden die gefährlichsten Erstnutzer-Fallen geschlossen.
   Seriennummern und Raumwerte enthalten und ist vor der Weitergabe zu prüfen;
   ein Hinweis steht direkt im Viewer. Keine Cloud, kein HTTP, keine Telemetrie.
 
-[Unreleased]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.2...HEAD
+[Unreleased]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.3...HEAD
+[1.1.3]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.0.0...v1.1.0
