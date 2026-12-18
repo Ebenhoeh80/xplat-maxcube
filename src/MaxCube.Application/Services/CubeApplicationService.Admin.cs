@@ -894,6 +894,28 @@ public sealed partial class CubeApplicationService
     }
 
     /// <summary>
+    /// Stellt ein serialgebundenes, validiertes Cache-Layout einmalig wieder her,
+    /// wenn der Cube aktuell kein live M: sendet. Kein Reset, keine Löschung, keine Pairingaktion.
+    /// </summary>
+    public Task RestoreRememberedMetadataAsync(bool confirmed, CancellationToken cancellationToken = default)
+    {
+        RequireConfirmed(confirmed);
+        var admin = RequireAdmin();
+        if (!admin.CanRestoreRememberedMetadata)
+        {
+            throw new InvalidOperationException(
+                "Cache-Metadaten dürfen nur bei leerem live M: und serialgebundenem Cache wiederhergestellt werden.");
+        }
+
+        RequireOnline();
+        var cube = RequireCube();
+        return RunWriteAsync(
+            (_, _, token) => admin.RestoreRememberedMetadataAsync(cube, token),
+            "Wiederhergestellte Cube-Metadaten aus dem serialgebundenen Cache gesendet",
+            cancellationToken);
+    }
+
+    /// <summary>
     /// Neustart und Werksreset sind die einzigen Befehle, die den Cube selbst neu starten
     /// bzw. seine Konfiguration löschen. Beide verlangen eine explizite Bestätigung und
     /// laufen über denselben Gate/Audit-Pfad wie andere Schreibzugriffe (0.6.4).

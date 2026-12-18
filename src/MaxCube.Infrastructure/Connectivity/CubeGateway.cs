@@ -78,6 +78,13 @@ public sealed partial class CubeGateway : ICubeGateway, ICubeAdminGateway, IAsyn
 
     public bool CanWriteStructure => _sessionMetadata is not null;
 
+    /// <summary>
+    /// Ein einmaliger Wiederherstellungspfad aus einem serialgebundenen, gültigen Cache-Snapshot.
+    /// Er ist nur aktiv, wenn live kein M: empfangen wurde und kein live empfangenes M: vorliegt.
+    /// </summary>
+    public bool CanRestoreRememberedMetadata
+        => _layoutSource == CubeLayoutSource.RememberedLayout && _sessionMetadata is null;
+
     public event EventHandler<CubeConnectionState>? StateChanged;
 
     /// <summary>Frische Gerätewerte aus einer l:-Antwort (Live-Refresh).</summary>

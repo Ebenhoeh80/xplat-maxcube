@@ -394,6 +394,25 @@ public class CubeGatewayTests
     }
 
     [Fact]
+    public async Task A_serial_bound_remembered_layout_can_restore_missing_metadata_once()
+    {
+        var snapshot = CubeSnapshot.From(RememberedCube(), DateTimeOffset.UnixEpoch);
+        var transport = new ScriptedTransport("H:JEQTEST001,1d2a3c,0113", "M:", "L:", "A:");
+        await using var gateway = new CubeGateway(
+            transportFactory: (_, _) => transport,
+            rememberedSnapshotLoader: (_, _) => Task.FromResult<CubeSnapshot?>(snapshot));
+
+        var cube = await gateway.ConnectAsync(new CubeEndpoint("fake", 62910));
+        gateway.CanRestoreRememberedMetadata.Should().BeTrue();
+
+        await gateway.RestoreRememberedMetadataAsync(cube);
+
+        gateway.CanRestoreRememberedMetadata.Should().BeFalse();
+        gateway.LayoutSource.Should().Be(CubeLayoutSource.LiveMetadata);
+        transport.SentLines.Should().Contain(line => line.StartsWith("m:", StringComparison.Ordinal));
+    }
+
+    [Fact]
     public async Task An_l_refresh_keeps_the_remembered_layout()
     {
         var snapshot = CubeSnapshot.From(RememberedCube(), DateTimeOffset.UnixEpoch);
