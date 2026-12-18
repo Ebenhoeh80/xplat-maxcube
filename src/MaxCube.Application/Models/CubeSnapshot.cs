@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 using MaxCube.Domain.Aggregates;
 using MaxCube.Domain.Enums;
@@ -41,65 +42,101 @@ public sealed record CubeSnapshot(
             FirmwareVersion,
             new RadioAddress(Convert.ToInt32(RfAddress, 16)),
             DaylightSaving);
+        ApplyTo(cube);
+        return cube;
+    }
 
-        foreach (var room in Rooms)
+    /// <summary>
+    /// Übernimmt Räume, Geräte und Konfiguration in ein bestehendes, leeres Aggregat.
+    /// Wird beim Verbinden genutzt, wenn der Cube keine Metadaten meldet: die Identität
+    /// stammt aus der frischen H:-Antwort, die Struktur aus dem letzten gültigen Cache.
+    /// Sobald der Cube wieder M:-Blöcke liefert, ist er erneut Source of Truth.
+    /// </summary>
+    public void ApplyTo(Cube cube)
+    {
+        ArgumentNullException.ThrowIfNull(cube);
+        if (cube.Rooms.Count > 0 || cube.Devices.Count > 0)
         {
-            cube.AddRoom(new Room(room.Id, room.Name, new RadioAddress(Convert.ToInt32(room.MasterAddress, 16))));
+            throw new InvalidOperationException("ApplyTo requires an empty Cube aggregate.");
+        }
+        if (!string.Equals(SerialNumber, cube.SerialNumber.Value, StringComparison.Ordinal))
+        {
+            throw new InvalidOperationException("The remembered cube layout belongs to a different serial number.");
         }
 
-        foreach (var device in Devices)
+        // Alle Cachewerte werden vor der ersten Aggregatmutation konstruiert. Damit kann ein
+        // korruptes oder fremdes Cache-Snapshot nicht zu einem teilweise wiederhergestellten Cube führen.
+        var parsedRooms = Rooms.Select(room =>
         {
-            cube.AddDevice(new Device(
-                new RadioAddress(Convert.ToInt32(device.Address, 16)),
-                device.Type,
-                device.NumericType,
-                new SerialNumber(device.SerialNumber),
-                device.Name,
-                device.RoomId));
+            if (!int.TryParse(room.MasterAddress, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var address))
+            {
+                throw new DomainValidationException(
+                    DomainValidationCodes.InvalidDeviceRadioAddress,
+                    "A remembered room has an invalid radio address.");
+            }
+
+            return (Snapshot: room, Address: address);
+        }).ToArray();
+        var parsedDevices = Devices.Select(device =>
+        {
+            if (!int.TryParse(device.Address, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var address))
+            {
+                throw new DomainValidationException(
+                    DomainValidationCodes.InvalidDeviceRadioAddress,
+                    "A remembered device has an invalid radio address.");
+            }
+
+            return (Snapshot: device, Address: address);
+        }).ToArray();
+
+        if (parsedRooms.Length > DomainLimits.MaxRoomCount)
+        {
+            throw new InvalidOperationException("The remembered layout exceeds the Cube room limit.");
+        }
+        if (parsedRooms.Select(item => item.Snapshot.Id).Distinct().Count() != parsedRooms.Length)
+        {
+            throw new InvalidOperationException("The remembered layout contains duplicate room ids.");
+        }
+        if (parsedDevices.Select(item => item.Address).Distinct().Count() != parsedDevices.Length)
+        {
+            throw new InvalidOperationException("The remembered layout contains duplicate device addresses.");
         }
 
-        foreach (var room in Rooms)
-        {
-            cube.ApplyRoomConfiguration(
-                room.Id,
-                new Temperature(room.Comfort),
-                new Temperature(room.Eco),
-                new Temperature(room.Maximum),
-                new Temperature(room.Minimum),
-                room.Offset,
-                new Temperature(room.WindowOpen),
-                room.WindowOpenMinutes,
-                room.BoostMinutes,
-                room.BoostValve,
-                (DayOfWeek)room.DecalcificationDay,
-                room.DecalcificationHour);
-        }
+        var rooms = parsedRooms.Select(item =>
+            new Room(item.Snapshot.Id, item.Snapshot.Name, new RadioAddress(item.Address))).ToArray();
+        var devices = parsedDevices.Select(item =>
+            new Device(
+                new RadioAddress(item.Address),
+                item.Snapshot.Type,
+                item.Snapshot.NumericType,
+                new SerialNumber(item.Snapshot.SerialNumber),
+                item.Snapshot.Name,
+                item.Snapshot.RoomId)).ToArray();
 
-        foreach (var device in Devices)
+        var roomConfigurations = Rooms.Select(source => new
         {
-            cube.UpdateDeviceState(
-                new RadioAddress(Convert.ToInt32(device.Address, 16)), device.StateInfo, device.RadioState,
-                device.BatteryLow);
-        }
-
-        // Die Telemetrie gehört zum Raum, nicht zum Gerät. Auch ein Raum ohne Geräte
-        // muss seine Werte zurückbekommen, sonst verliert der Offline-Cache Soll/Ist.
-        foreach (var room in Rooms)
+            Id = source.Id,
+            Comfort = new Temperature(source.Comfort),
+            Eco = new Temperature(source.Eco),
+            Maximum = new Temperature(source.Maximum),
+            Minimum = new Temperature(source.Minimum),
+            Offset = source.Offset,
+            WindowOpen = new Temperature(source.WindowOpen),
+            WindowOpenMinutes = source.WindowOpenMinutes,
+            BoostMinutes = source.BoostMinutes,
+            BoostValve = source.BoostValve,
+            DecalcificationDay = (DayOfWeek)source.DecalcificationDay,
+            DecalcificationHour = source.DecalcificationHour,
+        }).ToArray();
+        var roomTelemetry = Rooms.Select(source =>
         {
-            cube.SetRoomTemperature(room.Id, new Temperature(room.SetPoint));
-            cube.SetRoomActualTemperature(room.Id, new MeasuredTemperature(Math.Clamp(room.Actual, 0, 40)));
-            cube.SetControlMode(room.Id, room.ControlMode);
-            cube.SetTemperatureMode(room.Id, room.TemperatureMode);
-
-            if (!string.IsNullOrWhiteSpace(room.WeekProfile))
+            WeekTemperatureProfile? weekProfile = null;
+            if (!string.IsNullOrWhiteSpace(source.WeekProfile))
             {
                 try
                 {
-                    var profile = JsonSerializer.Deserialize<WeekProfileSnapshot>(room.WeekProfile);
-                    if (profile is not null)
-                    {
-                        cube.ApplyWeekProfile(room.Id, profile.ToProfile());
-                    }
+                    var profile = JsonSerializer.Deserialize<WeekProfileSnapshot>(source.WeekProfile);
+                    weekProfile = profile?.ToProfile();
                 }
                 catch (Exception exception) when (exception is JsonException or DomainValidationException)
                 {
@@ -107,9 +144,66 @@ public sealed record CubeSnapshot(
                     // Senden dann, statt einen Defaultplan zum Cube zu schicken.
                 }
             }
+
+            return new
+            {
+                Id = source.Id,
+                SetPoint = new Temperature(source.SetPoint),
+                Actual = new MeasuredTemperature(Math.Clamp(source.Actual, 0, 40)),
+                ControlMode = source.ControlMode,
+                TemperatureMode = source.TemperatureMode,
+                WeekProfile = weekProfile,
+            };
+        }).ToArray();
+
+        cube.SetDaylightSaving(DaylightSaving);
+        foreach (var room in rooms)
+        {
+            cube.AddRoom(room);
+        }
+        foreach (var device in devices)
+        {
+            cube.AddDevice(device);
         }
 
-        return cube;
+        foreach (var source in roomConfigurations)
+        {
+            cube.ApplyRoomConfiguration(
+                source.Id,
+                source.Comfort,
+                source.Eco,
+                source.Maximum,
+                source.Minimum,
+                source.Offset,
+                source.WindowOpen,
+                source.WindowOpenMinutes,
+                source.BoostMinutes,
+                source.BoostValve,
+                source.DecalcificationDay,
+                source.DecalcificationHour);
+        }
+
+        foreach (var source in Devices)
+        {
+            cube.UpdateDeviceState(
+                new RadioAddress(Convert.ToInt32(source.Address, 16)), source.StateInfo, source.RadioState,
+                source.BatteryLow);
+        }
+
+        // Die Telemetrie gehört zum Raum, nicht zum Gerät. Auch ein Raum ohne Geräte
+        // muss seine Werte zurückbekommen, sonst verliert der Offline-Cache Soll/Ist.
+        foreach (var source in roomTelemetry)
+        {
+            cube.SetRoomTemperature(source.Id, source.SetPoint);
+            cube.SetRoomActualTemperature(source.Id, source.Actual);
+            cube.SetControlMode(source.Id, source.ControlMode);
+            cube.SetTemperatureMode(source.Id, source.TemperatureMode);
+
+            if (source.WeekProfile is not null)
+            {
+                cube.ApplyWeekProfile(source.Id, source.WeekProfile);
+            }
+        }
     }
 }
 

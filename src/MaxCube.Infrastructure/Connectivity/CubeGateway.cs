@@ -1,4 +1,6 @@
+using System.Diagnostics;
 using MaxCube.Application.Abstractions;
+using MaxCube.Application.Models;
 using MaxCube.Domain.Aggregates;
 using MaxCube.Domain.Enums;
 using MaxCube.Domain.Exceptions;
@@ -34,6 +36,7 @@ public sealed partial class CubeGateway : ICubeGateway, ICubeAdminGateway, IAsyn
 
     private readonly CubeConnectionOptions _defaults;
     private readonly Func<CubeEndpoint, CubeConnectionOptions, ICubeTransport> _transportFactory;
+    private readonly Func<string, CancellationToken, Task<CubeSnapshot?>>? _rememberedSnapshotLoader;
     private readonly OperationGate _gate = new();
     private ICubeTransport? _transport;
     private CubeCommandQueue? _queue;
@@ -42,6 +45,7 @@ public sealed partial class CubeGateway : ICubeGateway, ICubeAdminGateway, IAsyn
     private Task? _monitorTask;
     private Cube? _sessionCube;
     private string? _sessionMetadata;
+    private CubeLayoutSource _layoutSource = CubeLayoutSource.LiveMetadata;
     private int _failedRefreshes;
     private int _unreachableRaised;
     private CubeEndpoint? _endpoint;
@@ -53,16 +57,26 @@ public sealed partial class CubeGateway : ICubeGateway, ICubeAdminGateway, IAsyn
     /// <param name="transportFactory">
     /// Ersetzbar für hardwarefreie Gateway-Tests; die App nutzt den TCP-Transport.
     /// </param>
+    /// <param name="rememberedSnapshotLoader">
+    /// Liefert den letzten gültigen Cache-Snapshot für eine Seriennummer. Nur optional, damit
+    /// Tests und Hardware-Sonden ohne Datenbank auskommen.
+    /// </param>
     public CubeGateway(
         CubeConnectionOptions? defaults = null,
-        Func<CubeEndpoint, CubeConnectionOptions, ICubeTransport>? transportFactory = null)
+        Func<CubeEndpoint, CubeConnectionOptions, ICubeTransport>? transportFactory = null,
+        Func<string, CancellationToken, Task<CubeSnapshot?>>? rememberedSnapshotLoader = null)
     {
         _defaults = defaults ?? new CubeConnectionOptions();
         _defaults.Validate();
         _transportFactory = transportFactory ?? ((_, options) => new TcpCubeTransport(options));
+        _rememberedSnapshotLoader = rememberedSnapshotLoader;
     }
 
     public CubeConnectionState State => _state;
+
+    public CubeLayoutSource LayoutSource => _layoutSource;
+
+    public bool CanWriteStructure => _sessionMetadata is not null;
 
     public event EventHandler<CubeConnectionState>? StateChanged;
 
@@ -103,6 +117,7 @@ public sealed partial class CubeGateway : ICubeGateway, ICubeAdminGateway, IAsyn
     private async Task<Cube> ConnectCoreAsync(CubeEndpoint endpoint, CancellationToken active)
     {
         _endpoint = endpoint;
+        _layoutSource = CubeLayoutSource.LiveMetadata;
         // Ein unreachable gewordener Monitor wurde nur abgebrochen, weil der Aufruf
         // aus dem Monitor-Task selbst kam. Erst nach seinem Ende darf ein neuer starten
         // (Gremium Runde 2, Technik/Protokoll).
@@ -116,6 +131,9 @@ public sealed partial class CubeGateway : ICubeGateway, ICubeAdminGateway, IAsyn
             var hello = await new CubeHandshaker(options).PerformAsync(transport, active).ConfigureAwait(false);
             var raw = await new StateReceiver(options).ReceiveAsync(transport, hello, active).ConfigureAwait(false);
             var cube = CubeStateAssembler.Assemble(hello, raw);
+            _layoutSource = raw.MetadataBlocks.Count == 0
+                ? await RestoreRememberedLayoutAsync(cube, active).ConfigureAwait(false)
+                : CubeLayoutSource.LiveMetadata;
 
             var queue = new CubeCommandQueue(transport, options);
             queue.Start();
@@ -138,6 +156,48 @@ public sealed partial class CubeGateway : ICubeGateway, ICubeAdminGateway, IAsyn
             await DisposeBoundedAsync(transport.DisposeAsync).ConfigureAwait(false);
             SetState(CubeConnectionState.Faulted);
             throw;
+        }
+    }
+
+    /// <summary>
+    /// Ein Cube ohne M:-Blöcke liefert keine Räume/Geräte. Dann übernimmt der letzte gültige
+    /// Cache das Layout, sonst bleibt die Sitzung ohne Räume und Geräte. Die Identität kommt
+    /// weiter aus der frischen H:-Antwort; _sessionMetadata bleibt null, damit Strukturänderungen
+    /// nicht auf Basis gecachter Metadaten geschrieben werden (wie in ha-maxcube das gemerkte M:).
+    /// Ein Lesefehler des Caches darf den Live-Connect nicht scheitern lassen.
+    /// </summary>
+    private async Task<CubeLayoutSource> RestoreRememberedLayoutAsync(Cube cube, CancellationToken active)
+    {
+        if (_rememberedSnapshotLoader is null || cube.Rooms.Count > 0 || cube.Devices.Count > 0)
+        {
+            return CubeLayoutSource.NoLayout;
+        }
+
+        try
+        {
+            var remembered = await _rememberedSnapshotLoader(cube.SerialNumber.Value, active).ConfigureAwait(false);
+            if (remembered is null || (remembered.Rooms.Count == 0 && remembered.Devices.Count == 0))
+            {
+                return CubeLayoutSource.NoLayout;
+            }
+
+            if (!string.Equals(remembered.SerialNumber, cube.SerialNumber.Value, StringComparison.Ordinal))
+            {
+                Trace.TraceWarning("Remembered cube layout was ignored: serial mismatch.");
+                return CubeLayoutSource.NoLayout;
+            }
+
+            remembered.ApplyTo(cube);
+            return CubeLayoutSource.RememberedLayout;
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (Exception exception)
+        {
+            Trace.TraceWarning("Remembered cube layout could not be restored: " + exception.Message);
+            return CubeLayoutSource.CacheUnavailable;
         }
     }
 

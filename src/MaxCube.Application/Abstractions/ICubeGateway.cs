@@ -14,6 +14,18 @@ public enum CubeConnectionState
     Faulted,
 }
 
+/// <summary>
+/// Herkunft des Raum-/Geräte-Layouts der aktuellen Sitzung. Nur diagnostisch und für
+/// Cache-Schreibschutz; ändert niemals den DOMänenzustand des Cubes.
+/// </summary>
+public enum CubeLayoutSource
+{
+    LiveMetadata,
+    RememberedLayout,
+    NoLayout,
+    CacheUnavailable,
+}
+
 /// <summary>Verbindungsdaten; Port 62910 ist der physische Cube (54321 nur virtuell).</summary>
 public sealed record CubeEndpoint(string Host, int Port);
 
@@ -29,6 +41,9 @@ public interface ICubeGateway
 
     /// <summary>Neue Gerätewerte aus einem l:-Refresh (Live-Zustand).</summary>
     event EventHandler<Cube>? CubeRefreshed;
+
+    /// <summary>Quelle des Raum-/Geräte-Layouts dieser Sitzung.</summary>
+    CubeLayoutSource LayoutSource => CubeLayoutSource.LiveMetadata;
 
     /// <summary>Die Sitzung gilt nach wiederholten Fehlern als nicht erreichbar.</summary>
     event EventHandler? SessionUnreachable;

@@ -22,7 +22,9 @@
 
 Es richtet sich an Menschen mit einer MAX!-Heizung zu Hause, die Raumtemperaturen und Zeitpläne am Computer ansehen und ändern möchten.
 
-> Die App ist inoffiziell und nicht von eQ-3.
+> **Status:** Gemeinschaftlich gepflegte öffentliche Version für Windows und Linux. Die App ist inoffiziell und nicht mit eQ-3 verbunden. Windows-Releases und ausführbare Dateien sind derzeit nicht signiert; siehe [Richtlinie zur Codesignierung](#code-signing-policy).
+
+> **Umfang:** Dies ist eine lokale Desktop-Anwendung für das Heimnetz. Keine Cloud-/Fernzugriffsfunktionen, Firmware-Updates, Programmierung von Wandthermostaten oder Unterstützung anderer Heizplattformen. Nicht unterstützte Fälle und teilweise bestätigte Hardware-Funktionen stehen unten.
 
 ## Was kann die App?
 

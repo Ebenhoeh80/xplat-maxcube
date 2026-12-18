@@ -22,7 +22,9 @@
 
 Está pensada para personas con un sistema de calefacción MAX! en casa que quieren ver y cambiar las temperaturas de las habitaciones y los programas desde su ordenador.
 
-> La aplicación no es oficial y no está afiliada a eQ-3.
+> **Estado:** Versión pública mantenida por la comunidad para Windows y Linux. La aplicación no es oficial y no está afiliada a eQ-3. Los archivos y ejecutables de Windows no están firmados actualmente; consulte [la política de firma de código](#code-signing-policy).
+
+> **Alcance:** Aplicación de escritorio local para la red doméstica. No ofrece acceso a la nube ni remoto, actualizaciones de firmware, programación de termostatos de pared ni compatibilidad con otras plataformas. Los casos no compatibles y las funciones parcialmente verificadas se indican a continuación.
 
 ## ¿Qué puede hacer?
 

@@ -22,7 +22,9 @@
 
 It is for people with a MAX! heating system at home who want to see and change room temperatures and schedules on their computer.
 
-> The app is unofficial and not affiliated with eQ-3.
+> **Status:** Community-maintained public release for Windows and Linux. It is unofficial and not affiliated with eQ-3. Windows release archives and executables are currently unsigned; see [Code signing policy](#code-signing-policy).
+
+> **Scope:** This is a local LAN desktop application. It does not provide cloud or remote access, firmware updates, programming of wall thermostats, or support for other heating platforms. Unsupported cases and partially verified hardware behavior are listed below.
 
 ## What can it do?
 
@@ -127,6 +129,7 @@ Windows behaviour changes with updates, so check the current state against the s
 
 | Document | What it is for |
 | :--- | :--- |
+| [Documentation index](docs/README.md) | Architecture, API, operations, security and engineering documents |
 | [CHANGELOG.md](CHANGELOG.md) | What changed in each release |
 | [Releases](https://github.com/Ebenhoeh80/xplat-maxcube/releases) | Downloads and checksums |
 | [Troubleshooting](docs/en/TROUBLESHOOTING.md) | Common problems and what they mean |
@@ -147,6 +150,8 @@ Ideas and feedback are welcome in [Discussions → Ideas](https://github.com/Ebe
 The app is released under the [MIT License](LICENSE). The decompiled and extracted artefacts of the eQ-3 MAX! Local Application are not part of this repository and remain under their original licence terms.
 
 ## Support
+
+For issue preparation, diagnostic data and security-sensitive reports, see [SUPPORT.md](SUPPORT.md) and [SECURITY.md](SECURITY.md).
 
 I develop and maintain this project in my spare time and pay the running costs myself: my time, electricity, tools and IT equipment.
 

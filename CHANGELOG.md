@@ -9,6 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-18
+
+### Fixed
+
+- **Bare `M:` metadata is no longer a connection failure.** A literal `M:` line is now interpreted as “no metadata”; malformed forms such as `M:,` remain rejected and already received metadata blocks are preserved.
+- **The last known rooms and devices are restored when metadata is empty.** `CubeGateway` applies a cache snapshot only for the serial reported by `H:`, in an empty aggregate, and keeps structural writes blocked because `_sessionMetadata` remains absent.
+- **Cache failures cannot erase the remembered snapshot.** An unavailable cache leaves the live connection usable and is not persisted as an empty Cube snapshot.
+- **Cache restore is validated before mutation.** Serial mismatch, duplicate room or device ids, room-limit overflow and an already populated target are rejected before the aggregate is changed.
+
+### Tests and verification
+
+- Added Gateway, snapshot, cache-unavailable and structure-write regressions.
+- Build 0 warnings / 0 errors; 633/633 tests green; `dotnet format --verify-no-changes` green; `--selfcheck` reports SQLite OK.
+- Read-only hardware verification connected successfully and restored 6 rooms and 9 devices from the temporary cache copy; no cube configuration or write command was sent.
+
 ## [1.1.1] - 2026-12-06
 
 ### Added
@@ -626,7 +641,8 @@ Gleichzeitig werden die gefährlichsten Erstnutzer-Fallen geschlossen.
   Seriennummern und Raumwerte enthalten und ist vor der Weitergabe zu prüfen;
   ein Hinweis steht direkt im Viewer. Keine Cloud, kein HTTP, keine Telemetrie.
 
-[Unreleased]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.2...HEAD
+[1.1.2]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Ebenhoeh80/xplat-maxcube/releases/tag/v1.0.0

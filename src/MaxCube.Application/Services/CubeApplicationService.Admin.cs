@@ -721,6 +721,11 @@ public sealed partial class CubeApplicationService
         CancellationToken cancellationToken)
     {
         var admin = RequireAdmin();
+        if (!admin.CanWriteStructure)
+        {
+            throw new InvalidOperationException(
+                "The cube sent no metadata in this session; structural changes are not possible.");
+        }
         RequireOnline();
         var current = RequireCube();
         var lease = await _gate.EnterAsync(cancellationToken).ConfigureAwait(false);
