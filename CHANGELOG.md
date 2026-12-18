@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-12-18
+
+### Fixed
+
+- **Remembered Cube metadata can be restored when live M metadata is missing.** A serial-bound cache layout is accepted only for an empty live `M:` state, verified by metadata round-trip, and sent once as numbered metadata blocks. Partial block failures are reported; no reset or device deletion is performed.
+- **The live target fallback follows a readable weekly programme.** When `L:` mode is missing, a valid C programme supplies the target temperature. Without a programme, unknown targets remain unknown instead of being invented.
+
+### Tests and verification
+
+- 634/634 solution tests passed, 84/84 infrastructure tests passed.
+- Live hardware verification restored 6 rooms and 9 devices and later returned live schedules and thermostat values, including Esszimmer and wall thermostats.
+- No reset, reboot or device deletion was sent.
+
 ## [1.1.2] - 2026-12-18
 
 ### Fixed
@@ -641,7 +654,8 @@ Gleichzeitig werden die gefährlichsten Erstnutzer-Fallen geschlossen.
   Seriennummern und Raumwerte enthalten und ist vor der Weitergabe zu prüfen;
   ein Hinweis steht direkt im Viewer. Keine Cloud, kein HTTP, keine Telemetrie.
 
-[Unreleased]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.2...HEAD
+[Unreleased]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.3...HEAD
+[1.1.3]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.0.0...v1.1.0
