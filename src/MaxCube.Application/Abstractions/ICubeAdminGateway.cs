@@ -52,6 +52,12 @@ public interface ICubeAdminGateway
     /// </summary>
     bool CanWriteStructure => true;
 
+    /// <summary>
+    /// True, wenn eine Sitzung leerem M: mit einem validierten, serialgebundenen Cache-Layout begegnet.
+    /// Das Cache-Layout darf nur dieses einmalige Wiederherstellungsziel sein, keine normale Strukturänderung.
+    /// </summary>
+    bool CanRestoreRememberedMetadata => false;
+
     Task SetRoomConfigurationAsync(
         int roomId, RadioAddress master, RoomConfigurationValues values, CancellationToken cancellationToken = default);
 
@@ -87,6 +93,13 @@ public interface ICubeAdminGateway
     /// die Kodierung des unveränderten Zustands die empfangenen Bytes reproduzieren.
     /// </summary>
     Task WriteMetadataAsync(Cube cube, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Wiederherstellung des einmalig validierten, serialgebundenen Cache-Layouts, wenn live M: fehlt.
+    /// Keine normale Strukturänderung, keine Löschung, keine Raum-/Geräteerzeugung und kein Reset.
+    /// </summary>
+    Task RestoreRememberedMetadataAsync(Cube cube, CancellationToken cancellationToken = default)
+        => throw new InvalidOperationException("Remembered metadata restoration is not supported by this gateway.");
 
     Task<PushButtonConfiguration> ReadPushButtonAsync(
         RadioAddress cubeAddress, CancellationToken cancellationToken = default);

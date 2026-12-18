@@ -94,6 +94,22 @@ public sealed partial class CubeGateway
             cancellationToken);
     }
 
+    public async Task RestoreRememberedMetadataAsync(Cube cube, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(cube);
+        if (!CanRestoreRememberedMetadata)
+        {
+            throw new InvalidOperationException(
+                "Remembered metadata restoration requires an empty live M: and a valid serial-bound cache layout.");
+        }
+
+        var encoded = MetadataEncoder.EncodeBase64(MetadataEncoder.FromCube(cube));
+        MetadataEncoder.VerifyRoundTrip(encoded);
+        await WriteMetadataBlocksAsync(encoded, cancellationToken).ConfigureAwait(false);
+        _sessionMetadata = encoded;
+        _layoutSource = CubeLayoutSource.LiveMetadata;
+    }
+
     public async Task WriteMetadataAsync(Cube cube, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(cube);
@@ -106,6 +122,13 @@ public sealed partial class CubeGateway
         MetadataEncoder.VerifyRoundTrip(original);
 
         var encoded = MetadataEncoder.EncodeBase64(MetadataEncoder.FromCube(cube));
+        await WriteMetadataBlocksAsync(encoded, cancellationToken).ConfigureAwait(false);
+
+        _sessionMetadata = encoded;
+    }
+
+    private async Task WriteMetadataBlocksAsync(string encoded, CancellationToken cancellationToken)
+    {
         var blocks = MetadataEncoder.SplitIntoBlocks(encoded);
         for (var index = 0; index < blocks.Count; index++)
         {
@@ -123,8 +146,6 @@ public sealed partial class CubeGateway
                     exception);
             }
         }
-
-        _sessionMetadata = encoded;
     }
 
     public async Task<PushButtonConfiguration> ReadPushButtonAsync(
