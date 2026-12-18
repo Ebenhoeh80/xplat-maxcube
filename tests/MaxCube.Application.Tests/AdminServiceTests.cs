@@ -326,6 +326,21 @@ public class AdminServiceTests
     }
 
     [Fact]
+    public async Task Structure_change_is_rejected_before_any_radio_or_metadata_call_when_metadata_is_missing()
+    {
+        var h = new Harness();
+        var service = await h.ConnectAsync();
+        h.Admin.CanWriteStructure = false;
+
+        var act = () => service.RenameRoomAsync(1, "Wohnzimmer");
+
+        await act.Should().ThrowAsync<InvalidOperationException>();
+        h.Admin.Calls.Should().BeEmpty();
+        h.Admin.Metadata.Should().BeEmpty();
+        h.Cube.GetRoom(1)!.Name.Should().Be("Wohnen");
+    }
+
+    [Fact]
     public async Task Duplicate_room_names_are_rejected_without_sending()
     {
         var h = new Harness();
@@ -886,6 +901,7 @@ public class AdminServiceTests
         public List<string[]> Ntp { get; } = new();
         public List<(string Kind, int Destination, int Minutes)> WakeUps { get; } = new();
         public bool FailMetadata { get; set; }
+        public bool CanWriteStructure { get; set; } = true;
 
         public event EventHandler<AirtimeStatus>? AirtimeChanged;
 

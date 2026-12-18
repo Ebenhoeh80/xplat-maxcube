@@ -628,3 +628,21 @@ Auch in diesem Schritt erfolgte kein Hardwarezugriff, kein `nmap` und kein Schre
 - **Verbindungsverlust (BEOBACHTUNG):** In seltenen Fällen verlieren alle Geräte gleichzeitig das Initialized-Bit (Bit 1) im L:-Block. Die App zeigt solche Geräte als „Verbindung verloren“ (DeviceStateInfo.LinkLost, src/MaxCube.Protocol/State/CubeStateAssembler.cs). Ursache unbekannt.
 - **Sitzungsdauer (CODE):** Die App hält die TCP-Sitzung zwischen den Abrufen offen. Keine Änderung in diesem Schritt, siehe offene Punkte.
 - **Offen:** Byte 9 (Raum-ID) bleibt beim Einzelgerätebefehl 0, wie im getesteten Frame; Wiederholung auf der Hardware; Ursache des Verbindungsverlusts; Freigabe der Sitzung nach jedem Abruf.
+
+## 34. Leere `M:`-Zeile und gemerktes Layout (18.12.2026)
+
+**FAKT (Log):** Das Tageslog meldete beim Verbinden `CubeCommunicationFailedException: M: line has 0 arguments instead of 3.` (`nachweise/2026-12-18-verbindungsfehler-leere-m-metadata.md`).
+
+**FAKT (Herstellercode):** `CubeConnection.java:172-180` verarbeitet eine `M:`-Zeile nur bei genau drei Argumenten und ignoriert sie sonst. Eine leere Zeile ist damit kein Verbindungsfehler, sondern „keine Metadaten“.
+
+**FAKT (rein lesende Sonde):** Die Initialfolge war `H:`, `M:` (leer), `C:`, `L:` (leer). Es wurden ausschließlich Lesekommandos und zum Abschluss `q:` gesendet; keine Konfigurations-, Reboot- oder Reset-Befehle, kein `nmap`.
+
+**FAKT (Endverifikation mit gepatchter Bibliothek):** Ein lokaler Treiber mit denselben `CubeConnectionOptions` wie die App und dem Loader aus dem vorhandenen SQLite-Cache meldete `connect: ok`, `rooms=6, devices=9`, `room with setpoint=6`, `disconnect: ok`. Die Cache-Datei wurde dafür in eine temporäre Kopie dupliziert; die Originaldatei blieb unberührt. Der Opt-in-Test `Hardware_disconnect_releases_the_only_cube_session` bestand ebenfalls (zwei Verbindungen hintereinander, je mit sauberer `q:`-Trennung). Seriennummer, IP und Cache-Inhalte werden hier nicht wiedergegeben.
+
+**INFERENZ:** Der Cube meldet in dieser Sitzung keine Metadaten, wohl aber eine Konfigurationszeile. Die angezeigten Räume und Geräte stammen aus dem letzten gültigen Cache, nicht aus einer frischen `M:`-Antwort. Die App ist damit wieder bedienbar; ob der Cube seine Struktur dauerhaft verloren hat oder nur diese Sitzung keine Metadaten sendet, bleibt UNBEKANNT.
+
+**FAKT (Abschlussverifikation):** Die app-maxcube-Suite ist mit 633/633 Tests grün (Domain 67, Application 114, Infrastructure 83, Protocol 208, UI 161); `dotnet format --verify-no-changes`, `--selfcheck` und der Hardware-End-to-End-Test mit Cache-Loader sind ebenfalls grün. Die HA-Suite bleibt mit 249 bestanden und 2 xfailed grün; Ruff ist sauber.
+
+**FAKT (Schreibschutz):** Bei leerem M: ist `_sessionMetadata == null`. Die Anwendung setzt `LayoutSource=RememberedLayout` oder `CacheUnavailable` und sperrt Strukturbefehle bereits vor Radio/Metadata-Aufruf. Ein Cache-Restore prüft Seriennummer, leeres Ziel, Duplikate und Raumlimit; ein Cache-Lesefehler darf den vorhandenen SQLite-Snapshot nicht mit einem leeren Zustand überschreiben.
+
+**RISIKO / OFFEN:** Würde der Cube absichtlich alle Räume löschen und dabei weiterhin leere Metadaten senden, würde das gemerkte Layout sie wieder anzeigen. Strukturänderungen sind in dieser Sitzung weiterhin gesperrt, weil `_sessionMetadata` null bleibt; ein Schreiben auf Basis gecachter Metadaten findet nicht statt. `M:00,01,` bleibt unverändert als dreiteilige Zeile mit leerem Payload akzeptiert; dafür gibt es keine Hardwareevidenz. Kein Push, Tag oder Release.

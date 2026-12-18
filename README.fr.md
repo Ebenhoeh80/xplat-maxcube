@@ -22,7 +22,9 @@
 
 Elle s'adresse aux personnes disposant chez elles d'un système de chauffage MAX! qui souhaitent consulter et modifier les températures des pièces et les programmes depuis leur ordinateur.
 
-> L'application n'est pas officielle et n'est pas affiliée à eQ-3.
+> **Statut :** Publication communautaire pour Windows et Linux. L'application n'est pas officielle et n'est pas affiliée à eQ-3. Les archives et exécutables Windows ne sont actuellement pas signés ; voir [la politique de signature du code](#code-signing-policy).
+
+> **Périmètre :** Application de bureau locale pour le réseau domestique. Aucun accès cloud ou distant, aucune mise à jour du micrologiciel, aucune programmation des thermostats muraux ni prise en charge d'autres plateformes. Les cas non pris en charge et les fonctions partiellement vérifiées sont indiqués ci-dessous.
 
 ## Que peut faire l'application ?
 

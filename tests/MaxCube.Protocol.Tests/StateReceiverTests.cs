@@ -80,6 +80,46 @@ public class StateReceiverTests
         act.Should().Throw<InvalidOperationException>().WithMessage("*block 1 of 2*");
     }
 
+    [Fact]
+    public async Task Empty_metadata_line_is_treated_as_absent_metadata()
+    {
+        var transport = new ScriptedCubeTransport(
+            "M:",
+            "C:0469f5," + B64(new byte[] { 1, 2, 3 }),
+            "L:");
+
+        var state = await new StateReceiver(new CubeConnectionOptions()).ReceiveAsync(transport, Hello);
+
+        state.MetadataCount.Should().BeNull();
+        state.MetadataBlocks.Should().BeEmpty();
+        state.IsComplete.Should().BeTrue();
+        state.Configurations.Should().ContainKey(0x0469F5);
+    }
+
+    [Fact]
+    public async Task Non_empty_malformed_metadata_form_is_still_rejected()
+    {
+        var transport = new ScriptedCubeTransport("M:,", "L:");
+
+        var act = () => new StateReceiver(new CubeConnectionOptions()).ReceiveAsync(transport, Hello).AsTask();
+
+        await act.Should().ThrowAsync<CubeCommunicationFailedException>();
+    }
+
+    [Fact]
+    public async Task Empty_metadata_line_does_not_remove_already_received_blocks()
+    {
+        var transport = new ScriptedCubeTransport(
+            "M:00,01,AAAA",
+            "M:",
+            "L:");
+
+        var state = await new StateReceiver(new CubeConnectionOptions()).ReceiveAsync(transport, Hello);
+
+        state.MetadataCount.Should().Be(1);
+        state.GetMetadataBase64().Should().Be("AAAA");
+    }
+
     [Theory]
     [InlineData("C:1d2a3c")]
     [InlineData("C:gg2a3c,YQ==")]

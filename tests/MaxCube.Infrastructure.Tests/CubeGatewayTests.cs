@@ -1,5 +1,9 @@
+using System.Text;
 using FluentAssertions;
 using MaxCube.Application.Abstractions;
+using MaxCube.Application.Models;
+using MaxCube.Domain.Aggregates;
+using MaxCube.Domain.Enums;
 using MaxCube.Domain.ValueObjects;
 using MaxCube.Infrastructure.Connectivity;
 using MaxCube.Protocol;
@@ -367,6 +371,136 @@ public class CubeGatewayTests
             IsConnected = false;
             return ValueTask.CompletedTask;
         }
+    }
+
+    [Fact]
+    public async Task An_empty_metadata_line_keeps_the_remembered_layout_for_the_session()
+    {
+        var snapshot = CubeSnapshot.From(RememberedCube(), DateTimeOffset.UnixEpoch);
+        var transport = new ScriptedTransport("H:JEQTEST001,1d2a3c,0113", "M:", "L:");
+        await using var gateway = new CubeGateway(
+            transportFactory: (_, _) => transport,
+            rememberedSnapshotLoader: (_, _) => Task.FromResult<CubeSnapshot?>(snapshot));
+
+        var cube = await gateway.ConnectAsync(new CubeEndpoint("fake", 62910));
+
+        // Identität aus der frischen H:-Antwort, Struktur aus dem letzten gültigen Cache.
+        cube.SerialNumber.Value.Should().Be("JEQTEST001");
+        gateway.LayoutSource.Should().Be(CubeLayoutSource.RememberedLayout);
+        gateway.CanWriteStructure.Should().BeFalse();
+        cube.Rooms.Should().ContainSingle().Which.Name.Should().Be("Wohnen");
+        cube.Devices.Should().ContainSingle().Which.Name.Should().Be("Thermostat");
+        cube.GetRoom(1)!.SetPointTemperature.Value.Should().Be(21.0);
+    }
+
+    [Fact]
+    public async Task An_l_refresh_keeps_the_remembered_layout()
+    {
+        var snapshot = CubeSnapshot.From(RememberedCube(), DateTimeOffset.UnixEpoch);
+        var transport = new ScriptedTransport("H:JEQTEST001,1d2a3c,0113", "M:", "L:");
+        var options = new CubeConnectionOptions
+        {
+            WatchdogInterval = TimeSpan.FromMilliseconds(10),
+            IdleTimeout = TimeSpan.FromMilliseconds(20),
+            KeepAliveInterval = TimeSpan.FromMilliseconds(60),
+        };
+        await using var gateway = new CubeGateway(
+            options,
+            (_, _) => transport,
+            (_, _) => Task.FromResult<CubeSnapshot?>(snapshot));
+
+        var cube = await gateway.ConnectAsync(new CubeEndpoint("fake", 62910));
+        await WaitUntilAsync(() => transport.SentLines.Contains("l:"));
+
+        cube.Rooms.Should().ContainSingle().Which.Name.Should().Be("Wohnen");
+        cube.Devices.Should().ContainSingle().Which.Name.Should().Be("Thermostat");
+        gateway.LayoutSource.Should().Be(CubeLayoutSource.RememberedLayout);
+    }
+
+    [Fact]
+    public async Task A_failing_cache_read_does_not_break_the_live_connect()
+    {
+        var transport = new ScriptedTransport("H:JEQTEST001,1d2a3c,0113", "M:", "L:");
+        await using var gateway = new CubeGateway(
+            transportFactory: (_, _) => transport,
+            rememberedSnapshotLoader: (_, _) => throw new IOException("cache unavailable"));
+
+        var cube = await gateway.ConnectAsync(new CubeEndpoint("fake", 62910));
+
+        gateway.State.Should().Be(CubeConnectionState.Connected);
+        gateway.LayoutSource.Should().Be(CubeLayoutSource.CacheUnavailable);
+        gateway.CanWriteStructure.Should().BeFalse();
+        cube.Rooms.Should().BeEmpty();
+        cube.Devices.Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task A_remembered_layout_for_another_serial_is_not_applied()
+    {
+        var snapshot = CubeSnapshot.From(RememberedCube(), DateTimeOffset.UnixEpoch) with
+        {
+            SerialNumber = "OTHERCUBE"
+        };
+        var transport = new ScriptedTransport("H:JEQTEST001,1d2a3c,0113", "M:", "L:");
+        await using var gateway = new CubeGateway(
+            transportFactory: (_, _) => transport,
+            rememberedSnapshotLoader: (_, _) => Task.FromResult<CubeSnapshot?>(snapshot));
+
+        var cube = await gateway.ConnectAsync(new CubeEndpoint("fake", 62910));
+
+        gateway.LayoutSource.Should().Be(CubeLayoutSource.NoLayout);
+        cube.Rooms.Should().BeEmpty();
+        cube.Devices.Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task A_cube_with_metadata_does_not_consult_the_remembered_layout()
+    {
+        var loads = 0;
+        var transport = new ScriptedTransport(
+            "H:JEQTEST001,1d2a3c,0113",
+            "M:00,01," + Convert.ToBase64String(Metadata()),
+            "L:");
+        await using var gateway = new CubeGateway(
+            transportFactory: (_, _) => transport,
+            rememberedSnapshotLoader: (_, _) =>
+            {
+                loads++;
+                return Task.FromResult<CubeSnapshot?>(null);
+            });
+
+        var cube = await gateway.ConnectAsync(new CubeEndpoint("fake", 62910));
+
+        loads.Should().Be(0);
+        cube.Rooms.Should().ContainSingle().Which.Name.Should().Be("Wohnen");
+    }
+
+    private static Cube RememberedCube()
+    {
+        var cube = new Cube(new SerialNumber("JEQTEST001"), 275, new RadioAddress(0x1D2A3C), true);
+        cube.AddRoom(new Room(1, "Wohnen", new RadioAddress(0x1D2A3C)));
+        cube.AddDevice(new Device(
+            new RadioAddress(0x0A0B0C), DeviceType.HeatingThermostat, 1,
+            new SerialNumber("JEQTEST001"), "Thermostat", 1));
+        cube.SetRoomTemperature(1, new Temperature(21.0));
+        return cube;
+    }
+
+    private static byte[] Metadata()
+    {
+        var bytes = new List<byte> { 86, 2, 1, 1 };
+        bytes.Add(6);
+        bytes.AddRange(Encoding.UTF8.GetBytes("Wohnen"));
+        bytes.AddRange([0x1D, 0x2A, 0x3C]);
+        bytes.Add(1); // deviceCount
+        bytes.Add(1); // HeatingThermostat
+        bytes.AddRange([0x0A, 0x0B, 0x0C]);
+        bytes.AddRange(Encoding.UTF8.GetBytes("JEQTEST001".PadRight(10)));
+        bytes.Add(10);
+        bytes.AddRange(Encoding.UTF8.GetBytes("Thermostat"));
+        bytes.Add(1); // Raum 1
+        bytes.Add(1); // DaylightSaving
+        return bytes.ToArray();
     }
 
     private sealed class RefreshTransport : ICubeTransport

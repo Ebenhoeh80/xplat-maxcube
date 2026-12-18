@@ -8,6 +8,21 @@ Das Format orientiert sich am [Keep a Changelog](https://keepachangelog.com/de/1
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-18
+
+### Behoben
+
+- **Eine wörtliche `M:`-Metadatenzeile ist kein Verbindungsfehler mehr.** `M:` wird jetzt als „keine Metadaten“ interpretiert; fehlerhafte Formen wie `M:,` bleiben abgewiesen und bereits empfangene Metadatenblöcke bleiben erhalten.
+- **Bei leeren Metadaten werden letzte bekannte Räume und Geräte wiederhergestellt.** `CubeGateway` übernimmt einen Cache-Snapshot nur für die in `H:` gemeldete Seriennummer, in ein leeres Aggregat; strukturelle Schreibbefehle bleiben gesperrt, weil `_sessionMetadata` nicht vorhanden ist.
+- **Cachefehler löschen nicht den gemerkten Snapshot.** Ein nicht lesbarer Cache lässt den Live-Connect bestehen und wird nicht als leerer Cube-Snapshot zurückgeschrieben.
+- **Cache-Restore wird vor der Mutation geprüft.** Serienabweichung, doppelte Raum- oder Gerätekennungen, Raumlimit und ein bereits gefülltes Ziel werden abgewiesen, bevor das Aggregat verändert wird.
+
+### Tests und Verifikation
+
+- Gateway-, Snapshot-, Cache-Ausfall- und Struktur-Schutz-Regressionen ergänzt.
+- Build 0 Warnungen / 0 Fehler; 633/633 Tests grün; `dotnet format --verify-no-changes` grün; `--selfcheck` meldet SQLite OK.
+- Rein lesende Hardware-Verifikation: Connect erfolgreich, 6 Räume und 9 Geräte aus der temporären Cache-Kopie wiederhergestellt; keine Cube-Konfiguration oder kein Schreibbefehl gesendet.
+
 ## [1.1.1] - 2026-12-06
 
 ### Hinzugefügt
@@ -658,7 +673,8 @@ Gleichzeitig werden die gefährlichsten Erstnutzer-Fallen geschlossen.
   Seriennummern und Raumwerte enthalten und ist vor der Weitergabe zu prüfen;
   ein Hinweis steht direkt im Viewer. Keine Cloud, kein HTTP, keine Telemetrie.
 
-[Unreleased]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.2...HEAD
+[1.1.2]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Ebenhoeh80/xplat-maxcube/releases/tag/v1.0.0

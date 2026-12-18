@@ -74,6 +74,24 @@ public class CubeApplicationServiceTests
     }
 
     [Fact]
+    public async Task Cache_unavailable_does_not_replace_the_remembered_snapshot()
+    {
+        var oldSnapshot = CubeSnapshot.From(BuildCube(), DateTimeOffset.UnixEpoch);
+        var gateway = new FakeGateway
+        {
+            CubeToReturn = BuildCube(),
+            LayoutSource = CubeLayoutSource.CacheUnavailable
+        };
+        var store = new FakeStore { Snapshot = oldSnapshot };
+        var service = new CubeApplicationService(gateway, store, new FakeClock());
+
+        await service.ConnectAsync(new CubeEndpoint("cube", 62910));
+
+        store.SaveCount.Should().Be(0);
+        store.Snapshot.Should().BeSameAs(oldSnapshot);
+    }
+
+    [Fact]
     public async Task Setting_temperature_updates_the_aggregate_and_the_cache()
     {
         var cube = BuildCube(out var room);
@@ -640,6 +658,7 @@ public class CubeApplicationServiceTests
         public DayProfile? LastProfile { get; private set; }
 
         public CubeConnectionState State { get; private set; } = CubeConnectionState.Disconnected;
+        public CubeLayoutSource LayoutSource { get; set; } = CubeLayoutSource.LiveMetadata;
 
         public event EventHandler<CubeConnectionState>? StateChanged;
 

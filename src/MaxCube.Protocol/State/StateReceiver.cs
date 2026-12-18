@@ -89,7 +89,15 @@ public sealed class StateReceiver
 
     private void ConsumeMetadata(string line, RawCubeState state)
     {
+        if (line == "M:")
+        {
+            // The manufacturer client ignores M: lines without three arguments
+            // (CubeConnection.java:172-180). Treat an empty line as absent metadata.
+            return;
+        }
+
         var arguments = Arguments(line);
+
         if (arguments.Length != 3)
         {
             throw new CubeCommunicationFailedException($"M: line has {arguments.Length} arguments instead of 3.");

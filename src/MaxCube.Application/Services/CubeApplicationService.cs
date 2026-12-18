@@ -413,7 +413,10 @@ public sealed partial class CubeApplicationService : IAsyncDisposable
                 await _store.SetSettingAsync("cube.serial", cube.SerialNumber.Value, active).ConfigureAwait(false);
                 await _store.SetSettingAsync("cube.endpoint", $"{endpoint.Host}:{endpoint.Port}", active)
                     .ConfigureAwait(false);
-                await PersistAsync(active).ConfigureAwait(false);
+                if (_gateway.LayoutSource != CubeLayoutSource.CacheUnavailable)
+                {
+                    await PersistAsync(active).ConfigureAwait(false);
+                }
                 await _store.AppendAuditAsync(
                         $"Connected to {endpoint.Host}:{endpoint.Port} ({cube.SerialNumber})",
                         _reconnecting ? AuditSource.Reconnect : AuditSource.Session,

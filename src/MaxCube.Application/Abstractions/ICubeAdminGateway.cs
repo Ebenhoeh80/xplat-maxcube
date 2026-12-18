@@ -45,6 +45,13 @@ public interface ICubeAdminGateway
     /// <summary>Wird nach jedem erfolgreich gesendeten Radiogramm ausgelöst.</summary>
     event EventHandler<AirtimeStatus>? AirtimeChanged;
 
+    /// <summary>
+    /// True, wenn diese Sitzung eine unveränderte M:-Metadatenbasis besitzt.
+    /// Bei leerem M: ist die echte Struktur nicht Source of Truth; Cache-Layout allein
+    /// darf nicht für Struktur-Radio-Telegramme oder Metadatenschreiben verwendet werden.
+    /// </summary>
+    bool CanWriteStructure => true;
+
     Task SetRoomConfigurationAsync(
         int roomId, RadioAddress master, RoomConfigurationValues values, CancellationToken cancellationToken = default);
 

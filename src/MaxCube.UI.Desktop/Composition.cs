@@ -26,7 +26,13 @@ internal static class Composition
         services.AddSingleton<IAppLog>(provider => provider.GetRequiredService<ILogStore>());
 
         // Ein Gateway-Objekt bedient Kern- und Admin-Schnittstelle: ein Socket, eine Queue, ein Worker.
-        services.AddSingleton<CubeGateway>();
+        // Der Loader liefert das letzte gültige Layout, wenn der Cube keine M:-Blöcke meldet.
+        services.AddSingleton<CubeGateway>(provider =>
+        {
+            var store = provider.GetRequiredService<ICubeStateStore>();
+            return new CubeGateway(
+                rememberedSnapshotLoader: (serial, token) => store.LoadAsync(serial, token));
+        });
         services.AddSingleton<ICubeGateway>(provider => provider.GetRequiredService<CubeGateway>());
         services.AddSingleton<ICubeAdminGateway>(provider => provider.GetRequiredService<CubeGateway>());
         services.AddSingleton<ICubeNetworkConfigurator, UdpNetworkConfigurator>();
