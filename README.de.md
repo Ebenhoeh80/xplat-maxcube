@@ -98,6 +98,7 @@ Unter Linux starten Sie stattdessen `bash start.sh`.
 - **Nur lokal.** Die App spricht ausschließlich mit Ihrem Cube im Heimnetz. Keine Cloud, kein Konto, keine Telemetrie und keine Update-Prüfung.
 - **Keine Überraschungen.** Beim Start sucht die App nicht im Netzwerk. Die Suche läuft nur, wenn Sie auf **Cube suchen** klicken. Links öffnen sich erst nach einem Klick.
 - **Bestätigte Schreibvorgänge.** Änderungen gehen erst an den Cube, wenn die App den aktuellen Stand gelesen hat und Sie bestätigt haben. Alte oder Offline-Werte können nicht gesendet werden.
+- **Statusdaten bleiben lokal.** Der Status-Reiter zeigt Raum, Typ, Funkadresse und Seriennummer aller bekannten Geräte. Ein Screenshot oder lokaler Diagnosebericht kann Gerätekennungen und persönliche Raumnamen offenlegen; prüfen Sie ihn vor dem Weitergeben.
 - **Protokolle bleiben auf Ihrem Computer.** Das Protokoll ist standardmäßig aus. Der ZIP-Export wird nur auf Klick erstellt; er ersetzt IP-Adressen, Seriennummern, Funkadressen sowie bekannte Raum- und Gerätenamen durch Platzhalter. Die Schwärzung arbeitet mit Mustern. Prüfen Sie deshalb das ZIP, bevor Sie es weitergeben.
 - **Keine Geheimnisse gespeichert.** Die App speichert keine Passwörter oder Tokens. Ihre Daten liegen unter `%LOCALAPPDATA%\MaxCube` (Windows) bzw. `~/.local/share/MaxCube` (Linux).
 

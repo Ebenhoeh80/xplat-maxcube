@@ -87,6 +87,7 @@ flowchart TB
 | Temperatures/time profiles | `rooms.*`, `week_profile` | heating control | may allow conclusions about presence |
 | Audit messages | `audit_log` | diagnostics | source tag (`user`/`session`/`reconnect`/`system`), retention 1..365 days; check before sharing |
 | IP address/endpoint | `settings.cube.endpoint` | reconnection | local in the data folder |
+| Status view | “Status” UI, all known devices | show room, type, address, serial, state, radio state, and battery | check before sharing; screenshots may expose device identifiers and room names |
 
 **FACT:** There is no transmission of this data to a manufacturer service; the diagnostic report is only displayed/optionally saved locally (`CubeApplicationService.Admin.cs:840-844`, `MainWindowViewModel.Cube.cs:168-181`).
 

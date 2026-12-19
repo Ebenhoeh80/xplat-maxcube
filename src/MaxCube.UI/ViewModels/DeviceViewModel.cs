@@ -10,14 +10,16 @@ namespace MaxCube.UI.ViewModels;
 public sealed partial class DeviceViewModel : ObservableObject, IDisposable
 {
     private readonly Localizer _loc;
+    private LocalizedValue? _roomName;
     private DeviceType _deviceType;
     private DeviceStateInfo _stateInfo;
     private RadioState _radioState;
     private bool _batteryLow;
 
-    public DeviceViewModel(Device device, Localizer? localizer = null)
+    public DeviceViewModel(Device device, Localizer? localizer = null, LocalizedValue? roomName = null)
     {
         _loc = localizer ?? new Localizer("de");
+        _roomName = roomName;
         _loc.PropertyChanged += OnLanguageChanged;
         Address = device.RadioAddress.Value.ToString("X6");
         SerialNumber = device.SerialNumber.Value;
@@ -35,6 +37,9 @@ public sealed partial class DeviceViewModel : ObservableObject, IDisposable
     public string Type => _loc.Get(EnumLabels.Key(_deviceType));
 
     public int RoomId { get; }
+
+    /// <summary>Anzeigename des Raums; leer nur ohne Cube-Kontext.</summary>
+    public string RoomName => _roomName?.Current ?? string.Empty;
 
     [ObservableProperty]
     private string name = string.Empty;
@@ -65,6 +70,8 @@ public sealed partial class DeviceViewModel : ObservableObject, IDisposable
     {
         if (args.PropertyName is "Item[]" or nameof(Localizer.Language) or null)
         {
+            _roomName = _roomName?.In(_loc);
+            OnPropertyChanged(nameof(RoomName));
             OnPropertyChanged(nameof(Type));
             OnPropertyChanged(nameof(State));
             OnPropertyChanged(nameof(RadioState));

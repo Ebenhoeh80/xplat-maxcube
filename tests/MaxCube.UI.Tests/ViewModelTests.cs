@@ -328,6 +328,92 @@ public class ViewModelTests
     }
 
     [Fact]
+    public async Task Rooms_overview_devices_follow_the_selected_room_independently_from_the_structure_tab()
+    {
+        using var viewModel = CreateViewModelWithGateway(out var cube, out _);
+        cube.AddRoom(new Room(2, "Küche", new RadioAddress(0x1D2A3D)));
+        cube.AddDevice(new Device(
+            new RadioAddress(0x0A0B0D), DeviceType.WallMountedThermostat, 3,
+            new SerialNumber("JEQTEST009"), "Wandthermostat Küche", 2));
+
+        await viewModel.ConnectCommand.ExecuteAsync(null);
+
+        viewModel.RoomDevices.Should().ContainSingle().Which.Address.Should().Be("0A0B0C");
+        viewModel.SelectedDevicesRoom = viewModel.Rooms.Single(room => room.Id == 2);
+        viewModel.Devices.Should().ContainSingle().Which.Address.Should().Be("0A0B0D");
+        viewModel.RoomDevices.Should().ContainSingle().Which.Address.Should().Be("0A0B0C");
+
+        viewModel.SelectedRoom = viewModel.Rooms.Single(room => room.Id == 2);
+        viewModel.RoomDevices.Should().ContainSingle().Which.Address.Should().Be("0A0B0D");
+        viewModel.Devices.Should().ContainSingle().Which.Address.Should().Be("0A0B0D");
+    }
+
+    [Fact]
+    public async Task Status_tab_shows_all_detected_devices_with_room_context_and_type()
+    {
+        using var viewModel = CreateViewModelWithGateway(out var cube, out _);
+        cube.AddRoom(new Room(2, "Küche", new RadioAddress(0x1D2A3D)));
+        cube.AddDevice(new Device(
+            new RadioAddress(0x0A0B0D), DeviceType.WallMountedThermostat, 3,
+            new SerialNumber("JEQTEST009"), "Wandthermostat Küche", 2));
+        cube.AddDevice(new Device(
+            new RadioAddress(0x0A0B0E), DeviceType.PushButton, 5,
+            new SerialNumber("JEQTEST010"), "Taster Flur", 0));
+
+        await viewModel.ConnectCommand.ExecuteAsync(null);
+
+        viewModel.StatusDevices.Should().HaveCount(3);
+        viewModel.StatusDevices.Should().Contain(device => device.RoomName == "Wohnen"
+            && device.Type == "Heizkörperthermostat" && device.Address == "0A0B0C");
+        viewModel.StatusDevices.Should().Contain(device => device.RoomName == "Küche"
+            && device.Type == "Wandthermostat" && device.Address == "0A0B0D");
+        viewModel.StatusDevices.Should().Contain(device => device.RoomName == "Haus (ohne Raum)"
+            && device.Type == "Taster" && device.Address == "0A0B0E");
+        viewModel.StatusDevicesSummary.Should().Contain("3");
+    }
+
+    [Fact]
+    public async Task Device_status_texts_follow_language_switch()
+    {
+        using var viewModel = CreateViewModelWithGateway(out var cube, out _);
+        cube.AddDevice(new Device(
+            new RadioAddress(0x0A0B0E), DeviceType.PushButton, 5,
+            new SerialNumber("JEQTEST010"), "Taster Flur", 0));
+
+        await viewModel.ConnectCommand.ExecuteAsync(null);
+
+        viewModel.SelectedLanguage = viewModel.Languages.Single(language => language.Code == "en");
+        viewModel.StatusDevices.Should().Contain(device => device.RoomName == "House (no room)"
+            && device.Type == "Push button");
+        viewModel.StatusDevicesSummary.Should().Contain("detected");
+
+        viewModel.SelectedLanguage = viewModel.Languages.Single(language => language.Code == "de");
+        viewModel.StatusDevices.Should().Contain(device => device.RoomName == "Haus (ohne Raum)"
+            && device.Type == "Taster");
+        viewModel.StatusDevicesSummary.Should().Contain("erkannt");
+    }
+
+    [Fact]
+    public async Task Disconnect_clears_room_and_status_device_views()
+    {
+        using var viewModel = CreateViewModelWithGateway(out var cube, out _);
+        cube.AddRoom(new Room(2, "Küche", new RadioAddress(0x1D2A3D)));
+        cube.AddDevice(new Device(
+            new RadioAddress(0x0A0B0D), DeviceType.WallMountedThermostat, 3,
+            new SerialNumber("JEQTEST009"), "Wandthermostat Küche", 2));
+
+        await viewModel.ConnectCommand.ExecuteAsync(null);
+        viewModel.RoomDevices.Should().NotBeEmpty();
+        viewModel.StatusDevices.Should().HaveCount(2);
+
+        await viewModel.DisconnectCommand.ExecuteAsync(null);
+
+        viewModel.RoomDevices.Should().BeEmpty();
+        viewModel.StatusDevices.Should().BeEmpty();
+        viewModel.StatusDevicesSummary.Should().Contain("0");
+    }
+
+    [Fact]
     public async Task Week_profile_send_is_blocked_until_the_selected_day_was_read()
     {
         // Gremium Runde 2: Der Button hängt am konkreten Wochentag, nicht nur am Raum.

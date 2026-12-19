@@ -759,9 +759,8 @@ public partial class MainWindowViewModel : ObservableObject, IDisposable
             SetStatus(L("StatusDisconnected"));
             _log.Write("INFO", L("OkDisconnect"));
             foreach (var room in Rooms) room.Dispose();
-            foreach (var device in Devices) device.Dispose();
             Rooms.Clear();
-            Devices.Clear();
+            ClearDeviceViews();
             SelectedRoom = null;
             SelectedWeekRoom = null;
             SelectedConfigRoom = null;
@@ -1642,6 +1641,9 @@ public partial class MainWindowViewModel : ObservableObject, IDisposable
 
         LoadWeekProfileFor(cube, week, keepEdited: previousWeekRoomId is not null && week?.Id == previousWeekRoomId);
         RefreshDevices(cube, devices);
+        // Räume-Übersicht und Status sind bewusst unabhängig von der Struktur-Auswahl.
+        RefreshRoomDevices(cube, selected);
+        RefreshStatusDevices(cube);
         RebuildRoomOptions(cube);
         LoadAdminStateFor(
             cube, config, keepEdited: previousConfigRoomId is not null && config?.Id == previousConfigRoomId);
@@ -1653,17 +1655,6 @@ public partial class MainWindowViewModel : ObservableObject, IDisposable
         UpdateWeekStatus();
         RefreshWriteHints();
         RefreshAdminCommands();
-    }
-
-    private void RefreshDevices(Cube cube, RoomViewModel? room)
-    {
-        foreach (var previous in Devices) previous.Dispose();
-        Devices.Clear();
-        // Gremium Runde 1: Die Geräteliste gehört zum gewählten Raum, nicht zum ganzen Cube.
-        foreach (var device in cube.Devices.Where(device => room is null || device.RoomId == room.Id))
-        {
-            Devices.Add(new DeviceViewModel(device, _loc));
-        }
     }
 
     private void LoadWeekProfileFor(Cube cube, RoomViewModel? room, bool keepEdited)
@@ -1718,12 +1709,19 @@ public partial class MainWindowViewModel : ObservableObject, IDisposable
 
     partial void OnSelectedRoomChanged(RoomViewModel? value)
     {
-        // Die Räume-Auswahl steuert nur den Sollwert und die Modus-Schaltflächen.
-        // Wochenprofil, Konfiguration und Geräteliste haben seit v0.8.0 eigene Auswahlen.
-        if (value is not null && !_suppressRequestedTemperatureSync && !_suppressRoomSelectionHandlers)
+        // Die Räume-Auswahl steuert Sollwert, Modus und die Geräte der Übersicht.
+        // Wochenprofil, Konfiguration und Struktur-Geräteliste haben eigene Auswahlen.
+        if (_suppressRoomSelectionHandlers || _service.Current is not { } cube)
+        {
+            return;
+        }
+
+        if (value is not null && !_suppressRequestedTemperatureSync)
         {
             RequestedTemperature = value.SetPoint;
         }
+
+        RefreshRoomDevices(cube, value);
     }
 
     partial void OnSelectedWeekRoomChanged(RoomViewModel? value)
@@ -1784,6 +1782,8 @@ public partial class MainWindowViewModel : ObservableObject, IDisposable
         foreach (var day in WeekDays) day.Dispose();
         foreach (var room in Rooms) room.Dispose();
         foreach (var device in Devices) device.Dispose();
+        foreach (var device in RoomDevices) device.Dispose();
+        foreach (var device in StatusDevices) device.Dispose();
         foreach (var discovered in DiscoveredCubes) discovered.Dispose();
         _service.AirtimeChanged -= OnAirtimeChanged;
         _service.StateChanged -= OnStateChanged;

@@ -402,6 +402,10 @@ internal static class Strings
         ["DeviceWallMountedThermostat"] = T("Wandthermostat", "Wall thermostat", "Thermostat mural", "Termostato a parete", "Wandthermostaat", "Termostat ścienny", "Termostato de pared"),
         ["DeviceShutterContact"] = T("Fensterkontakt", "Shutter contact", "Contact de fenêtre", "Contatto finestra", "Raamcontact", "Czujnik okna", "Contacto de ventana"),
         ["DevicePushButton"] = T("Taster", "Push button", "Bouton poussoir", "Pulsante", "Drukknop", "Przycisk", "Pulsador"),
+        ["RoomDevicesTitle"] = T("Geräte in diesem Raum", "Devices in this room", "Appareils dans cette pièce", "Dispositivi in questa stanza", "Apparaten in deze ruimte", "Urządzenia w tym pomieszczeniu", "Dispositivos en esta habitación"),
+        ["DetectedDevicesTitle"] = T("Erkannte Geräte", "Detected devices", "Appareils détectés", "Dispositivi rilevati", "Gedetecteerde apparaten", "Wykryte urządzenia", "Dispositivos detectados"),
+        ["DeviceStatusCount"] = T("{0} Gerät(e) erkannt", "{0} device(s) detected", "{0} appareil(s) détecté(s)", "{0} dispositivi rilevati", "{0} apparaat/apparaten gedetecteerd", "Wykryto urządzeń: {0}", "{0} dispositivo(s) detectado(s)"),
+        ["RoomWithId"] = T("Raum {0}", "Room {0}", "Pièce {0}", "Stanza {0}", "Ruimte {0}", "Pomieszczenie {0}", "Habitación {0}"),
 
         ["StateValid"] = T("OK", "OK", "OK", "OK", "OK", "OK", "OK"),
         ["MoveModeHint"] = T("Der Modus des verschobenen Thermostats kann sich ändern; Raumprogramm und Modus bitte prüfen.", "The mode of the moved thermostat may change; please check the room schedule and mode.", "Le mode du thermostat déplacé peut changer ; veuillez vérifier le programme et le mode de la pièce.", "La modalità del termostato spostato può cambiare; verificare il programma e la modalità della stanza.", "De modus van de verplaatste thermostaat kan veranderen; controleer het ruimteprogramma en de modus.", "Tryb przeniesionego termostatu może się zmienić; sprawdź program i tryb pomieszczenia.", "El modo del termostato movido puede cambiar; revise el programa y el modo de la habitación."),

@@ -98,6 +98,7 @@ On Linux, run `bash start.sh` instead.
 - **Local only.** The app talks to your Cube on your home network. No cloud, no account, no telemetry and no update check.
 - **No surprises.** The app does not search the network at startup. The search runs only when you click **Find Cube**. Links open only after you click them.
 - **Confirmed writes.** The app sends changes to the Cube only after a fresh reading and your confirmation. Old or offline values cannot be sent.
+- **Status stays local.** The Status tab shows the room, type, radio address and serial number of every known device. A screenshot or local diagnostic export can expose device identifiers and personal room names; review it before sharing.
 - **Logs stay on your computer.** The log is off by default. The ZIP export is written only when you click export, and it replaces IP addresses, serial numbers, radio addresses and known room and device names with placeholders. The redaction works on patterns, so check the ZIP before you share it.
 - **No secrets stored.** The app stores no passwords or tokens. Its data lives in `%LOCALAPPDATA%\MaxCube` on Windows and in `~/.local/share/MaxCube` on Linux.
 

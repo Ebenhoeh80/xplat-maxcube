@@ -7,7 +7,20 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.1.4] - 2026-12-19
+
+### Added
+
+- **Device status in the Status tab.** All devices known from cube metadata are listed with room, type, address, serial, state, radio state, and battery hint, independently of the device-structure selection.
+
+### Fixed
+
+- **The Rooms tab now shows devices of the selected room.** Its device list uses a room-bound collection instead of the device-structure selection, so a thermostat or wall thermostat no longer appears under the wrong room.
+
+### Tests and verification
+
+- 638/638 solution tests passed; 165/165 UI tests passed.
+- Build 0 warnings / 0 errors, `dotnet format --verify-no-changes` passed, `--selfcheck` OK.
 
 ## [1.1.3] - 2026-12-18
 
@@ -654,7 +667,8 @@ Gleichzeitig werden die gefährlichsten Erstnutzer-Fallen geschlossen.
   Seriennummern und Raumwerte enthalten und ist vor der Weitergabe zu prüfen;
   ein Hinweis steht direkt im Viewer. Keine Cloud, kein HTTP, keine Telemetrie.
 
-[Unreleased]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.3...HEAD
+[Unreleased]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.4...HEAD
+[1.1.4]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.3...v1.1.4
 [1.1.3]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.0...v1.1.1
