@@ -2,7 +2,7 @@
 
 # Development – MAX! Cube Local App
 
-> As of 18.12.2026. Version 1.1.3. This file describes the **as-built state of the repository**, not a desired architecture. Statements with `INFERENCE`/`UNKNOWN` are explicitly marked; evidence as `file:line`.
+> As of 19.12.2026. Version 1.1.4. This file describes the **as-built state of the repository**, not a desired architecture. Statements with `INFERENCE`/`UNKNOWN` are explicitly marked; evidence as `file:line`.
 
 ## 1. Quick start for developers
 
@@ -59,7 +59,7 @@ flowchart LR
 | `MaxCube.UI` | Avalonia MVVM, localization, day bar | Avalonia 11.3.23, CommunityToolkit.Mvvm 8.4.2 |
 | `MaxCube.UI.Desktop` | process, DI, tray, instance protection, self-test | Avalonia.Desktop/Themes 11.3.23, DI 10.0.0 |
 
-Central build properties: version `1.1.3`, `LangVersion latest`, `Nullable enable`, `ImplicitUsings enable`, `InvariantGlobalization true`, `Deterministic true` (`Directory.Build.props:3-13`). C# sources use LF line endings (`.gitattributes`, `.editorconfig`) so `dotnet format --verify-no-changes` matches on Windows and Debian.
+Central build properties: version `1.1.4`, `LangVersion latest`, `Nullable enable`, `ImplicitUsings enable`, `InvariantGlobalization true`, `Deterministic true` (`Directory.Build.props:3-13`). C# sources use LF line endings (`.gitattributes`, `.editorconfig`) so `dotnet format --verify-no-changes` matches on Windows and Debian.
 
 ## 2. Coding conventions
 
@@ -111,7 +111,7 @@ sequenceDiagram
 
 ### 2.5 UI structure
 
-`MainWindowViewModel` is a `partial class` **without Avalonia types**; all actions go through `CubeApplicationService` (`MainWindowViewModel.cs:29-33`). Partials: `.cs`, `.Admin.cs`, `.Structure.cs`, `.Cube.cs`, `.Settings.cs`.
+`MainWindowViewModel` is a `partial class` **without Avalonia types**; all actions go through `CubeApplicationService` (`MainWindowViewModel.cs:29-33`). Partials: `.cs`, `.Admin.cs`, `.Structure.cs`, `.Cube.cs`, `.Devices.cs`, `.Settings.cs`.
 
 **Nine tabs** in this order: `Rooms`, `Week`, `House`, `Configuration`, `Devices`, `Cube`, `Status`, `Help`, `Settings` (`MainWindowViewModel.Admin.cs:23-35`, XAML `MainWindow.axaml:49,112,168,193,305,370,441,451,464`). `SelectedIndex` is two-way bound (`MainWindow.axaml:46`).
 
@@ -176,7 +176,7 @@ New tabs follow the pattern `MainWindowViewModel.<area>.cs` + `Strings` keys + c
 
 Version comes **only** from `Directory.Build.props:3-5`; `AppVersionProvider` reads the assembly attribute (`AppVersionProvider.cs:13-24`). Window title and status show the version; the cache additionally stores `app.version` and `schema.version` (`SqliteStateStore.cs:31-37,108-115`).
 
-For changes: increase the version automatically. Currently `1.1.3`; `schema.version` is `2` and increases with every schema change.
+For changes: increase the version automatically. Currently `1.1.4`; `schema.version` is `2` and increases with every schema change.
 
 The battery flag came with schema 2 in version 0.9.0.
 

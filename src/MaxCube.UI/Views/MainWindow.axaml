@@ -122,8 +122,8 @@
                   </StackPanel>
                 </WrapPanel>
 
-                <TextBlock Text="{Binding Labels[TabDevices]}" FontSize="16" FontWeight="Bold" Margin="0,8,0,0" />
-                <ItemsControl ItemsSource="{Binding Devices}">
+                <TextBlock Text="{Binding Labels[RoomDevicesTitle]}" FontSize="16" FontWeight="Bold" Margin="0,8,0,0" />
+                <ItemsControl ItemsSource="{Binding RoomDevices}">
                   <ItemsControl.ItemTemplate>
                     <DataTemplate>
                       <Border Padding="8" Margin="0,0,0,4" BorderThickness="1" CornerRadius="4">
@@ -567,11 +567,33 @@
 
         <!-- 6 Status -->
         <TabItem Header="{Binding Labels[TabStatus]}">
-          <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Margin="8">
+          <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto" Margin="8">
             <TextBlock Grid.Row="0" Text="{Binding AppVersionText}"
                        Foreground="{DynamicResource MutedTextBrush}" Margin="0,0,0,4" />
             <TextBlock Grid.Row="1" Text="{Binding AirtimeText}" Foreground="{DynamicResource MutedTextBrush}" Margin="0,0,0,8" />
             <StackPanel Grid.Row="2" Spacing="4" Margin="0,0,0,6">
+              <TextBlock Text="{Binding Labels[DetectedDevicesTitle]}" FontWeight="SemiBold" />
+              <TextBlock Text="{Binding StatusDevicesSummary}" Foreground="{DynamicResource MutedTextBrush}" />
+              <ListBox ItemsSource="{Binding StatusDevices}" MaxHeight="170">
+                <ListBox.ItemTemplate>
+                  <DataTemplate>
+                    <Border Padding="8" Margin="0,0,0,4" BorderThickness="1" CornerRadius="4">
+                      <WrapPanel ItemSpacing="12" LineSpacing="2">
+                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding RoomName}" />
+                        <TextBlock Text="{Binding Type}" />
+                        <TextBlock Text="{Binding Address}" />
+                        <TextBlock Text="{Binding SerialNumber}" />
+                        <TextBlock Text="{Binding State}" />
+                        <TextBlock Text="{Binding RadioState}" />
+                        <TextBlock Text="{Binding BatteryText}" Foreground="{DynamicResource WarningTextBrush}" />
+                      </WrapPanel>
+                    </Border>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </StackPanel>
+            <StackPanel Grid.Row="3" Spacing="4" Margin="0,0,0,6">
               <TextBlock Text="{Binding Labels[LogTitle]}" FontWeight="SemiBold" />
               <TextBlock Text="{Binding LogCountText}" Foreground="{DynamicResource MutedTextBrush}" />
               <TextBlock Text="{Binding Labels[LogPrivacy]}" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" />
@@ -581,9 +603,9 @@
                 <Button Content="{Binding Labels[LogOpenFolder]}" Command="{Binding OpenLogFolderCommand}" />
               </StackPanel>
             </StackPanel>
-            <TextBox Grid.Row="3" Text="{Binding LogText, Mode=OneWay}" IsReadOnly="True"
+            <TextBox Grid.Row="4" Text="{Binding LogText, Mode=OneWay}" IsReadOnly="True"
                      AcceptsReturn="True" TextWrapping="NoWrap" FontFamily="Consolas,Monospace" />
-            <ListBox Grid.Row="4" ItemsSource="{Binding Audit}" MaxHeight="140" Margin="0,8,0,0" />
+            <ListBox Grid.Row="5" ItemsSource="{Binding Audit}" MaxHeight="140" Margin="0,8,0,0" />
           </Grid>
         </TabItem>
 

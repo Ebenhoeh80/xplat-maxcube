@@ -85,6 +85,7 @@ flowchart TB
 | Temperaturen/Zeitprofile | `rooms.*`, `week_profile` | Heizsteuerung | Rückschluss auf Anwesenheit möglich |
 | Audit-Nachrichten | `audit_log` | Diagnose | Quell-Tag (`user`/`session`/`reconnect`/`system`), Aufbewahrung 1..365 Tage; bei Weitergabe prüfen |
 | IP-Adresse/Endpoint | `settings.cube.endpoint` | Wiederverbindung | lokal im Datenordner |
+| Statusansicht | UI „Status“, alle bekannten Geräte | Raum, Typ, Adresse, Seriennummer, Zustand, Funkzustand, Batterie anzeigen | Oberfläche nicht ohne Prüfung weitergeben; Screenshot kann Gerätekennungen und Raumnamen zeigen |
 
 **FAKT:** Es gibt keine Übermittlung dieser Daten an einen Herstellerdienst; der Diagnosebericht wird nur angezeigt/optional lokal gespeichert (`CubeApplicationService.Admin.cs:840-844`, `MainWindowViewModel.Cube.cs:168-181`).
 
