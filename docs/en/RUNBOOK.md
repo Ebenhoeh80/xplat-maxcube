@@ -141,6 +141,25 @@ Renaming, deleting, moving, ordering, grouping, and link partners change cube me
 
 **INFERENCE:** deletion lock for the only radiator thermostat in a room with other devices (`Admin.cs:510-531`); no guarantee without a hardware test.
 
+## 4A. Restoring empty M metadata (v1.1.3)
+
+Restoration is allowed only if all four conditions are met:
+
+1. The cube reports no readable live M device metadata.
+2. SQLite contains a snapshot for the same serial number.
+3. The cached aggregate contains 0–20 rooms and 0–255 devices with no duplicate IDs.
+4. The metadata blocks can reproduce the received structure values through the encoder/decoder round trip.
+
+Procedure:
+
+1. Connect and read the live state; diagnostics must show `LayoutSource=RememberedLayout`.
+2. Start restoration only after explicit UI confirmation.
+3. The round-trip/encoder check runs before the first `m:` byte. A partial block failure stops the worker and reports possible mixed metadata.
+4. Disconnect and reconnect, then read M/C/L again. Only a complete H/M/C/L probe counts as success.
+5. No automatic device deletion, factory reset, pairing reset or room/device deletion is in the restore path.
+
+Live evidence 18.12.2026: 6 rooms and 9 devices were restored from the serial-bound cache; three subsequent reads reported live metadata. Actual temperatures remained unknown where the cube supplied no L-frame 9-bit measurement.
+
 ## 5. Network configuration (UDP)
 
 1. Only with a connected cube and `ConfirmNetwork` checkbox checked (`MainWindowViewModel.Cube.cs:64-68,155-166`).

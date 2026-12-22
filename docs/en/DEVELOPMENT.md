@@ -131,7 +131,7 @@ Tray and window: icon from `AppIcon.cs` (Windows: embedded `app-icon.ico`, other
 | `MaxCube.Infrastructure.Tests` | SQLite, gateway, UDP, platform, language | `tests/MaxCube.Infrastructure.Tests/*Tests.cs` |
 | `MaxCube.UI.Tests` | view models, admin view model | `tests/MaxCube.UI.Tests/*Tests.cs` |
 
-**OBSERVATION (27.11.2026):** 558/558 tests green on Windows 10 and Debian 13 (WSL2). **FACT (test run 27.11.2026):** Domain 64, Application 90, Protocol 200, Infrastructure 71, UI 133; the only `[MemberData]` source yields 21 rows (`CubeCommandsTests.cs:12-33`). The older statuses 442/442, 514/515 and 519/519 are historical and documented in `CHANGELOG.md`. Evidence: `tests/*/*.cs`, `CHANGELOG.md`. Hardware-free: the end-to-end test uses `LoopbackFakeCube`/`FakeGateway`/`FakeStore`, **no** golden capture (`LoopbackFakeCube.cs:10-12`). Wake-up deliberately has no automatic hardware write test; the action is only reachable after confirmation.
+**FACT (18.12.2026):** 634/634 solution tests green; 67 Domain, 114 Application, 208 Protocol, 84 Infrastructure and 161 UI tests. Historical: 558/558 tests green on 27.11.2026 under Windows 10 and Debian 13 (WSL2). **FACT (test run 27.11.2026):** Domain 64, Application 90, Protocol 200, Infrastructure 71, UI 133; the only `[MemberData]` source yields 21 rows (`CubeCommandsTests.cs:12-33`). The older statuses 442/442, 514/515 and 519/519 are historical and documented in `CHANGELOG.md`. Evidence: `tests/*/*.cs`, `CHANGELOG.md`. Hardware-free: the end-to-end test uses `LoopbackFakeCube`/`FakeGateway`/`FakeStore`, **no** golden capture (`LoopbackFakeCube.cs:10-12`). Wake-up deliberately has no automatic hardware write test; the action is only reachable after confirmation.
 
 ### 3.1 Test rules
 
