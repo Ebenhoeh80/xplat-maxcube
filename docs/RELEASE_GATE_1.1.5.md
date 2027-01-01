@@ -54,6 +54,14 @@ Die 1.1.5 enthält einen UI-/Validierungsfix für Wochenprogramm-Grenzen und ein
 - Keine bekannte P0-Funktionalität wird entfernt.
 - **Gesamtfreigabe:** APPROVE für Release 1.1.5 nach erfolgreichem CI-/Publish-/SHA-/Attestation-/Post-Readback-Gate.
 
+## Öffentlicher Post-Readback
+
+- **Tag/Release:** `v1.1.5`, veröffentlicht 2027-01-01, kein Draft/Prerelease.
+- **Assets:** Linux- und Windows-ZIP sowie `SHA256SUMS.txt` vorhanden.
+- **SHA-256:** Linux `55dbb518…e661`, Windows `882c692e…a0065d7`; beide lokal gegen die heruntergeladenen Dateien verifiziert.
+- **Live-Post-Readback:** TCP erreichbar, `H:/M:/C:/L:/l:` liefern weiterhin nutzbare Daten; letzter Readback `Duty=0c`, freie Slots `32`.
+- **Status:** Die 1.1.5 ist öffentlich veröffentlicht und die Release-Artefakte sind identitäts- und digest-belegt.
+
 ## Verbleibende Punkte
 
 - Live-Ack des 7+6-/8–13-Schaltpunkt-Profiles.
