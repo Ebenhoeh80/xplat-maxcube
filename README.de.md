@@ -134,6 +134,7 @@ Das Windows-Verhalten ändert sich mit Updates. Prüfen Sie deshalb den aktuelle
 | [Releases](https://github.com/Ebenhoeh80/xplat-maxcube/releases) | Downloads und Prüfsummen |
 | [Fehlerbehebung](docs/TROUBLESHOOTING.md) | Häufige Probleme und ihre Bedeutung |
 | [Hardwareprüfung](docs/HARDWARE-VERIFY.md) | Welche Funktionen am echten Cube geprüft wurden |
+| [Release-Gate 1.1.5](docs/RELEASE_GATE_1.1.5.md) | Vier-Perspektiven-Freigabe und Live-Evidenz |
 | [Sicherheit](docs/SECURITY.md) | Details zu Sicherheit und Datenschutz |
 | [Architektur](docs/ARCHITECTURE.md) | Aufbau der App (für Entwickler) |
 | [Entwicklung](docs/DEVELOPMENT.md) | Bauen, Tests und Konventionen |

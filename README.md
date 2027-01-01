@@ -135,6 +135,7 @@ Windows behaviour changes with updates, so check the current state against the s
 | [Releases](https://github.com/Ebenhoeh80/xplat-maxcube/releases) | Downloads and checksums |
 | [Troubleshooting](docs/en/TROUBLESHOOTING.md) | Common problems and what they mean |
 | [Hardware verification](docs/en/HARDWARE-VERIFY.md) | Which functions were tested on a real Cube |
+| [Release Gate 1.1.5](docs/en/RELEASE_GATE_1.1.5.md) | Four-perspective release readiness and live evidence |
 | [Security](docs/en/SECURITY.md) | Security and privacy details |
 | [Architecture](docs/en/ARCHITECTURE.md) | How the app is built (for developers) |
 | [Lessons Learned](docs/en/LESSONS_LEARNED.md) | Engineering lessons and open decisions |

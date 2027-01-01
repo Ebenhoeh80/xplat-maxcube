@@ -7,7 +7,7 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.1.5] - 2027-01-01
 
 ### Fixed
 
@@ -19,7 +19,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Tests and verification
 
+- 640/640 solution tests passed: 67 Domain, 114 Application, 208 Protocol, 84 Infrastructure and 167 UI tests.
 - Added positive and negative resize regressions for duplicate boundaries and 23:55/00:00 wrap protection.
+- Live readback 2027-01-01 confirmed 6 rooms/9 devices and a reversible setpoint change/restoration.
+
+### Release gate
+
+- Four-perspective candidate gate: [RELEASE_GATE_1.1.5.md](docs/RELEASE_GATE_1.1.5.md).
+- Public release remains subject to final CI, publish, checksum/attestation and post-readback.
 
 ## [1.1.4] - 2026-12-19
 
@@ -681,7 +688,8 @@ Gleichzeitig werden die gefährlichsten Erstnutzer-Fallen geschlossen.
   Seriennummern und Raumwerte enthalten und ist vor der Weitergabe zu prüfen;
   ein Hinweis steht direkt im Viewer. Keine Cloud, kein HTTP, keine Telemetrie.
 
-[Unreleased]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.4...HEAD
+[Unreleased]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.5...HEAD
+[1.1.5]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.4...v1.1.5
 [1.1.4]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.3...v1.1.4
 [1.1.3]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/Ebenhoeh80/xplat-maxcube/compare/v1.1.1...v1.1.2

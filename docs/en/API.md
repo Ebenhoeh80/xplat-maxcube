@@ -2,7 +2,7 @@
 
 # API – MAX! Cube Local App
 
-> As of 2027-01-01. App version 1.1.4; this app has **no HTTP API**. Public C# interfaces are implementation contracts, not a REST/MCP service. The "API" consists of (1) local C# interfaces for the desktop application and (2) the cube wire protocol over TCP/UDP. Evidence as `file:line`; markers as in [INDEX.md](INDEX.md).
+> As of 2027-01-01. App version 1.1.5; this app has **no HTTP API**. Public C# interfaces are implementation contracts, not a REST/MCP service. The "API" consists of (1) local C# interfaces for the desktop application and (2) the cube wire protocol over TCP/UDP. Evidence as `file:line`; markers as in [INDEX.md](INDEX.md).
 
 ## 0. Important finding: no REST endpoints
 
