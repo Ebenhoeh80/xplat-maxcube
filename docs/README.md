@@ -14,6 +14,7 @@ This index is the entry point for operator, architecture and engineering documen
 | [API](API.md) | Internal interfaces and protocol boundaries |
 | [Development](DEVELOPMENT.md) | Build, tests and contribution conventions |
 | [Lessons Learned](LESSONS_LEARNED.md) | Proven mitigations, evidence levels and open decisions |
+| [Release Gate 1.1.5](RELEASE_GATE_1.1.5.md) | Four-perspective release recommendation and live evidence |
 
 German versions are linked beside the English documents where available. The original analysis index is [INDEX.md](INDEX.md).
 

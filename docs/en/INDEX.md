@@ -41,7 +41,7 @@ Eleven target files of the assignment – one root file and nine files in `docs/
 |---|---|---|
 | Quick start | [README.md](../../README.md) | start Windows/Linux, self-test, limits, verification status |
 | Architecture | [ARCHITECTURE.md](ARCHITECTURE.md) | senior architect view: context, layers, ADRs, risks, improvements |
-| Development | [DEVELOPMENT.md](DEVELOPMENT.md) | setup, conventions, 558/558 tests, extension recipes, versioning |
+| Development | [DEVELOPMENT.md](DEVELOPMENT.md) | setup, conventions, 640/640 tests, extension recipes, versioning |
 | API | [API.md](API.md) | local C# interfaces + cube wire protocol; **no HTTP API** |
 | Database | [DATABASE.md](DATABASE.md) | SQLite schema, migration, settings, audit |
 | Operations | [OPERATIONS.md](OPERATIONS.md) | network, paths, CI, packages, backup; no server/Kubernetes |
@@ -50,6 +50,7 @@ Eleven target files of the assignment – one root file and nine files in `docs/
 | Runbook | [RUNBOOK.md](RUNBOOK.md) | start/stop, backup/restore, configuration sending, hardware test |
 | Hardware evidence | [HARDWARE-VERIFY.md](HARDWARE-VERIFY.md) | original cube `<cube-ip>`: discovery correction, `0x11` comfort/eco, reset, capture |
 | Lessons Learned | [LESSONS_LEARNED.md](LESSONS_LEARNED.md) | Engineering lessons, evidence, mitigations and open decisions |
+| Release Gate | [RELEASE_GATE_1.1.5.md](RELEASE_GATE_1.1.5.md) | Four-perspective board and release recommendation 1.1.5 |
 
 This [INDEX.md](INDEX.md) remains the directory of **analysis sources**; the ten files above are the **operations/development documentation**. File names are written case-sensitively; `docs/ARCHITECTURE.md` and `docs/architecture-rea.md` are two different documents.
 

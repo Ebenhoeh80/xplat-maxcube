@@ -1,6 +1,6 @@
 # API – MAX! Cube Local App
 
-> Stand 2027-01-01. App-Version 1.1.4; **keine HTTP-API**. Die „API“ besteht aus (1) lokalen C#-Schnittstellen für die Desktopanwendung und (2) dem Cube-Wire-Protokoll über TCP/UDP. Belege als `Datei:Zeile`; Kennzeichnung wie in [INDEX.md](INDEX.md).
+> Stand 2027-01-01. App-Version 1.1.5; **keine HTTP-API**. Die „API“ besteht aus (1) lokalen C#-Schnittstellen für die Desktopanwendung und (2) dem Cube-Wire-Protokoll über TCP/UDP. Belege als `Datei:Zeile`; Kennzeichnung wie in [INDEX.md](INDEX.md).
 
 ## 0. Wichtige Feststellung: keine REST-Endpunkte
 

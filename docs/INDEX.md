@@ -47,7 +47,7 @@ Elf Zieldateien des Auftrags – eine Root-Datei und zehn Dateien in `docs/`. Si
 |---|---|---|
 | Schnelleinstieg | [README.md](../README.md) | Start Windows/Linux, Selbsttest, Grenzen, Verifikationsstand |
 | Architektur | [ARCHITECTURE.md](ARCHITECTURE.md) | Senior-Architekt-Sicht: Kontext, Schichten, ADRs, Risiken, Verbesserungen |
-| Entwicklung | [DEVELOPMENT.md](DEVELOPMENT.md) | Setup, Konventionen, 558/558 Tests, Erweiterungsrezepte, Versionierung |
+| Entwicklung | [DEVELOPMENT.md](DEVELOPMENT.md) | Setup, Konventionen, 640/640 Tests, Erweiterungsrezepte, Versionierung |
 | API | [API.md](API.md) | lokale C#-Interfaces + Cube-Wire-Protokoll; **keine HTTP-API** |
 | Datenbank | [DATABASE.md](DATABASE.md) | SQLite-Schema, Migration, Einstellungen, Audit |
 | Betrieb | [OPERATIONS.md](OPERATIONS.md) | Netz, Pfade, CI, Pakete, Backup; keine Server/Kubernetes |
@@ -56,6 +56,7 @@ Elf Zieldateien des Auftrags – eine Root-Datei und zehn Dateien in `docs/`. Si
 | Runbook | [RUNBOOK.md](RUNBOOK.md) | Start/Stopp, Backup/Restore, Konfigurationssendung, Hardwaretest |
 | Hardwarebeleg | [HARDWARE-VERIFY.md](HARDWARE-VERIFY.md) | Original-Cube `<cube-ip>`: Discovery-Korrektur, `0x11` Komfort/Eco, Rücksetzung, Mitschnitt |
 | Lessons Learned | [LESSONS_LEARNED.md](LESSONS_LEARNED.md) | Engineering-Erkenntnisse, Evidenz, Gegenmaßnahmen und offene Entscheidungen |
+| Release-Gate | [RELEASE_GATE_1.1.5.md](RELEASE_GATE_1.1.5.md) | Vier-Perspektiven-Gremium und Freigabeempfehlung 1.1.5 |
 
 Dieses [INDEX.md](INDEX.md) bleibt das Verzeichnis der **Analysequellen**; die zehn Dateien oben sind die **Betriebs-/Entwicklungsdokumentation**. Dateinamen werden case-sensitiv geschrieben; `docs/ARCHITECTURE.md` und `docs/architecture-rea.md` sind zwei verschiedene Dokumente.
 
