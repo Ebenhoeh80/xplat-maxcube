@@ -79,6 +79,9 @@ File: `src/MaxCube.Application/Abstractions/ICubeAdminGateway.cs`.
 | `SetLinkPartnerAsync(..., bool add, ...)` | `0x20` add / `0x21` remove (`INFERENCE`) | `:66-68` |
 | `DeleteDevicesAsync(IReadOnlyList<RadioAddress>, bool factoryReset, ...)` | `t:`, 1..255 addresses | `:70-71` |
 | `WriteMetadataAsync(Cube, ...)` | `m:` blocks; only after byte-exact round trip of the unchanged state | `:73-77`, `CubeGateway.Admin.cs:99-103` |
+| `CanRestoreRememberedMetadata` | True only for `RememberedLayout` and missing live `_sessionMetadata`; not a normal structure action | `ICubeAdminGateway.cs`, `CubeGateway.cs` |
+| `RestoreRememberedMetadataAsync(Cube, ...)` | One-time serial-bound restoration of the validated cache layout as numbered `m:` blocks; round-trip check before the first byte; partial failure becomes `CubeCommunicationFailedException` | `CubeGateway.Admin.cs`, `docs/en/ARCHITECTURE.md` |
+| `RestoreRememberedMetadataAsync(bool confirmed, ...)` | Application gate for confirmation, online check, admin audit and cache layout; no reset/deletion/pairing | `CubeApplicationService.Admin.cs` |
 | `Task<PushButtonConfiguration> ReadPushButtonAsync(RadioAddress, ...)` | `c:` + codec | `:79-80` |
 | `SetPushButtonAsync(RadioAddress, PushButtonConfiguration, ...)` | `w:`, exactly 66 bytes | `:82-83` |
 | `Task<TimeZoneConfiguration> ReadTimeZoneAsync(RadioAddress, ...)` | `c:` + codec | `:85-86` |

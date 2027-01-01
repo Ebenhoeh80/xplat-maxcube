@@ -173,6 +173,10 @@ flowchart LR
 3. Convert `week_profile` from JSON back to `DayProfile`/`WeekTemperatureProfile`; `NULL` becomes `null` (`:340-342`; `CubeSnapshot.cs`).
 4. `CubeSnapshot` with `DateTimeOffset.Parse(captured)` (`:366-373`).
 
+### 5.3 Cache restore for empty live M:
+
+Since 1.1.3, `CubeGateway.RestoreRememberedMetadataAsync` can return a serial-bound, validated cached aggregate only for `LayoutSource=RememberedLayout`. It is not a normal `SaveAsync` operation or a substitute for a real connect poll: `SaveAsync` remains the live/offline persistence path. Restoration validates the serial match, aggregate limits and `MetadataEncoder` round trip before sending `m:` blocks. A partial failure remains `CubeCommunicationFailedException`; a new live readback is required.
+
 ## 6. Stored settings keys
 
 | Key | set by | read by | Value/meaning |

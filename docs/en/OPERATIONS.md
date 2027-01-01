@@ -125,7 +125,7 @@ There is no installer and no backward database schema migration. Rollback means:
 | Diagnostic logs | `logs/maxcube-JJJJMMTT.log` | daily / before update |
 | Diagnostic reports | `reports/` | as needed |
 
-**Recommendation:** Copy the entire data folder (`maxcube.db`, `logs/`, `reports/`), not just individual files. Recovery: stop app → restore backup → start + `--selfcheck`. The cube remains the source of truth; a connect automatically heals rooms/devices again (`SqliteStateStore.cs:236-255`).
+**Recommendation:** Copy the entire data folder (`maxcube.db`, `logs/`, `reports/`), not just individual files. With empty live M metadata, 1.1.3 may restore a serial-bound cache layout only after explicit confirmation; perform at least two live readbacks before accepting the state. Recovery: stop app → restore backup → start + `--selfcheck`. The cube remains the source of truth; a connect automatically heals rooms/devices again (`SqliteStateStore.cs:236-255`).
 
 ## 7. Monitoring and alerting
 

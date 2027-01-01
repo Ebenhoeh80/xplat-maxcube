@@ -2,7 +2,7 @@
 
 # Architecture – MAX! Cube Local App
 
-> Role: Senior Solution Architect. As of: 04.12.2026. Version: 1.0.0.
+> Role: Senior Solution Architect. As of: 18.12.2026. Version: 1.1.3.
 > Markers: `FACT` = directly evidenced in the artifact, `OBSERVATION` = seen in a test run, `INFERENCE` = derived from code/docs, `UNKNOWN` = not evidenced. Evidence as `file:line`.
 
 ## 1. Executive Summary
@@ -219,6 +219,8 @@ sequenceDiagram
 
 The cache is completely overwritten on every connect (`SqliteStateStore.cs:236-255`). A loaded offline state is read-only; write commands require a connection (`CubeApplicationService.cs:305-334`). SQLite can therefore never overwrite the cube state.
 
+Since 1.1.3, a one-time restoration path exists for genuinely empty live `M:` metadata: with `LayoutSource=RememberedLayout`, the serial-bound snapshot can be restored as numbered `m:` blocks after explicit confirmation. It is not used for normal structure changes, device creation/deletion, pairing or reset. Before the first byte, the cache layout is round-trip validated; a partial block failure is reported and forces a reconnect/reload.
+
 ## 6. Dependencies
 
 ### 6.1 External packages
@@ -258,6 +260,7 @@ The cache is completely overwritten on every connect (`SqliteStateStore.cs:236-2
 | ADR-10 | Headless self-test in CI | Wiring, SQLite, paths, languages, and instance protection checkable without a desktop | `Program.cs:26-92`, `ci.yml:29-30` |
 | ADR-11 | Metadata only after byte-exact round trip | `m:` semantics are `INFERENCE`; protection against structure loss | `README.md` old:34,77 |
 | ADR-12 | Central app version + cache version | Display and diagnostics without distributed constants | `Directory.Build.props:3-5`, `SqliteStateStore.cs:108-115` |
+| ADR-14 | Serial-bound cache M restoration | When live `M:` is empty, a validated snapshot may be written back once as M metadata; no cache-created device deletion or pairing simulation | `CubeGateway.cs`, `CubeGateway.Admin.cs`, `CubeApplicationService.Admin.cs`, hardware verification 18.12.2026 |
 | ADR-13 | Session only on demand: the cube connection closes after `IdleDisconnectTimeout` (default 60 s) without a command or connect; commands on a closed session reconnect to the same endpoint; the watchdog (`l:`, keepalive) runs only while the session is open | The cube allows only one TCP session (`CubeGateway.cs` comment on `DisconnectAsync`), so a permanently open session can block other clients. Idle time counts commands and connects only; watchdog refreshes do not extend it, otherwise the session would never close. Timer and commands share the `OperationGate`, so a timer never cuts a running command. The 60 s value is a decision of the commissioner; no hardware test performed | `CubeGateway.cs` (`RunIdleDisconnectAsync`, `ConnectCoreAsync`), `CubeConnectionOptions.cs` (`IdleDisconnectTimeout`), `CubeApplicationService.cs` (`OnCubeRefreshed`) |
 
 ## 8. Risks and technical debt

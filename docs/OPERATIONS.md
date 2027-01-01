@@ -123,7 +123,7 @@ Es gibt keinen Installer und keine Datenbankschema-Rückwärtsmigration. Rollbac
 | Diagnoselogs | `logs/maxcube-JJJJMMTT.log` | täglich / vor Update |
 | Diagnoseberichte | `reports/` | bei Bedarf |
 
-**Empfehlung:** Datenordner als Ganzes kopieren (`maxcube.db`, `logs/`, `reports/`), nicht nur einzelne Dateien. Recovery: App stoppen → Sicherung zurückkopieren → Start + `--selfcheck`. Der Cube bleibt Source of Truth; ein Connect heilt Räume/Geräte automatisch wieder (`SqliteStateStore.cs:236-255`).
+**Empfehlung:** Datenordner als Ganzes kopieren (`maxcube.db`, `logs/`, `reports/`), nicht nur einzelne Dateien. Bei leerem Live-M: darf 1.1.3 ein serialgebundenes Cache-Layout nur mit expliziter Bestätigung als M-Metadaten wiederherstellen; danach mindestens zwei Live-Rücklesungen durchführen. Recovery: App stoppen → Sicherung zurückkopieren → Start + `--selfcheck`. Der Cube bleibt Source of Truth; ein Connect heilt Räume/Geräte automatisch wieder (`SqliteStateStore.cs:236-255`).
 
 ## 7. Monitoring und Alerting
 

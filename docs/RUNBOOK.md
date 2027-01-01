@@ -139,6 +139,25 @@ Umbenennen, Löschen, Verschieben, Reihenfolge, Gruppierung und Linkpartner ver�
 
 **INFERENZ:** Löschsperre für das einzige Heizkörperthermostat in einem Raum mit weiteren Geräten (`Admin.cs:510-531`); keine Garantie ohne Hardwaretest.
 
+## 4A. Wiederherstellung leerer M-Metadaten (v1.1.3)
+
+Eine Wiederherstellung ist nur zulässig, wenn alle vier Bedingungen erfüllt sind:
+
+1. Der Cube meldet live keine lesbaren M-Gerätedaten.
+2. Der SQLite-Cache enthält einen Zustand derselben Seriennummer.
+3. Das Cache-Aggregat enthält 0..20 Räume und 0..255 Geräte ohne doppelte IDs.
+4. Die verschickten Metadatenblöcke können die empfangenen Strukturwerte serialisierbar reproduzieren.
+
+Ablauf:
+
+1. App verbinden und Live-Zustand lesen; `LayoutSource=RememberedLayout` muss in der Diagnose sichtbar sein.
+2. Wiederherstellung nur mit ausdrücklicher UI-Bestätigung auslösen.
+3. Vor dem ersten `m:`-Byte läuft der Roundtrip-/Encoder-Test. Bei Teilfehler stoppt der Worker und meldet, dass gemischte Metadaten möglich sind.
+4. Nach dem Schreiben Verbindung trennen und neu lesen. Erst eine vollständige M-/C-/L-Probe gilt als Erfolg.
+5. Keine automatische Geräte-Löschung, kein Werksreset, kein Pairing-Reset und keine Raum-/Gerätelöschung im Restore-Pfad.
+
+Live-Nachweis 18.12.2026: 6 Räume und 9 Geräte wurden aus dem serialgebundenen Cache wiederhergestellt; drei Rücklesungen meldeten danach Live-Metadaten. Istwerte blieben dort unbekannt, wo der Cube kein L:-9-Bit-Wertfeld lieferte.
+
 ## 5. Netzwerkkonfiguration (UDP)
 
 1. Nur mit verbundenem Cube und angehaktem `ConfirmNetwork` (`MainWindowViewModel.Cube.cs:64-68,155-166`).

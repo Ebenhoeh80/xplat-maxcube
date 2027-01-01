@@ -1,6 +1,6 @@
 # Architektur – MAX! Cube Local App
 
-> Rolle: Senior Solution Architect. Stand: 04.12.2026. Version: 1.0.0.
+> Rolle: Senior Solution Architect. Stand: 18.12.2026. Version: 1.1.3.
 > Kennzeichnung: `FAKT` = direkt im Artefakt belegt, `BEOBACHTUNG` = im Testlauf gesehen, `INFERENZ` = aus Code/Doku abgeleitet, `UNBEKANNT` = nicht belegbar. Belege als `Datei:Zeile`.
 
 ## 1. Executive Summary
@@ -217,6 +217,8 @@ sequenceDiagram
 
 Der Cache wird bei jedem Connect vollständig überschrieben (`SqliteStateStore.cs:236-255`). Ein geladener Offline-Zustand ist schreibgeschützt; Schreibbefehle setzen eine Verbindung voraus (`CubeApplicationService.cs:305-334`). Damit kann SQLite nie den Cube-Status überschreiben.
 
+Seit 1.1.3 gibt es einen einmaligen Wiederherstellungspfad für echte leere `M:`-Metadaten: Bei `LayoutSource=RememberedLayout` darf der serialgebundene Snapshot nach der expliziten Bestätigung als `m:`-Blöcke zurückgeschrieben werden. Der Pfad ist nicht für normale Strukturänderungen, keine Geräteerzeugung/-löschung und kein Pairing/Reset. Vor dem ersten Byte wird das neue Layout aus dem Cache gerundgereist; bei einem Teilfehler gilt die Cube-Metadatenliste als möglicherweise gemischt und der Verbindungszustand wird neu geladen.
+
 ## 6. Abhängigkeiten
 
 ### 6.1 Externe Pakete
@@ -256,6 +258,7 @@ Der Cache wird bei jedem Connect vollständig überschrieben (`SqliteStateStore.
 | ADR-10 | Fensterloser Selbsttest in CI | Verdrahtung, SQLite, Pfade, Sprachen und Instanzschutz ohne Desktop prüfbar | `Program.cs:26-92`, `ci.yml:29-30` |
 | ADR-11 | Metadaten nur nach byte-genauer Rundreise | `m:`-Semantik ist `INFERENZ`; Schutz vor Strukturverlust | `README.md` alt:34,77 |
 | ADR-12 | App-Version zentral + Cache-Version | Anzeige und Diagnose ohne verteilte Konstanten | `Directory.Build.props:3-5`, `SqliteStateStore.cs:108-115` |
+| ADR-14 | Serialgebundene Cache-M-Wiederherstellung | Bei leerem live `M:` darf ein validierter Cache-Snapshot als M-Metadaten einmalig zurückgeschrieben werden; keine Cache-neue Gerätelöschung oder Pairing-Simulation | `CubeGateway.cs`, `CubeGateway.Admin.cs`, `CubeApplicationService.Admin.cs`, Liveverifikation 18.12.2026 |
 | ADR-13 | Sitzung nur bei Bedarf: die Cube-Verbindung schließt nach `IdleDisconnectTimeout` (Standard 60 s) ohne Befehl oder Verbindungsaufbau; Befehle auf geschlossener Sitzung verbinden auf demselben Endpoint neu; der Watchdog (`l:`, Keepalive) läuft nur bei offener Sitzung | Der Cube erlaubt nur eine TCP-Session (Kommentar an `CubeGateway.cs` zu `DisconnectAsync`), eine dauerhaft offene Sitzung kann daher andere Clients blockieren. Die Leerlaufzeit zählt nur Befehle und Verbindungsaufbau; Watchdog-Abfragen verlängern sie nicht, sonst würde die Sitzung nie schließen. Timer und Befehle teilen sich das `OperationGate`, sodass der Timer keinen laufenden Befehl trennt. Der Wert 60 s ist eine Festlegung des Auftraggebers; kein Hardware-Test durchgeführt | `CubeGateway.cs` (`RunIdleDisconnectAsync`, `ConnectCoreAsync`), `CubeConnectionOptions.cs` (`IdleDisconnectTimeout`), `CubeApplicationService.cs` (`OnCubeRefreshed`) |
 
 ## 8. Risiken und technische Schulden
