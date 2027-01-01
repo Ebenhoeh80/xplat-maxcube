@@ -35,12 +35,13 @@ Die Namen beider Fassungen sind identisch, also bildet `docs/X.md` mit `docs/en/
 | 7 | [roadmap.md](roadmap.md) | 5 Phasen, 20 Arbeitspakete, Risiken, Akzeptanzkriterien | 307 | ✅ geprüft |
 | 8 | [ha-maxcube-erkenntnisse.md](ha-maxcube-erkenntnisse.md) | Live-bewährter Code-Abgleich: 13 Slots/Tag, Modus-Kodierung, FrameTypes, 26 Übernahmeregeln | 493 | ✅ geprüft |
 | 9 | [protokoll-referenzen.md](protokoll-referenzen.md) | 16 Internetquellen: Bouni-Spec, Python-Referenz, C#/NuGet-Lage, Lizenzen, Strategie | 495 | ✅ geprüft |
+| 10 | [LESSONS_LEARNED.md](LESSONS_LEARNED.md) | Engineering-Erkenntnisse, Evidenz, Gegenmaßnahmen und offene Entscheidungen | 230 | ✅ geprüft |
 
 **Gesamt:** 12 Phasendokumente + 1 Quervergleich + dieses Wiki.
 
-### Entwickler-, Betriebs- und Wiki-Dokumentation (neu, Stand 25.11.2026)
+### Entwickler-, Betriebs- und Wiki-Dokumentation (neu, Stand 2027-01-01)
 
-Zehn Zieldateien des Auftrags – eine Root-Datei und neun Dateien in `docs/`. Sie beschreiben den **Ist-Zustand der C#-App**, nicht die Java-REA.
+Elf Zieldateien des Auftrags – eine Root-Datei und zehn Dateien in `docs/`. Sie beschreiben den **Ist-Zustand der C#-App**, nicht die Java-REA.
 
 | Ziel | Dokument | Inhalt |
 |---|---|---|
@@ -54,6 +55,7 @@ Zehn Zieldateien des Auftrags – eine Root-Datei und neun Dateien in `docs/`. S
 | Fehlerbehebung | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | Selbsttest-Exitcodes, MAX-Codes, Logs, Schreibsymptome |
 | Runbook | [RUNBOOK.md](RUNBOOK.md) | Start/Stopp, Backup/Restore, Konfigurationssendung, Hardwaretest |
 | Hardwarebeleg | [HARDWARE-VERIFY.md](HARDWARE-VERIFY.md) | Original-Cube `<cube-ip>`: Discovery-Korrektur, `0x11` Komfort/Eco, Rücksetzung, Mitschnitt |
+| Lessons Learned | [LESSONS_LEARNED.md](LESSONS_LEARNED.md) | Engineering-Erkenntnisse, Evidenz, Gegenmaßnahmen und offene Entscheidungen |
 
 Dieses [INDEX.md](INDEX.md) bleibt das Verzeichnis der **Analysequellen**; die zehn Dateien oben sind die **Betriebs-/Entwicklungsdokumentation**. Dateinamen werden case-sensitiv geschrieben; `docs/ARCHITECTURE.md` und `docs/architecture-rea.md` sind zwei verschiedene Dokumente.
 

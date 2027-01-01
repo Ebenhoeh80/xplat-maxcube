@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Weekly-program boundaries are validated as 5-minute resize operations.** Quick ±5 actions and drag moves now reject duplicate boundaries, preserve the fixed 00:00 end point, and remain constrained to the 13-point day limit.
 
+### Documentation
+
+- Added a professional API/Lessons-Learned documentation pass for C# application interfaces, Cube protocol boundaries, evidence levels and engineering failure mitigation.
+
 ### Tests and verification
 
 - Added positive and negative resize regressions for duplicate boundaries and 23:55/00:00 wrap protection.

@@ -137,6 +137,7 @@ Das Windows-Verhalten ändert sich mit Updates. Prüfen Sie deshalb den aktuelle
 | [Sicherheit](docs/SECURITY.md) | Details zu Sicherheit und Datenschutz |
 | [Architektur](docs/ARCHITECTURE.md) | Aufbau der App (für Entwickler) |
 | [Entwicklung](docs/DEVELOPMENT.md) | Bauen, Tests und Konventionen |
+| [Lessons Learned](docs/LESSONS_LEARNED.md) | Engineering-Erkenntnisse und offene Entscheidungen |
 | [Mitmachen](CONTRIBUTING.md) | So können Sie beitragen |
 
 ## Richtlinie zur Code-Signatur

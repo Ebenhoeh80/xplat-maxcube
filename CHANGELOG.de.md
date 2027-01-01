@@ -12,6 +12,10 @@ Das Format orientiert sich am [Keep a Changelog](https://keepachangelog.com/de/1
 
 - **Wochenprogramm-Grenzen werden als validierte 5-Minuten-Resize-Operationen behandelt.** Schnellaktionen ±5 und Drag-Moves lehnen doppelte Grenzen ab, behalten den festen 00:00-Tagesabschluss und bleiben innerhalb der 13-Punkte-Grenze.
 
+### Dokumentation
+
+- Professionelle API-/Lessons-Learned-Dokumentation für C#-Application-Interfaces, Cube-Protocol-Grenzen, Evidenzstufen und Engineering-Gegenmaßnahmen ergänzt.
+
 ### Tests und Verifikation
 
 - Positive und negative Resize-Regressionen für doppelte Grenzen und den Schutz vor 23:55/00:00-Wrap ergänzt.

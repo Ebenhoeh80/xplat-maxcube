@@ -2,7 +2,7 @@
 
 # API – MAX! Cube Local App
 
-> As of 25.11.2026. This app has **no HTTP API**. The "API" consists of (1) local C# interfaces for the desktop application and (2) the cube wire protocol over TCP/UDP. Evidence as `file:line`; markers as in [INDEX.md](INDEX.md).
+> As of 2027-01-01. App version 1.1.4; this app has **no HTTP API**. Public C# interfaces are implementation contracts, not a REST/MCP service. The "API" consists of (1) local C# interfaces for the desktop application and (2) the cube wire protocol over TCP/UDP. Evidence as `file:line`; markers as in [INDEX.md](INDEX.md).
 
 ## 0. Important finding: no REST endpoints
 
@@ -55,6 +55,7 @@ File: `src/MaxCube.Application/Abstractions/ICubeGateway.cs`.
 | Event | `SessionUnreachable` | session unreachable after repeated errors | `:33-34` |
 | Method | `Task<Cube> ConnectAsync(CubeEndpoint, CancellationToken = default)` | TCP, `H:` handshake, firmware guard, `L:/C:/M:`, fresh aggregate; starts queue and watchdog | `:36-37`, `CubeGateway.cs:72-116` |
 | Method | `Task SetRoomTemperatureAsync(int roomId, RadioAddress master, Temperature, CancellationToken)` | sends `0x40` permanent mode | `:39-40`, `CubeGateway.cs:118-120` |
+| Method | `Task SetDeviceTemperatureAsync(RadioAddress device, Temperature, CancellationToken)` | sends a device setpoint; application layer checks online/state, audit and stale guards | `ICubeGateway.cs`, `CubeGateway.cs`, `CubeApplicationService.cs` |
 | Method | `Task SetRoomControlModeAsync(int roomId, RadioAddress master, RoomControlMode, Temperature? setPoint, DateTimeOffset? until, CancellationToken)` | auto/permanent/temporary; parameters required per mode | `:42-48`, `CubeGateway.cs:130-144` |
 | Method | `Task SetWeekDayProfileAsync(int roomId, RadioAddress master, DayProfile, CancellationToken)` | one or two `0x10` telegrams | `:50-52`, `CubeGateway.cs:149-171` |
 | Method | `Task DisconnectAsync(CancellationToken)` | sends `q:` (time-limited), clears queue/watchdog | `:54`, `CubeGateway.cs:173-236` |
@@ -90,6 +91,15 @@ File: `src/MaxCube.Application/Abstractions/ICubeAdminGateway.cs`.
 | `SetNtpServersAsync(IReadOnlyList<string>, ...)` | one or two servers, `f:` → `F:` | `:97` |
 
 **Note:** `SetTimeZoneAsync` writes the time zone; `CubeApplicationService.SetCubeTimeAsync` reads it and sends it again with `_clock.Now.ToUniversalTime()` (`CubeApplicationService.Admin.cs:734-747`). The date/time part is `INFERENCE`.
+
+### 1.3.1 `ICubeMaintenanceGateway` – maintenance
+
+| Element | Behaviour / safety boundary | Evidence |
+|---|---|---|
+| `RebootAsync` | UDP maintenance command to the Cube; caller confirmation is required | `ICubeMaintenanceGateway.cs`, `CubeMaintenanceGateway.cs` |
+| `FactoryResetAsync` | factory reset of the Cube; not wired as a normal GUI/automation action | `ICubeMaintenanceGateway.cs`, `CubeMaintenanceGateway.cs` |
+
+`ICubeMaintenanceGateway` is separated from normal radio/device operations. Reboot/factory reset remain confirmed, high-risk maintenance actions; no automatic call is made at startup or shutdown.
 
 ### 1.4 `ICubeNetworkConfigurator` – UDP configuration
 
