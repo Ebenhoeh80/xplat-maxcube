@@ -54,6 +54,14 @@ Version 1.1.5 contains a UI/validation fix for weekly-program boundaries and a p
 - No known P0 functionality is removed.
 - **Overall decision:** APPROVE for release 1.1.5 after CI, publish, SHA/attestation and post-readback gates.
 
+## Public post-readback
+
+- **Tag/release:** `v1.1.5`, published 2027-01-01, not draft/prerelease.
+- **Assets:** Linux and Windows ZIP plus `SHA256SUMS.txt` present.
+- **SHA-256:** Linux `55dbb518…e661`, Windows `882c692e…a0065d7`; both verified locally against downloaded files.
+- **Live post-readback:** TCP reachable; `H:/M:/C:/L:/l:` continue to return usable data; latest readback `Duty=0c`, 32 free slots.
+- **Status:** 1.1.5 is published and the release artifacts are identity- and digest-evidenced.
+
 ## Remaining items
 
 - Live 7+6/8–13 switch-point acknowledgement.

@@ -253,6 +253,7 @@ public class CubeGatewayTests
         await using var gateway = new CubeGateway(options, (_, _) => transport);
         await gateway.ConnectAsync(new CubeEndpoint("fake", 62910));
 
+        await WaitUntilAsync(() => transport.SentLines.Contains("l:"));
         await WaitUntilAsync(() => gateway.State == CubeConnectionState.Disconnected);
         var sentAtClose = transport.SentLines.Count;
         await Task.Delay(100);
