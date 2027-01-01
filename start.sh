@@ -29,6 +29,10 @@ if ! ldconfig -p 2>/dev/null | grep -q libicuuc; then
   export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
 fi
 
+# Work around broken workload resolver state on some distro-packaged .NET SDKs (e.g. WSL/Debian).
+# The app does not use workloads; skipping the resolver keeps build/run working.
+export MSBuildEnableWorkloadResolver="${MSBuildEnableWorkloadResolver:-false}"
+
 # SkiaSharp/Avalonia laden Systembibliotheken zur Laufzeit; das Release-ZIP enthält
 # keine Systembibliotheken. Der fensterlose Selbsttest braucht sie nicht.
 # xdg-utils liefert xdg-open für externe Links; ohne Opener zeigt die App die URL als Status.
