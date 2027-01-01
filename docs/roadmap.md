@@ -483,6 +483,5 @@ die Linux-Optik wurde vom Nutzer am 27.11.2026 geprüft. **Nicht belegt:** echte
 die inferierten Schreibformate, echte UDP-Antwort, Tray-Verhalten.
 
 **Was bleibt (siehe README „Nächste Schritte“):** Hardwaretest und Paketmitschnitt der
-`INFERENZ`-Formate, Golden-Capture für `S:`/UDP, Größenänderung von Wochenprogramm-
-Intervallen durch Ziehen der Intervallenden (Verschieben ist umgesetzt).
+`INFERENZ`-Formate, Golden-Capture für `S:`/UDP und Live-Ack für 8..13 Wochenprogramm-Punkte. Die Größenänderung durch 5-Minuten-Resize und Drag/Move ist lokal umgesetzt.
 

@@ -185,11 +185,13 @@
                                 automation:AutomationProperties.Name="{Binding $parent[Window].DataContext.Labels[DragPoint]}">
                           <TextBlock Text="↔" HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
-                        <Button Content="−5" Command="{Binding EarlierCommand}"
+                        <Button Content="−5" Command="{Binding $parent[ItemsControl].DataContext.EarlierSwitchPointCommand}"
+                                CommandParameter="{Binding}"
                                 ToolTip.Tip="{Binding $parent[Window].DataContext.Labels[QuickEarlier]}"
                                 automation:AutomationProperties.Name="{Binding $parent[Window].DataContext.Labels[QuickEarlier]}" />
                         <TextBox Width="90" Text="{Binding UntilText}" />
-                        <Button Content="+5" Command="{Binding LaterCommand}"
+                        <Button Content="+5" Command="{Binding $parent[ItemsControl].DataContext.LaterSwitchPointCommand}"
+                                CommandParameter="{Binding}"
                                 ToolTip.Tip="{Binding $parent[Window].DataContext.Labels[QuickLater]}"
                                 automation:AutomationProperties.Name="{Binding $parent[Window].DataContext.Labels[QuickLater]}" />
                         <Button Content="−" Command="{Binding ColderCommand}"

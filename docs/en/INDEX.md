@@ -25,7 +25,7 @@
 | Cross-check | [byte-abgleich-python-java.md](byte-abgleich-python-java.md) | Weekly schedule encoding Python↔Java is byte-identical; CODE-VERIFIED, Sonnet cross-check, three documentation corrections | 51 | ✅ checked |
 | 3 | [domain-model.md](domain-model.md) | Technical objects, properties, cardinalities, validation, DTO↔AL | 530 | ✅ checked |
 | 4 | [gui-specification.md](gui-specification.md) | Swing shell/tray + browser UI, all views and dialogs | 536 | ✅ checked |
-| 5 | [features.md](features.md) | 61 feature rows with priority P0–P2, implementation status (49 implemented, 1 partial, 1 replaced, 10 discarded), and effort S–XL | 160 | ✅ checked |
+| 5 | [features.md](features.md) | 61 feature rows with priority P0–P2, implementation status (50 implemented, 0 partial, 1 replaced, 10 discarded), and effort S–XL | 160 | ✅ checked |
 | 6 | [target-architecture.md](target-architecture.md) | C#/.NET 10 + Avalonia target design, Clean Architecture, SQLite | 263 | ✅ checked |
 | 7 | [roadmap.md](roadmap.md) | 5 phases, 20 work packages, risks, acceptance criteria | 307 | ✅ checked |
 | 8 | [ha-maxcube-erkenntnisse.md](ha-maxcube-erkenntnisse.md) | Comparison with live-proven code: 13 slots/day, mode encoding, frame types, 26 adoption rules | 493 | ✅ checked |

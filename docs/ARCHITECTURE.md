@@ -281,7 +281,7 @@ Seit 1.1.3 gibt es einen einmaligen Wiederherstellungspfad für echte leere `M:`
 1. Hardwaretest mit Paketmitschnitt für alle `INFERENZ`-Formate; anschließend Belegstatus in `docs/features.md` heben oder Kodierung korrigieren.
 2. Golden-Capture eines echten Cubes inklusive `S:`-Quittung und UDP-Antwort; Testfixtures daraus ableiten.
 3. Linux-Desktop-Sichtprüfung: Der Nutzer bestätigte am 26.11.2026 grundsätzlich „Linux Desktop funktiojniert auch" und am 27.11.2026, dass die Optik „augenscheinlich ok“ ist (`HARDWARE-VERIFY.md` §28). Tray und „Schließen versteckt Fenster" sind damit nicht ausdrücklich geprüft; die protokollspezifische Prüfung bleibt offen.
-4. Größenänderung von Wochenprogramm-Intervallen durch Ziehen der Intervallenden; das Verschieben eines Punktes ist umgesetzt.
+4. Live-Ack für 8..13 Wochenprogramm-Punkte bleibt hardwareseitig offen; Editor, 5-Minuten-Resize, Drag/Move und Validierung sind lokal umgesetzt.
 5. Fehlercatalog-Einträge mit Herstellersprachen statt Deutungen ergänzen, sobald belegbar.
 6. Self-contained Pakete zusätzlich signieren; `SHA256SUMS.txt` liegt den Release-Artefakten bei, eine Signatur bleibt offen (`release.yml:91-105,134`).
 

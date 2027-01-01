@@ -485,5 +485,5 @@ and the user checked the Linux UI on 27.11.2026. **Not evidenced:** real hardwar
 inferred write formats, real UDP response, tray behaviour.
 
 **What remains (see README "Next steps"):** hardware test and packet capture of the
-`INFERENCE` formats, golden capture for `S:`/UDP, resizing weekly-program intervals by
-dragging their edges (moving a point is implemented).
+`INFERENCE` formats, golden capture for `S:`/UDP and live acknowledgement for 8–13
+weekly-program points. 5-minute resize and drag/move are implemented locally.

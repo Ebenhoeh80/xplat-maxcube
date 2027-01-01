@@ -30,7 +30,7 @@ Die Namen beider Fassungen sind identisch, also bildet `docs/X.md` mit `docs/en/
 | Quervergleich | [byte-abgleich-python-java.md](byte-abgleich-python-java.md) | Wochenprofil-Kodierung Python↔Java ist byte-identisch; CODE-BELEGT, Sonnet-Gegenprüfung, drei Doku-Korrekturen | 51 | ✅ geprüft |
 | 3 | [domain-model.md](domain-model.md) | Fachobjekte, Properties, Kardinalitäten, Validierung, DTO↔AL | 530 | ✅ geprüft |
 | 4 | [gui-specification.md](gui-specification.md) | Swing-Shell/Tray + Browser-UI, alle Ansichten und Dialoge | 536 | ✅ geprüft |
-| 5 | [features.md](features.md) | 61 Feature-Zeilen mit Priorität P0–P2, Umsetzungsstatus (49 umgesetzt, 1 teilweise, 1 ersetzt, 10 verworfen) und Aufwand S–XL | 160 | ✅ geprüft |
+| 5 | [features.md](features.md) | 61 Feature-Zeilen mit Priorität P0–P2, Umsetzungsstatus (50 umgesetzt, 0 teilweise, 1 ersetzt, 10 verworfen) und Aufwand S–XL | 160 | ✅ geprüft |
 | 6 | [target-architecture.md](target-architecture.md) | C#/.NET 10 + Avalonia Zielentwurf, Clean Architecture, SQLite | 263 | ✅ geprüft |
 | 7 | [roadmap.md](roadmap.md) | 5 Phasen, 20 Arbeitspakete, Risiken, Akzeptanzkriterien | 307 | ✅ geprüft |
 | 8 | [ha-maxcube-erkenntnisse.md](ha-maxcube-erkenntnisse.md) | Live-bewährter Code-Abgleich: 13 Slots/Tag, Modus-Kodierung, FrameTypes, 26 Übernahmeregeln | 493 | ✅ geprüft |
