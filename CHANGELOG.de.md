@@ -6,6 +6,16 @@ Alle bemerkenswerten Änderungen dieses Projekts werden in dieser Datei dokument
 
 Das Format orientiert sich am [Keep a Changelog](https://keepachangelog.com/de/1.1.0/)-Standard und folgt [Semantic Versioning](https://semver.org/lang/de/).
 
+## [Unreleased]
+
+### Behoben
+
+- **Wochenprogramm-Grenzen werden als validierte 5-Minuten-Resize-Operationen behandelt.** Schnellaktionen ±5 und Drag-Moves lehnen doppelte Grenzen ab, behalten den festen 00:00-Tagesabschluss und bleiben innerhalb der 13-Punkte-Grenze.
+
+### Tests und Verifikation
+
+- Positive und negative Resize-Regressionen für doppelte Grenzen und den Schutz vor 23:55/00:00-Wrap ergänzt.
+
 ## [1.1.4] - 2026-12-19
 
 ### Hinzugefügt

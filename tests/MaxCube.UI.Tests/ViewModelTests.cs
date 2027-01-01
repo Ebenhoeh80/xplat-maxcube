@@ -106,6 +106,57 @@ public class ViewModelTests
     }
 
     [Fact]
+    public void Resizing_a_switch_point_changes_only_that_5_minute_boundary()
+    {
+        var day = new DayProfileViewModel(DayOfWeek.Monday);
+        var morning = new SwitchPointViewModel { UntilText = "06:00", Temperature = 20.5 };
+        var noon = new SwitchPointViewModel { UntilText = "12:00", Temperature = 21.0 };
+        var end = new SwitchPointViewModel { UntilText = "00:00", Temperature = 21.0 };
+        day.Points.Add(morning);
+        day.Points.Add(noon);
+        day.Points.Add(end);
+
+        day.TryResizePoint(noon, new TimeOnly(12, 7)).Should().BeTrue();
+
+        noon.UntilText.Should().Be("12:05");
+        day.Points.Should().Equal(morning, noon, end);
+        day.ToProfile().Points.Select(point => point.Until).Should().Equal(
+            new TimeOnly(6, 0), new TimeOnly(12, 5), TimeOnly.MinValue);
+    }
+
+    [Fact]
+    public void Quick_resize_rejects_duplicates_and_keeps_the_fixed_end()
+    {
+        var day = new DayProfileViewModel(DayOfWeek.Monday);
+        var first = new SwitchPointViewModel { UntilText = "06:00", Temperature = 20.5 };
+        var second = new SwitchPointViewModel { UntilText = "12:00", Temperature = 21.0 };
+        var end = new SwitchPointViewModel { UntilText = "00:00", Temperature = 21.0 };
+        day.Points.Add(first);
+        day.Points.Add(second);
+        day.Points.Add(end);
+
+        day.TryEarlierSwitchPoint(second).Should().BeTrue();
+        second.UntilText.Should().Be("11:55");
+
+        day.TryEarlierSwitchPoint(first).Should().BeTrue();
+        first.UntilText.Should().Be("05:55");
+
+        day.TryLaterSwitchPoint(first).Should().BeTrue();
+        first.UntilText.Should().Be("06:00");
+
+        day.TryResizePoint(first, new TimeOnly(11, 55)).Should().BeFalse();
+        day.TryResizePoint(end, new TimeOnly(18, 0)).Should().BeFalse();
+
+        var late = new SwitchPointViewModel { UntilText = "23:55", Temperature = 21.0 };
+        day.Points.Insert(2, late);
+        day.TryLaterSwitchPoint(late).Should().BeFalse("the fixed 00:00 end must not wrap to 00:05");
+        day.TryResizePoint(late, TimeOnly.MinValue).Should().BeFalse("00:00 is reserved for the fixed end point");
+        late.UntilText.Should().Be("23:55");
+        first.UntilText.Should().Be("06:00");
+        end.UntilText.Should().Be("00:00");
+    }
+
+    [Fact]
     public void Main_viewmodel_passes_the_drop_time_to_the_day()
     {
         using var viewModel = CreateViewModel();

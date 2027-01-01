@@ -239,7 +239,7 @@ public sealed partial class DayProfileViewModel : ObservableObject, IDisposable
     /// </summary>
     public bool TryMovePoint(SwitchPointViewModel point, TimeOnly until)
     {
-        if (!Points.Contains(point) || point.Until == TimeOnly.MinValue || Points.Count == 0)
+        if (!Points.Contains(point) || point.Until == TimeOnly.MinValue || until == TimeOnly.MinValue || Points.Count == 0)
         {
             return false;
         }
@@ -277,6 +277,64 @@ public sealed partial class DayProfileViewModel : ObservableObject, IDisposable
         point.UntilText = snapped.ToString("HH:mm", CultureInfo.InvariantCulture);
         OnPropertyChanged(nameof(CanAddPoint));
         return true;
+    }
+
+    /// <summary>
+    /// Resizes a switch-point boundary to the supplied time. Boundary 00:00 is fixed;
+    /// all changes remain on the 5-minute grid and are rejected unless the resulting day
+    /// is a valid DayProfile.
+    /// </summary>
+    public bool TryResizePoint(SwitchPointViewModel point, TimeOnly until)
+        => TryMovePoint(point, until);
+
+    [RelayCommand]
+    private void EarlierSwitchPoint(SwitchPointViewModel? point)
+    {
+        if (point is not null)
+        {
+            TryEarlierSwitchPoint(point);
+        }
+    }
+
+    [RelayCommand]
+    private void LaterSwitchPoint(SwitchPointViewModel? point)
+    {
+        if (point is not null)
+        {
+            TryLaterSwitchPoint(point);
+        }
+    }
+
+    public bool TryEarlierSwitchPoint(SwitchPointViewModel point)
+    {
+        if (!point.HasValidUntil || point.Until == TimeOnly.MinValue)
+        {
+            return false;
+        }
+
+        var target = point.Until.AddMinutes(-5);
+        if (target == TimeOnly.MinValue)
+        {
+            return false;
+        }
+
+        return TryResizePoint(point, target);
+    }
+
+    public bool TryLaterSwitchPoint(SwitchPointViewModel point)
+    {
+        if (!point.HasValidUntil || point.Until == TimeOnly.MinValue)
+        {
+            return false;
+        }
+
+        var target = point.Until.AddMinutes(5);
+        if (target == TimeOnly.MinValue)
+        {
+            return false;
+        }
+
+        return TryResizePoint(point, target);
     }
 
     public DayProfile ToProfile()

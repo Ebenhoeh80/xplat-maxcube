@@ -283,7 +283,7 @@ Since 1.1.3, a one-time restoration path exists for genuinely empty live `M:` me
 1. Hardware test with packet capture for all `INFERENCE` formats; then raise the evidence status in `docs/features.md` or correct the encoding.
 2. Golden capture of a real cube including `S:` acknowledgement and UDP response; derive test fixtures from it.
 3. Linux desktop visual check: the user confirmed on 26.11.2026 in principle "Linux Desktop funktiojniert auch" and on 27.11.2026 that the UI looks visually okay (`HARDWARE-VERIFY.md` §28). Tray and "close hides window" are not explicitly checked; the protocol-specific check remains open.
-4. Resizing weekly schedule intervals by dragging their edges; moving a point is implemented.
+4. Live acknowledgement for 8–13 weekly-schedule points remains hardware-blocked; the editor, 5-minute resize, drag/move and validation are implemented locally.
 5. Add error catalog entries with manufacturer wording instead of interpretations once evidenced.
 6. Sign the self-contained packages in addition; `SHA256SUMS.txt` accompanies the release artefacts, a signature remains open (`release.yml:91-105,134`).
 
