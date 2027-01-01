@@ -29,13 +29,13 @@
 | 6 | [target-architecture.md](target-architecture.md) | C#/.NET 10 + Avalonia target design, Clean Architecture, SQLite | 263 | ✅ checked |
 | 7 | [roadmap.md](roadmap.md) | 5 phases, 20 work packages, risks, acceptance criteria | 307 | ✅ checked |
 | 8 | [ha-maxcube-erkenntnisse.md](ha-maxcube-erkenntnisse.md) | Comparison with live-proven code: 13 slots/day, mode encoding, frame types, 26 adoption rules | 493 | ✅ checked |
-| 9 | [protokoll-referenzen.md](protokoll-referenzen.md) | 16 internet sources: Bouni spec, Python reference, C#/NuGet situation, licenses, strategy | 495 | ✅ checked |
+| 10 | [LESSONS_LEARNED.md](LESSONS_LEARNED.md) | Engineering lessons, evidence, mitigations and open decisions | 230 | ✅ checked |
 
 **Total:** 12 phase documents + 1 cross-check + this wiki.
 
-### Developer, operations, and wiki documentation (new, as of 25.11.2026)
+### Developer, operations, and wiki documentation (new, as of 2027-01-01)
 
-Ten target files of the assignment – one root file and nine files in `docs/`. They describe the **as-built state of the C# app**, not the Java REA.
+Eleven target files of the assignment – one root file and nine files in `docs/`. They describe the **as-built state of the C# app**, not the Java REA.
 
 | Target | Document | Content |
 |---|---|---|
@@ -49,6 +49,7 @@ Ten target files of the assignment – one root file and nine files in `docs/`. 
 | Troubleshooting | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | self-test exit codes, MAX codes, logs, write symptoms |
 | Runbook | [RUNBOOK.md](RUNBOOK.md) | start/stop, backup/restore, configuration sending, hardware test |
 | Hardware evidence | [HARDWARE-VERIFY.md](HARDWARE-VERIFY.md) | original cube `<cube-ip>`: discovery correction, `0x11` comfort/eco, reset, capture |
+| Lessons Learned | [LESSONS_LEARNED.md](LESSONS_LEARNED.md) | Engineering lessons, evidence, mitigations and open decisions |
 
 This [INDEX.md](INDEX.md) remains the directory of **analysis sources**; the ten files above are the **operations/development documentation**. File names are written case-sensitively; `docs/ARCHITECTURE.md` and `docs/architecture-rea.md` are two different documents.
 

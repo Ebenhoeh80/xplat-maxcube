@@ -137,6 +137,7 @@ Windows behaviour changes with updates, so check the current state against the s
 | [Hardware verification](docs/en/HARDWARE-VERIFY.md) | Which functions were tested on a real Cube |
 | [Security](docs/en/SECURITY.md) | Security and privacy details |
 | [Architecture](docs/en/ARCHITECTURE.md) | How the app is built (for developers) |
+| [Lessons Learned](docs/en/LESSONS_LEARNED.md) | Engineering lessons and open decisions |
 | [Development](docs/en/DEVELOPMENT.md) | Building, tests and conventions |
 | [Contributing](CONTRIBUTING.md) | How to contribute |
 

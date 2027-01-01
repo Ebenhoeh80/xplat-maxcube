@@ -13,6 +13,7 @@ This index is the entry point for operator, architecture and engineering documen
 | [Architecture](ARCHITECTURE.md) | System structure and design boundaries |
 | [API](API.md) | Internal interfaces and protocol boundaries |
 | [Development](DEVELOPMENT.md) | Build, tests and contribution conventions |
+| [Lessons Learned](LESSONS_LEARNED.md) | Proven mitigations, evidence levels and open decisions |
 
 German versions are linked beside the English documents where available. The original analysis index is [INDEX.md](INDEX.md).
 
